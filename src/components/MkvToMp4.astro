@@ -154,7 +154,7 @@ const { h1, lede } = Astro.props;
         sHead.append(th);
       }
       const sBody = subTable.createTBody();
-      const subOptions: { value: string; label: string }[] = [['none', 'None']];
+      const subOptions: [string, string][] = [['none', 'None']];
       for (const t of subs) {
         const r = sBody.insertRow();
         if (t.ok) {

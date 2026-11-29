@@ -210,6 +210,7 @@ const { h1, lede } = Astro.props;
 
       $('mkvSave').hidden = false;
       $('mkvAnnounce').textContent = `Found ${audio.filter((t) => t.ok).length} audio and ${subs.filter((t) => t.ok).length} subtitle ${subs.filter((t) => t.ok).length === 1 ? 'track' : 'tracks'} that can be kept.`;
+      updateSave();
     } catch (err) {
       showError(err.message || 'This file could not be read.');
     } finally {

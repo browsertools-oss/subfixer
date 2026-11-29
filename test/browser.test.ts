@@ -91,6 +91,9 @@ async function openPage(path: string) {
   return { page, errors, close: () => context.close() };
 }
 
+const mkvFile = () => ({ name: 'film.mkv', mimeType: 'video/x-matroska', buffer: Buffer.from(avMkv()) });
+const SRT = Buffer.from('1\n00:00:01,000 --> 00:00:02,000\nHello\n');
+
 test('/mkv-to-mp4/ lists the audio and subtitle tracks of a file', async (t) => {
   if (!ready(t)) return;
   const { page, errors, close } = await openPage('/mkv-to-mp4/');
@@ -100,6 +103,49 @@ test('/mkv-to-mp4/ lists the audio and subtitle tracks of a file', async (t) => 
     assert.match(await page.locator('#mkvAudio').innerText(), /AAC/);
     assert.ok((await page.locator('#mkvSubs tbody tr').count()) >= 1, 'a subtitle row');
     assert.equal(await page.locator('#mkvError').isVisible(), false);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('/extract-subtitles-from-mkv/ lists the SRT track of a file', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/extract-subtitles-from-mkv/');
+  try {
+    await page.setInputFiles('#mkvFile', mkvFile());
+    const row = page.locator('#mkvTracks tbody tr', { hasText: 'Text (SRT)' });
+    await row.waitFor({ state: 'visible', timeout: 15000 });
+    assert.match(await row.innerText(), /eng/);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('/add-subtitles-to-mkv/ takes an SRT and turns on Save', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/add-subtitles-to-mkv/');
+  try {
+    await page.setInputFiles('#mkvFile', mkvFile());
+    await page.locator('#mkvTracks table').waitFor({ state: 'visible', timeout: 15000 });
+    await page.setInputFiles('#subFiles', { name: 'extra.srt', mimeType: 'text/plain', buffer: SRT });
+    await page.waitForFunction(() => !(document.getElementById('saveBtn') as HTMLButtonElement).disabled, undefined, { timeout: 15000 });
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('/srt-to-vtt/ loads an SRT file and enables the download', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/srt-to-vtt/');
+  try {
+    await page.setInputFiles('#file', { name: 'extra.srt', mimeType: 'text/plain', buffer: SRT });
+    await page.locator('#loaded').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('#download').waitFor({ state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => !(document.getElementById('download') as HTMLButtonElement).disabled, undefined, { timeout: 15000 });
+    assert.equal(await page.locator('#loadError').isVisible(), false);
   } finally {
     await close();
   }

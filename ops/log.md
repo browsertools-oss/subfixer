@@ -86,3 +86,13 @@
 - Backlog item 7: claims check on jellyfin-subtitles-fix guide. One fix: MKV extractor saves text tracks as SRT, WebVTT or ASS (not just SRT or ASS). Other claims are Jellyfin behavior, not SubFixer code. Commit 54e79b5.
 - All builds clean: final test count 151/151, build 112 pages, no duplicate-key warning.
 - Next: row 5 (Sun 11-29 morning) if plan still stands, else backlog item 8 (if any), or wait for new plan.
+
+11-28-2026 evening (regular crew, started 02:18 UTC on 11-29; about 40 minutes used):
+- Checked: `npm test` 151/151 and `npm run build` (113 pages, no duplicate-key warning) at start. Plan check: every row (0 to 6) and backlog item (1 to 7) in ops/week-plan.md is DONE, so the plan had run out. qa 36 and 37 are fixed in ca533be and commented with the hash; both are still open for the foreman to close.
+- Asked the boss what to do (ops/boss-answers.md). Answer: add a test that catches undeclared names in component scripts (qa 36 was one).
+- Item 1, d0349df: `test/scripts.test.ts` (added to the `test` script). It type-checks the `<script>` body of MkvEdit, MkvExtract, MkvToMp4 and Tool, using the TypeScript already in node_modules, and fails on "Cannot find name" (2304, 2552). First try passed even with LANGS removed: each script was one shared global scope, so MkvEdit's `let LANGS` hid the missing one in MkvToMp4. Each script is now a module (`export {};` appended). Proof: with `let LANGS` removed from MkvToMp4.astro the test fails with "MkvToMp4.astro line 68: Cannot find name 'LANGS'"; file restored from git. Now 155/155.
+- Item 2, d4fb85e (boss's answer): the iPhone and TV guide told readers to pick the default "Under 'Turn on by default'", a label that was removed in ca533be. It now says to pick the track below the subtitle list, or None. The `subOptions` type in MkvToMp4.astro now matches the pairs it pushes. Checked: no dashes in either file, 155/155, build passes.
+- Not done: no browser run of /mkv-to-mp4/ (none in this run), so it is still untested in a browser.
+- Left behind: `test/debug-scripts.ts`, a probe file I made while debugging. It is untracked and not committed. `rm` needed approval in this run, so it is still there; delete it before anyone runs `git add -A`.
+- Committed with this entry: ops/boss-answers.md (written by the ask script).
+- Next: the CEO's item 2 (ffmpeg checks, below in next.md), then wait for the next week plan from the boss.

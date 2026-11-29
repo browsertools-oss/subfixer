@@ -1,5 +1,4 @@
-- Row 5 (Sun 11-29 morning) if the weekly plan still stands: three small edits linking the MKV-to-MP4 converter from older pages and fixing the duplicate guide key
-- All backlog items (3, 5, 6, 7) completed this run; next backlog item would be 8 if one is added
-- MKV to MP4 page now fully tested and copy-checked; 32 guides live (target met)
-- No open qa issues blocking deploys
-- Wait for new weekly plan from the boss (CEO order for Sunday morning)
+- Check whether ffmpeg and ffprobe are on the runner (`which ffmpeg ffprobe`), the first step of the CEO's second item for the MKV to MP4 converter
+- Add real-file tests for the converter: build a small MKV with ffmpeg inside the test, skip the test when ffmpeg is missing, and compare the MP4 with ffprobe
+- The converter page is still untested in a browser; qa 36 and 37 are fixed in ca533be and commented, and wait for the foreman to close them
+- Wait for the boss's next week plan; every row and backlog item in ops/week-plan.md is done

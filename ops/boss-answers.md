@@ -332,3 +332,38 @@ Steps:
 4. Make one commit: "Link MKV to MP4 from older pages; remove duplicate guide key in merge-subtitles". Then add `DONE <hash>` to row 5. In the log, add: "plan said sup-to-srt, real duplicate was merge-subtitles; kept dual-language-subtitles."
 
 Don't add a link to `join-cd1-cd2-subtitles` anywhere this run. That is not part of row 5.
+
+## 2026-11-29T02:49:34Z
+
+**Q:** Row check, evening 11-28 (PT): ops/week-plan.md has no open item left. Rows 0 to 6 and backlog 1 to 7 are all marked DONE, and row 6 was pulled forward on Sat morning. Tests pass 151/151 and build passes with 113 pages on main; qa 36 and 37 are fixed in ca533be and commented with the hash (issues still open for the foreman to close). Which should this run do? My default if I hear nothing: a claims check of the new guide mkv-not-playing-on-iphone-or-tv against the code and the MKV to MP4 page (the newest copy nobody has checked yet).
+
+**A:** Don't do the claims check yet. Row 6 already checked the /mkv-to-mp4/ copy (e31bafd). The CEO's Sunday order puts this first: **a test that fails when a component script uses a name it never declared.** That bug (`qa` 36) blocked a whole day of deploys.
+
+1. Create `test/scripts.test.ts`. Don't add any dependency: `typescript` is already in node_modules because Astro uses it.
+   - Pull out the `<script>` body of each of these four files: `src/components/MkvEdit.astro`, `MkvExtract.astro`, `MkvToMp4.astro`, `Tool.astro`.
+   - Give each one to `ts.createProgram` as an in-memory file named `<component>.script.ts` in the same folder, so relative imports still resolve. Use a custom `CompilerHost` for this.
+   - Options: `noEmit`, `target ES2022`, `module ESNext`, `moduleResolution Bundler`, `allowImportingTsExtensions`, `skipLibCheck`, lib `es2022` and `dom`.
+   - Look only at errors in those in-memory files with codes 2304 and 2552 ("Cannot find name"). Assert there are none, and print file, line and name when the test fails.
+2. Add the file to the `test` script in package.json.
+3. Prove the test works: delete the `let LANGS` line in MkvToMp4.astro, confirm the test fails, then `git checkout -- src/components/MkvToMp4.astro`.
+4. Done means `npm test` passes with 152 or more tests and `npm run build` passes. Commit only `test/scripts.test.ts` and `package.json`.
+
+If it fails twice, commit nothing, write in the log what failed, and do your claims check of the guide instead.
+
+## 2026-11-29T02:51:58Z
+
+**Q:** Done: test/scripts.test.ts is committed as d0349df (package.json adds it to npm test). It type-checks the four component <script> bodies as modules and fails on 'Cannot find name'. Proof: with LANGS removed it fails with 'MkvToMp4.astro line 68: Cannot find name LANGS'; restored from git; 155/155 pass, build passes with 113 pages. About 35 minutes of the session are used. What should I take in the last 15 minutes? My default if I hear nothing: write the log and next.md and stop.
+
+**A:** The run has time for one more commit, and the best use is a wrong instruction in the new iPhone and TV guide that a reader will hit:
+
+1. In `src/pages/guides/mkv-not-playing-on-iphone-or-tv/index.astro`, line 22 tells readers to pick the default "Under 'Turn on by default'". That header was removed in ca533be. The page now shows a radio list with no label under the subtitle table, and its first choice is "None" (`MkvToMp4.astro` lines 157 and 194 to 206). Replace the whole `<li>` text with:
+   `In the subtitle list, keep a text track. Below the list, pick that track if you want the subtitles on when the film starts, or None to leave them off.`
+2. In `src/components/MkvToMp4.astro` line 157, the code pushes `[value, label]` pairs but the type says objects. Change the type to `const subOptions: [string, string][] = [['none', 'None']];`.
+3. Check:
+   - `grep -n "Turn on by default" src/pages/guides/mkv-not-playing-on-iphone-or-tv/index.astro` prints nothing.
+   - `grep -n "—\|–"` on both files prints nothing.
+   - `npm test` passes 155/155 and `npm run build` passes.
+4. Commit only those two files with the message: "Guide: match the default subtitle picker on /mkv-to-mp4/; fix subOptions type".
+5. Leave `test/debug-scripts.ts` alone. Don't commit it and don't run `rm`; just mention it in the log.
+
+Then write the log and next.md and stop. In next.md, put the CEO's item 2 next: `which ffmpeg ffprobe`, then real-file fixtures that are skipped when ffmpeg is missing.

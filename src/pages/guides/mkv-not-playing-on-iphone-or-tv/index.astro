@@ -36,6 +36,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>VLC for iPhone plays MKV files directly, so you may not need to change the file at all. On a computer, this ffmpeg command makes the same change:</p>
     <p><code>ffmpeg -i movie.mkv -map 0:v:0 -map 0:a -map 0:s? -c copy -c:s mov_text movie.mp4</code></p>
     <p>The command fails if the film has picture subtitles, so drop <code>-map 0:s?</code> from it in that case. If the letters in the subtitles look wrong after the change, the <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool can correct them.</p>
+    <p>If the subtitles still do not show in your player, read <a href="/guides/vlc-subtitles-not-showing/">VLC not showing subtitles? Check these five things</a> or <a href="/guides/plex-subtitles-not-showing/">Plex not finding your SRT? Fix the name and the file</a>.</p>
 
     <h2>See also</h2>
     <p>If the MP4 plays but its subtitles do not show on the TV, read <a href="/guides/mp4-subtitles-not-showing-on-tv/">MP4 subtitles work in VLC but not on the TV? The fix</a>.</p>

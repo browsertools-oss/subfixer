@@ -986,7 +986,7 @@ export async function remuxMkv(
       id: out.length + 1,
       flags: on ? 3 : 2,
       group: 2,
-      language: 'und',
+      language: t.language,
       timescale: 1000,
       mediaDuration: movieDur,
       movieDuration: movieDur,

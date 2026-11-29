@@ -169,6 +169,16 @@ test('an AC3 track in avMkv gets an ac-3 entry with 1536-sample stts', async () 
   assert.equal(u32At(stts, 12), 1536);
 });
 
+test('a subtitle track keeps its language in the MP4 (eng, not und)', async () => {
+  const { out } = await remux(avMkv(), { audio: [2], subs: [3] });
+  const trak = trackOf(find(out, 'moov')!, 'sbtl');
+  const mdhd = find(trak, 'mdia', 'mdhd')!;
+  // mdhd version 0: the packed language is the two bytes at payload offset 20.
+  const packed = new DataView(mdhd.buffer, mdhd.byteOffset, mdhd.byteLength).getUint16(20);
+  const lang = String.fromCharCode(((packed >> 10) & 31) + 0x60, ((packed >> 5) & 31) + 0x60, (packed & 31) + 0x60);
+  assert.equal(lang, 'eng');
+});
+
 // An independent check: a separate MP4 box reader (mp4-box-encoding, a dev-only dependency that
 // src/ never imports) decodes the moov the remuxer wrote and must count the same samples.
 const boxes = createRequire(import.meta.url)('mp4-box-encoding');

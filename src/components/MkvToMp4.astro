@@ -40,7 +40,6 @@ const { h1, lede } = Astro.props;
 <script>
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   let current: any = null;
-  let LANGS: [string, string, string][] = [];
 
   function showError(msg) {
     const e = $('mkvError');
@@ -65,8 +64,6 @@ const { h1, lede } = Astro.props;
     $('mkvText').textContent = `Reading ${file.name}.`;
     try {
       const lib = await import('../lib/mkvmp4');
-      const { LANGS: langs } = await import('../lib/mkvwrite');
-      LANGS = langs;
       const src = {
         size: file.size,
         read: (offset, length) => file.slice(offset, offset + length).arrayBuffer().then((b) => new Uint8Array(b)),
@@ -96,6 +93,7 @@ const { h1, lede } = Astro.props;
       const audio = tracks.filter((t) => t.type === 'audio');
       const audioDiv = document.createElement('div');
       const audioTable = document.createElement('table');
+      audioTable.createCaption().textContent = 'Audio tracks';
       const aHead = audioTable.createTHead().insertRow();
       for (const h of ['Keep', 'Track', 'Language', 'Name', 'Format', 'Plays first']) {
         const th = document.createElement('th');
@@ -146,6 +144,7 @@ const { h1, lede } = Astro.props;
       const subs = tracks.filter((t) => t.type === 'subtitle');
       const subDiv = document.createElement('div');
       const subTable = document.createElement('table');
+      subTable.createCaption().textContent = 'Subtitle tracks';
       const sHead = subTable.createTHead().insertRow();
       for (const h of ['Keep', 'Track', 'Language', 'Name', 'Format']) {
         const th = document.createElement('th');
@@ -191,7 +190,10 @@ const { h1, lede } = Astro.props;
           subOptions.push([String(t.number), `Track ${t.number}${t.language ? ` (${t.language})` : ''}${t.name ? `, ${t.name}` : ''}`]);
         }
       }
-      const radioDiv = document.createElement('div');
+      const radioDiv = document.createElement('fieldset');
+      const radioLegend = document.createElement('legend');
+      radioLegend.textContent = 'Subtitle on when the film starts';
+      radioDiv.append(radioLegend);
       subOptions.forEach(([value, label], i) => {
         const input = document.createElement('input');
         input.type = 'radio';

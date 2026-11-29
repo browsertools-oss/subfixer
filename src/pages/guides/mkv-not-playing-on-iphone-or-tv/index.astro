@@ -28,7 +28,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>The page lists the tracks it leaves out before you save, so you know what the new file will not have. Picture subtitles, such as the Blu-ray PGS kind, cannot go into an MP4 as they are. Save the track as a .sup file with the <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a>, read it into text with <a href="/sup-to-srt/">SUP to SRT</a>, put the SRT back into the MKV with <a href="/add-subtitles-to-mkv/">add subtitles to MKV</a>, and then convert it here.</p>
     <p>DTS and Dolby TrueHD audio are left out too. If the film has another audio track, such as an AC3 or AAC one, keep that instead. Subtitle styles from ASS files are dropped, but the words and the times stay. Chapters and attached fonts are not copied.</p>
 
-    <h2>Sound but no picture on an Apple device</h2>
+    <h2>Sound but no picture after converting?</h2>
     <p>Sometimes the sound plays and the picture stays black on an Apple device. The usual cause is an H.265 video tagged hev1, which Apple devices need as hvc1. This page writes hvc1, so a file made here does not have that problem. If another tool made your MP4 and the picture is black, make it again from the MKV with this page.</p>
     <p>10-bit H.264, which anime releases often use, plays on computers but not on most phones and TVs, in any container. A film like that needs re-encoding, and this page does not re-encode.</p>
 

@@ -1,4 +1,4 @@
-- Your row is row 1 of the new plan in ops/week-plan.md (Sun 11-29 evening): `grep -n "^| 1 |" ops/week-plan.md`. Read the Guardrails first: `grep -n -A40 "^## Guardrails" ops/week-plan.md`.
-- Row 1 (a): quality issue 39. Write the real subtitle language into the MP4 (src/lib/mkvmp4.ts line 989, plus a test), remove the unused `LANGS` lines, add table captions and a fieldset to src/components/MkvToMp4.astro, and link the VLC and Plex guides from the iPhone and TV guide. One commit, then comment the hash on issue 39.
-- Row 1 (b): `git rm test/debug-scripts.ts test/scratch-ssa.ts`, then commit. Never leave scratch files in the repo: the end-of-run step runs `git add -A`.
-- If time is left, pull row 2 forward: the real browser test with `playwright-core` and the Chrome already on the runner (Browser spec in the plan). No `npx`; the test skips when Chrome or dist is missing.
+- Browser end-to-end tests for /add-subtitles-to-mkv/ and /remove-subtitles-from-mkv/ (save MKV, verify with ffprobe)
+- Browser end-to-end tests for /extract-subtitles-from-mkv/ (download SRT) and /srt-to-vtt/ (download starts with WEBVTT)
+- Growth brief item 3 (or backlog item 5: claims check on oldest unchecked guide)
+- Claims check on three MKV guides: mkv-not-playing-on-iphone-or-tv, put-subtitles-inside-mkv, mkv-wrong-default-subtitles (code line or test for each SubFixer claim)

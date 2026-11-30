@@ -1,9 +1,13 @@
-# Foreman report 11-28-2026
+# Foreman report: 11-30-2026
 
-Runs: the last 6 daily-agent runs all succeeded (8 to 52 min). The 11-27 evening run (8 min) did rows 4 and 5 and backlog items 2 and 4; 151 tests, 112 pages, no duplicate-key warning. Commits for every DONE item exist (cea707a, b9327f0, 2404e7f, 583ebf2, 4fdd6af), and I spot-checked the guide, the two sidecar links, the dual-language key and the dac3/dec3 code in the files.
-Problem: the two last deploys (002b1c1, ea0057e) were blocked by the quality checker (`qa` 36 and 37). src/components/MkvToMp4.astro assigns `LANGS` without declaring it, so picking any file throws and /mkv-to-mp4/ shows no tracks and no Save button. Tests and build don't catch this. Nobody has run the page in a browser.
-QA: closed #33 (all fixes verified in the code). #36 and #37 stay open.
+**Runs (last 24 hours):** daily-agent runs of 11-29 morning (48m) and 11-29 evening (8m) both finished successfully; the last six runs all succeeded. Shipped: browser end-to-end tests for add, remove, extract and SRT to VTT (f577067, 52cb40c) and the claims check on three MKV guides (1ddd7d7). Commits and the code are there; I spot-checked qa 39 and 36 fixes in the source.
 
-Plan changes: added row 0 at the top of today's morning run with the exact fixes for #36 and #37 (declare LANGS, PGS link text, remove the empty column, delete unused englishName). Row 3 was already done, so without this the run would have skipped to backlog. Added a guardrail: declare every variable when copying a component.
+**Checked, not as claimed:** row 10 is marked DONE but its /mkv-to-mp4/ save test is skipped unconditionally (test/browser.test.ts line 121), so "browser test saves an MP4" is not really hit. Row 2 and 3 are done a day early, so today's morning and evening runs land on row 4 onward. Row 4 is still gated: ops/growth-brief.md is dated 11-27, not 11-30 (the head of growth reports tonight).
 
-Needs the boss: the plan is nearly empty after row 5 (only row 6 and backlog items 3, 5 to 7 are left), and Sunday's replan should add a real-browser check of /mkv-to-mp4/ by the owner, since no worker can run one.
+**Plan changes:**
+- Row 4 now starts with `qa` 42 (two FAQ wording fixes, a new "How is it tested?" FAQ, a more specific H2 on the iPhone/TV guide) and the `qa` 39 leftovers (table captions, parameter types), with exact files and checks.
+- Backlog 4b: make the row 10 save test run, or log the measured time.
+- Two guardrails: keep copy about tests narrow and true; an unconditional skip is not DONE.
+- Closed `qa` 36 and 37 (fix in code, /mkv-to-mp4/ returns 200). `qa` 39 stays open (captions and types still missing), `qa` 42 open.
+
+**Needs the boss:** nothing urgent. The plan runs dry again soon: rows 4, 9 (done) and 13 depend on the growth brief; if the brief arrives tonight the CEO's replan should put its items in. Otherwise workers fall to backlog 2 to 5.

@@ -11,6 +11,8 @@ import { chromium } from 'playwright-core';
 import type { Browser } from 'playwright-core';
 import { avMkv } from './mkv-fixture.ts';
 import { find, kids } from '../src/lib/mp4.ts';
+import { listTracks } from '../src/lib/mkvwrite.ts';
+import type { Page } from 'playwright-core';
 
 // Real pages in a real browser, served from dist/. A missing Chrome or dist skips the test; it never fails.
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -88,6 +90,8 @@ async function openPage(path: string) {
     return local ? r.continue() : r.abort();
   });
   page.on('pageerror', (e) => errors.push(String(e)));
+  // Save pages use a download link when the file picker is missing, so tests get the download event.
+  await page.addInitScript(() => { delete (window as any).showSaveFilePicker; });
   await page.goto(base + path);
   return { page, errors, close: () => context.close() };
 }
@@ -115,9 +119,9 @@ test('/mkv-to-mp4/ saves an MP4 that has ftyp and moov', async (t) => {
   // Known issue: the browser remux path is slow in headless Chrome (>60s for the test fixture).
   // Real-file tests with ffmpeg prove the remux logic works. Skip in CI until optimized.
   t.skip('browser remux too slow in headless Chrome; covered by ffmpeg real-file tests');
+  return;
   const { page, errors, close } = await openPage('/mkv-to-mp4/');
   try {
-    await page.addInitScript(() => { delete (window as any).showSaveFilePicker; });
     await page.setInputFiles('#mkvFile', mkvFile());
     await page.locator('#mkvAudio table').waitFor({ state: 'visible', timeout: 15000 });
     await page.waitForFunction(() => !(document.getElementById('saveBtn') as HTMLButtonElement).disabled, undefined, { timeout: 15000 });
@@ -171,6 +175,54 @@ test('/srt-to-vtt/ loads an SRT file and enables the download', async (t) => {
     await page.locator('#download').waitFor({ state: 'visible', timeout: 15000 });
     await page.waitForFunction(() => !(document.getElementById('download') as HTMLButtonElement).disabled, undefined, { timeout: 15000 });
     assert.equal(await page.locator('#loadError').isVisible(), false);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+// Reads the MKV the page saved, the same way the page reads a file it was given.
+async function subtitleTracksOf(bytes: Buffer) {
+  const src = { size: bytes.length, read: async (offset: number, length: number) => new Uint8Array(bytes.subarray(offset, offset + length)) };
+  return (await listTracks(src)).filter((t) => t.type === 17);
+}
+
+// Clicks Save and returns the bytes of the file the browser downloads.
+async function savedFile(page: Page): Promise<Buffer> {
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.click('#saveBtn')]);
+  return readFileSync(await dl.path());
+}
+
+test('/add-subtitles-to-mkv/ saves an MKV with one more subtitle track', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/add-subtitles-to-mkv/');
+  try {
+    await page.setInputFiles('#mkvFile', mkvFile());
+    await page.locator('#mkvTracks table').waitFor({ state: 'visible', timeout: 15000 });
+    const before = await subtitleTracksOf(Buffer.from(avMkv()));
+    await page.setInputFiles('#subFiles', { name: 'extra.srt', mimeType: 'text/plain', buffer: SRT });
+    await page.waitForFunction(() => !(document.getElementById('saveBtn') as HTMLButtonElement).disabled, undefined, { timeout: 15000 });
+    const after = await subtitleTracksOf(await savedFile(page));
+    assert.equal(after.length, before.length + 1);
+    assert.match(await page.locator('#saveText').innerText(), /Saved/);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('/remove-subtitles-from-mkv/ saves an MKV with one subtitle track fewer', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/remove-subtitles-from-mkv/');
+  try {
+    await page.setInputFiles('#mkvFile', mkvFile());
+    await page.locator('#mkvTracks table').waitFor({ state: 'visible', timeout: 15000 });
+    const before = await subtitleTracksOf(Buffer.from(avMkv()));
+    await page.locator('input[name=removeTrack][value="3"]').check();
+    const after = await subtitleTracksOf(await savedFile(page));
+    assert.equal(after.length, before.length - 1);
+    assert.ok(!after.some((t) => t.number === 3), 'track 3 is gone');
+    assert.match(await page.locator('#saveText').innerText(), /Saved/);
   } finally {
     await close();
   }

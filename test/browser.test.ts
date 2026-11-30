@@ -228,3 +228,40 @@ test('/remove-subtitles-from-mkv/ saves an MKV with one subtitle track fewer', a
   }
   assert.deepEqual(errors, []);
 });
+
+test('/extract-subtitles-from-mkv/ saves the SRT track as text with its cues', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/extract-subtitles-from-mkv/');
+  try {
+    await page.setInputFiles('#mkvFile', mkvFile());
+    const row = page.locator('#mkvTracks tbody tr', { hasText: 'Text (SRT)' });
+    await row.waitFor({ state: 'visible', timeout: 15000 });
+    const [dl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 15000 }),
+      row.getByRole('button', { name: 'Save', exact: true }).click(),
+    ]);
+    const text = readFileSync(await dl.path(), 'utf8');
+    assert.match(text, /Hello/);
+    assert.match(text, /-->/);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('/srt-to-vtt/ downloads a WebVTT file with the cue text', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/srt-to-vtt/');
+  try {
+    await page.setInputFiles('#file', { name: 'extra.srt', mimeType: 'text/plain', buffer: SRT });
+    await page.locator('#loaded').waitFor({ state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => !(document.getElementById('download') as HTMLButtonElement).disabled, undefined, { timeout: 15000 });
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.click('#download')]);
+    const text = readFileSync(await dl.path(), 'utf8');
+    assert.ok(text.startsWith('WEBVTT'), 'starts with WEBVTT');
+    assert.match(text, /Hello/);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});

@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { listRemux, remuxMkv } from '../src/lib/mkvmp4.ts';
+import { scanMp4 } from '../src/lib/mp4.ts';
 
 // Real-file checks with the ffmpeg and ffprobe binaries from the dev-only ffmpeg-static and
 // ffprobe-static packages. src/ never imports this file. A missing binary or encoder skips the test
@@ -236,4 +237,22 @@ test('H.265: remux keeps hvc1 tag and decodes without errors', async (t) => {
   const decode = spawnSync(FFMPEG!, ['-v', 'error', '-i', mp4, '-f', 'null', '-'], { encoding: 'utf8' });
   assert.equal(decode.status, 0);
   assert.equal(decode.stderr, '');
+});
+
+test('MP4 extractor: an MP4 with mov_text subtitles gives the Hello and Bonjour cues', async (t) => {
+  const mkvPath = fixture(t);
+  if (!mkvPath) return;
+  const mp4 = join(dirname(mkvPath), 'film.mp4');
+  try {
+    execFileSync(FFMPEG!, ['-v', 'error', '-y', '-i', mkvPath, '-map', '0', '-c', 'copy', '-c:s', 'mov_text', mp4], { stdio: 'pipe' });
+  } catch (err) {
+    t.skip(`ffmpeg could not make film.mp4: ${String((err as Error).message).split('\n')[0]}`);
+    return;
+  }
+  const { tracks, cues } = await scanMp4(sourceOf(new Uint8Array(readFileSync(mp4))));
+  const decoder = new TextDecoder();
+  const text = Array.from(cues.values()).flat().map((c) => decoder.decode(c.data));
+  assert.equal(tracks.filter((x) => x.kind === 'srt').length, 2, 'both mov_text tracks are listed as text');
+  assert.ok(text.some((s) => s.includes('Hello')), 'the English cue is read');
+  assert.ok(text.some((s) => s.includes('Bonjour')), 'the French cue is read');
 });

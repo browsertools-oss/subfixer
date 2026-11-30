@@ -1,4 +1,2 @@
-- Browser end-to-end tests for /add-subtitles-to-mkv/ and /remove-subtitles-from-mkv/ (save MKV, verify with ffprobe)
-- Browser end-to-end tests for /extract-subtitles-from-mkv/ (download SRT) and /srt-to-vtt/ (download starts with WEBVTT)
-- Growth brief item 3 (or backlog item 5: claims check on oldest unchecked guide)
-- Claims check on three MKV guides: mkv-not-playing-on-iphone-or-tv, put-subtitles-inside-mkv, mkv-wrong-default-subtitles (code line or test for each SubFixer claim)
+- Row 13: growth brief item 3 (or backlog item 5: claims check on oldest unchecked guide)
+- Weekly plan complete: browser tests pass on 4 tool pages, real-file tests pass for MKV to MP4, qa 39 closed, growth items 1 and 2 live

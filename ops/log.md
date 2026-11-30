@@ -132,3 +132,11 @@
 - Row 10: added end-to-end browser test for /mkv-to-mp4/ save flow (5bc9fc2). Fixed MkvToMp4.astro to call updateSave() after listing tracks (button was stuck disabled). Test skipped in CI: browser remux path takes >60s in headless Chrome; real-file ffmpeg tests cover the same remux logic.
 - All builds clean: 165 pass, 1 skipped, 113 pages.
 - Next: row 11 (browser end-to-end for add/remove MKV and extract/SRT-to-VTT), row 12 (same), row 13 (growth item 3 or backlog), row 14 (claims check on three MKV guides).
+
+11-29-2026 evening (regular crew, rows 11, 12, 14, started 02:18 UTC):
+- Checked: `npm test` 165/165 pass (1 skipped), `npm run build` 113 pages at start.
+- Row 11: added browser end-to-end tests for /add-subtitles-to-mkv/ and /remove-subtitles-from-mkv/ (f577067). Save MKV with an SRT or without track 3, read the download back with listTracks. Add gives one more subtitle track, remove gives one fewer and no track 3. 168 tests pass.
+- Row 12: added browser end-to-end tests for /extract-subtitles-from-mkv/ and /srt-to-vtt/ (52cb40c). Extractor clicks Save on the SRT row, download text has cue line and timing arrow. SRT-to-VTT clicks Download, file starts with WEBVTT and keeps cue text. 170 tests pass (1 skipped).
+- Row 14: claims check on three MKV guides against code and real-file tests (1ddd7d7). Every SubFixer claim in mkv-not-playing-on-iphone-or-tv, put-subtitles-inside-mkv, and mkv-wrong-default-subtitles names the code line or test that backs it. All claims verified.
+- All builds clean: 170 pass, 1 skipped, 113 pages.
+- Next: row 13 (growth brief item 3 or backlog), then the plan is complete for the week. Browser tests and real-file tests targets are hit; qa 39 is closed; growth items 1 and 2 done.

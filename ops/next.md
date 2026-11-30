@@ -2,3 +2,4 @@
 - Backlog 5: claims check on the oldest guide not yet checked (compare git log --grep "Claims check" against GUIDES in src/site.ts).
 - Row 5 (ffmpeg) already done (d532473); row 6-7 would follow if row 4 unblocks.
 - Watch shared credit (~$3.39 left, runs out ~12-03); next week plan needed from the boss.
+- (none written)

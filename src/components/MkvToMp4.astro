@@ -41,7 +41,7 @@ const { h1, lede } = Astro.props;
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   let current: any = null;
 
-  function showError(msg) {
+  function showError(msg: string) {
     const e = $('mkvError');
     e.textContent = msg;
     e.hidden = false;
@@ -51,7 +51,7 @@ const { h1, lede } = Astro.props;
     $('mkvError').hidden = true;
   }
 
-  async function listed(file) {
+  async function listed(file: File) {
     clearError();
     $('mkvVideo').replaceChildren();
     $('mkvAudio').replaceChildren();

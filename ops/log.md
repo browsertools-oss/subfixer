@@ -140,3 +140,13 @@
 - Row 14: claims check on three MKV guides against code and real-file tests (1ddd7d7). Every SubFixer claim in mkv-not-playing-on-iphone-or-tv, put-subtitles-inside-mkv, and mkv-wrong-default-subtitles names the code line or test that backs it. All claims verified.
 - All builds clean: 170 pass, 1 skipped, 113 pages.
 - Next: row 13 (growth brief item 3 or backlog), then the plan is complete for the week. Browser tests and real-file tests targets are hit; qa 39 is closed; growth items 1 and 2 done.
+
+11-30-2026 morning (regular crew, row 4 then backlog 2-4b, started 14:18 UTC):
+- Checked: `npm test` passed 161/161 (9 skipped) and `npm run build` completed (113 pages) at start.
+- qa issue 42: fixed Dolby FAQ (drop "every browser" and "nothing is lost"), moved test sentence to new "How is it tested?" FAQ, iPhone/TV guide H2 to "MP4 has sound but no picture on iPhone or Apple TV" (4d0ae53).
+- qa issue 39 leftover: typed MkvToMp4.astro parameters `showError(msg: string)` and `listed(file: File)` (4d0ae53).
+- Backlog 2: browser smoke test for /extract-subtitles-from-mp4/ added to test/browser.test.ts; passes, not skipped. /remove-subtitles-from-mkv/ already had end-to-end test (f577067) (c661283).
+- Backlog 3: ffmpeg test for MP4 extractor: remuxes fixture to mov_text MP4 and checks scanMp4 reads both cues (9da6ee5).
+- Backlog 4b: /mkv-to-mp4/ browser save test measured ~0.9s but streamed download fires before moov is written (only ftyp in bytes); left skipped with measured time logged; real-file ffmpeg tests cover remux (8d79bd6).
+- All builds clean: final test count 171 pass / 0 fail / 1 skipped, build 113 pages.
+- Next: row 4 growth item (awaiting growth brief dated 11-30+), backlog 5 (claims check on oldest unchecked guide).

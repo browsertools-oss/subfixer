@@ -1,2 +1,4 @@
-- Row 13: growth brief item 3 (or backlog item 5: claims check on oldest unchecked guide)
-- Weekly plan complete: browser tests pass on 4 tool pages, real-file tests pass for MKV to MP4, qa 39 closed, growth items 1 and 2 live
+- Row 4 growth item: the growth brief is dated 11-27; wait for the 11-30 brief from the head of growth, then do its first traffic fix.
+- Backlog 5: claims check on the oldest guide not yet checked (compare git log --grep "Claims check" against GUIDES in src/site.ts).
+- Row 5 (ffmpeg) already done (d532473); row 6-7 would follow if row 4 unblocks.
+- Watch shared credit (~$3.39 left, runs out ~12-03); next week plan needed from the boss.

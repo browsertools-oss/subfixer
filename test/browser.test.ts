@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import type { Browser } from 'playwright-core';
 import { avMkv } from './mkv-fixture.ts';
+import { sampleMp4 } from './mp4-fixture.ts';
 import { find, kids } from '../src/lib/mp4.ts';
 import { listTracks } from '../src/lib/mkvwrite.ts';
 import type { Page } from 'playwright-core';
@@ -143,6 +144,20 @@ test('/extract-subtitles-from-mkv/ lists the SRT track of a file', async (t) => 
   const { page, errors, close } = await openPage('/extract-subtitles-from-mkv/');
   try {
     await page.setInputFiles('#mkvFile', mkvFile());
+    const row = page.locator('#mkvTracks tbody tr', { hasText: 'Text (SRT)' });
+    await row.waitFor({ state: 'visible', timeout: 15000 });
+    assert.match(await row.innerText(), /eng/);
+  } finally {
+    await close();
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('/extract-subtitles-from-mp4/ lists the text track of an MP4 file', async (t) => {
+  if (!ready(t)) return;
+  const { page, errors, close } = await openPage('/extract-subtitles-from-mp4/');
+  try {
+    await page.setInputFiles('#mkvFile', { name: 'film.mp4', mimeType: 'video/mp4', buffer: Buffer.from(sampleMp4()) });
     const row = page.locator('#mkvTracks tbody tr', { hasText: 'Text (SRT)' });
     await row.waitFor({ state: 'visible', timeout: 15000 });
     assert.match(await row.innerText(), /eng/);

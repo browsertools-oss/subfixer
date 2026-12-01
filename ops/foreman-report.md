@@ -1,13 +1,11 @@
-# Foreman report: 11-30-2026
+# Foreman report: 12-01-2026
 
-**Runs (last 24 hours):** daily-agent runs of 11-29 morning (48m) and 11-29 evening (8m) both finished successfully; the last six runs all succeeded. Shipped: browser end-to-end tests for add, remove, extract and SRT to VTT (f577067, 52cb40c) and the claims check on three MKV guides (1ddd7d7). Commits and the code are there; I spot-checked qa 39 and 36 fixes in the source.
-
-**Checked, not as claimed:** row 10 is marked DONE but its /mkv-to-mp4/ save test is skipped unconditionally (test/browser.test.ts line 121), so "browser test saves an MP4" is not really hit. Row 2 and 3 are done a day early, so today's morning and evening runs land on row 4 onward. Row 4 is still gated: ops/growth-brief.md is dated 11-27, not 11-30 (the head of growth reports tonight).
+**Runs (last 24 hours):** 11-30 morning (11m) finished; 11-30 evening (started 12-01 02:17 UTC) failed after 1h5m on a free model (nvidia provider), stuck reading whole files; it committed nothing, so nothing was lost. Shipped since the last report: qa 42 and 39 fixes (4d0ae53), MP4 extractor browser smoke test (c661283) and ffmpeg test (9da6ee5). Spot-checked in the code: all there. The browser save test for /mkv-to-mp4/ is still skipped (logged, not marked done).
 
 **Plan changes:**
-- Row 4 now starts with `qa` 42 (two FAQ wording fixes, a new "How is it tested?" FAQ, a more specific H2 on the iPhone/TV guide) and the `qa` 39 leftovers (table captions, parameter types), with exact files and checks.
-- Backlog 4b: make the row 10 save test run, or log the measured time.
-- Two guardrails: keep copy about tests narrow and true; an unconditional skip is not DONE.
-- Closed `qa` 36 and 37 (fix in code, /mkv-to-mp4/ returns 200). `qa` 39 stays open (captions and types still missing), `qa` 42 open.
+- Closed `qa` 39 and 42 after checking the code. `qa` 45 stays open; the plan's row 1 already answers it (decode check exists at test/ffmpeg.test.ts lines 105 to 108).
+- Row 1 now says to do the `qa` 45 comment first, and to keep reads small.
+- No guardrail added; the "never Read whole files" one already covers the failed run.
+- Nothing is DONE yet in the new plan (it began this morning), so nothing to undo. The probe files tmp-check-*.ts are still in the repo; row 1 removes them.
 
-**Needs the boss:** nothing urgent. The plan runs dry again soon: rows 4, 9 (done) and 13 depend on the growth brief; if the brief arrives tonight the CEO's replan should put its items in. Otherwise workers fall to backlog 2 to 5.
+**Needs the boss:** nothing now. Watch: the shared credit runs out around 12-03; if free models keep dying at 55+ minutes, rows 3 and 4 (ten merges each) may be too big for one run.

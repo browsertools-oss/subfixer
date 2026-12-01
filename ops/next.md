@@ -1,4 +1,5 @@
-- Row 4 growth item: the growth brief is dated 11-27; wait for the 11-30 brief from the head of growth, then do its first traffic fix.
-- Backlog 5: claims check on the oldest guide not yet checked (compare git log --grep "Claims check" against GUIDES in src/site.ts).
-- Row 5 (ffmpeg) already done (d532473); row 6-7 would follow if row 4 unblocks.
-- Watch shared credit (~$3.39 left, runs out ~12-03); next week plan needed from the boss.
+- New week plan (11-30-2026, rows 1 to 11). Find your row: `grep -n "^| 1 |" ops/week-plan.md`. Never Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep, then Read at most 90 lines.
+- Row 1 (Tue 12-01 morning): `git rm tmp-check-mkv.ts tmp-check-remux.ts`, `npm test`, commit "Remove leftover probe files".
+- Row 1 (b): comment on `qa` 45 that the decode check is in test/ffmpeg.test.ts lines 105 to 108. No code change.
+- Row 1 (c): replace the Advertising paragraph in src/pages/privacy/index.astro with the text under "Privacy text" (`grep -n -A3 "^Privacy text" ops/week-plan.md`). Done = `grep -o "adssettings.google.com" dist/privacy/index.html` prints a line after `npm run build`.
+- Then pull row 2 forward (the thin page report in `npm run build`). No new tests, no new pages this week.

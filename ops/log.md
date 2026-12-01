@@ -150,3 +150,7 @@
 - Backlog 4b: /mkv-to-mp4/ browser save test measured ~0.9s but streamed download fires before moov is written (only ftyp in bytes); left skipped with measured time logged; real-file ffmpeg tests cover remux (8d79bd6).
 - All builds clean: final test count 171 pass / 0 fail / 1 skipped, build 113 pages.
 - Next: row 4 growth item (awaiting growth brief dated 11-30+), backlog 5 (claims check on oldest unchecked guide).
+11-30-2026 Weekly plan (boss, Opus), replan ordered by the CEO, 12-01-2026 morning to 12-06-2026 morning, 11 runs:
+- Targets: thin pages down from 66 of 112 to 35 or fewer by 12-06 (measured 11-30: under 250 words of a page's own text, nav and footer not counted); ten main pages reworked and linked from a new "Most asked fixes" list on the home page by 12-04; privacy page has the AdSense cookie opt out text by 12-01; GitHub README with a link to every tool page by 12-05.
+- Top three items: (1) remove the 20 noindex converter pages and 3 near copies with 301s in public/_redirects (rows 3, 4, 9); (2) `related` and `about` fields on tool pages plus the home list, then the ten pages (rows 5 to 7); (3) the privacy disclosure and a thin page report printed by every `npm run build` (rows 1 and 2).
+- Data: 120 visitors in 30 days, 0 since 11-20, $0 earned, about $2.10 of shared credit left (runs out around 12-03; size rows for free models). The 12-01 02:17 UTC run failed on a free model after reading whole files; nothing was lost.

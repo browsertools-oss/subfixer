@@ -217,6 +217,14 @@ export const PAGES: ToolPage[] = [
       before: '1\n00:10:00,000 --> 00:10:02,000\nLine at ten minutes\n\n2\n01:30:00,000 --> 01:30:02,500\nLine at an hour and a half\n',
       after: '1\n00:09:35,425 --> 00:09:37,343\nLine at ten minutes\n\n2\n01:26:18,821 --> 01:26:21,219\nLine at an hour and a half\n',
     },
+    about: {
+      h2: 'Why the frame rate changes the timing',
+      p: [
+        'A subtitle file stores times, not frames, so nothing in the file says which rate it was made for. When a film is moved between 23.976, 24, 25, 29.97 and 30 fps, its running time changes, and subtitles timed for the older copy drift further off the longer it plays. The tool multiplies every time by the rate the subtitles were made for divided by the rate of your video.',
+        'Start and end times move by the same ratio, so a line still begins and ends where it should in the new copy. The words, the line order and the cue numbers keep their values, and ASS or SSA styling is carried through untouched.',
+        'For the common PAL to film case there is a one-pair page: <a href="/convert-25-fps-to-23976/">convert 25 to 23.976 fps</a>. If the gap is the same from start to finish instead, <a href="/shift-subtitle-timing/">shift timing</a> is the right tool.',
+      ],
+    },
     faq: [
       {
         q: 'Where do I find my video’s frame rate?',
@@ -479,6 +487,14 @@ export const PAGES: ToolPage[] = [
     example: {
       before: '1\n00:00:01,000 --> 00:00:03,000\nFirst line\n\n2\n00:00:04,000 --> 00:00:06,000\nSecond line\n\n3\n00:00:08,000 --> 00:00:10,000\nThird line\n',
       after: '1\n00:00:01,000 --> 00:00:03,000\nFirst line\n\n2\n00:00:04,000 --> 00:00:06,000\nSecond line\n\n3\n00:00:10,000 --> 00:00:12,000\nThird line\n',
+    },
+    about: {
+      h2: 'Only the lines from the one you pick move',
+      p: [
+        'This is different from <a href="/shift-subtitle-timing/">shift timing</a>, which moves every line in the file. Here the offset is applied from the line you pick onward, and the lines before it keep their times exactly.',
+        'That suits a cut, an ad break or a reel change that pushed the second half of the video out by a fixed amount. The line you pick and every later one move by the offset you type.',
+        'If the whole file is early or late by the same amount, shift timing handles it in one pass. If the gap grows as the video plays, the cause is a frame rate, and <a href="/convert-25-fps-to-23976/">a frame-rate conversion</a> fixes that instead. The file is read in your browser and nothing is uploaded.',
+      ],
     },
     faq: [
       {
@@ -901,6 +917,14 @@ export const PAGES: ToolPage[] = [
       '"The same line repeated" is ticked. Tick other clean-up options if you want them too.',
       'Check the removed lines in the table, then download.',
     ],
+    about: {
+      h2: 'What the duplicate clean-up changes',
+      p: [
+        'The words are compared with formatting tags removed, so an italic line and the same line plain are a match. Besides the copy that comes straight after, the check also catches a repeat that appears while one of the seven lines before it, with the same words, is still on screen. The first copy stays and takes the later end time, so the text does not vanish early, and the later copy is removed.',
+        'Every other line keeps its words and its times, and ASS or SSA styling is not touched. The result shows in the table as you go, so you can check what was removed before you download.',
+        'If the problem is overlapping lines rather than repeats, or lines that stay up too briefly, <a href="/fix-subtitle-timing/">fix subtitle timing</a> sets a gap and a shortest time instead of deleting anything.',
+      ],
+    },
     faq: [
       { q: 'Which lines count as duplicates?', a: 'Lines with the same words, ignoring formatting, that follow each other within half a second, or that are both on screen at the same time.' },
       { q: 'Is the file renumbered?', a: 'Yes. Lines are put in time order and numbered again from 1, or from any number you pick next to Save as.' },

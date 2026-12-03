@@ -305,6 +305,13 @@ export const PAGES: ToolPage[] = [
       after: '1\n00:00:01,000 --> 00:00:02,500\n<i>Hello</i>\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n',
       note: 'The WEBVTT line is dropped, cue numbers are added, and the dot before the milliseconds becomes a comma. The text and the timing stay the same.',
     },
+    about: {
+      h2: 'What changes from WebVTT to SRT',
+      p: [
+        'The converter reads the cues, not the file name, so a WebVTT file saved as .srt still works. The WEBVTT header, any cue identifier and the cue settings on the timing line are dropped. Each cue is numbered from one, and the arrow line uses the SRT form with a comma before the milliseconds.',
+        'The text is carried over as it was, apart from HTML tags that SRT does not use. Italic, bold and underline tags stay as tags, and character escapes such as &amp; are turned back into the real characters. Line breaks inside a cue stay where they were. SRT has no place for voice or class labels, so those tags are removed and their words remain.',
+      ],
+    },
     faq: [
       { q: 'Does the converter keep the times?', a: 'The times stay the same, and only the dot before the milliseconds becomes a comma. The guide on VLC not showing subtitles uses this converter when a file with an .srt name is really WebVTT.' },
       { q: 'What if a file with an .srt name starts with WEBVTT?', a: 'The converter reads the content, not the name, so a file with an .srt name converts the same way. The guide on Plex not finding your SRT explains how to check which format a file really is.' },
@@ -645,6 +652,13 @@ export const PAGES: ToolPage[] = [
       after: 'Hello there\nWhat time is it?\n',
       note: 'Each subtitle becomes one line with the tags stripped. Numbering and times are dropped; "Text with times" keeps them in brackets.',
     },
+    about: {
+      h2: 'What the transcript leaves out',
+      p: [
+        'A plain text transcript keeps the words and drops the structure of the subtitle file. Cue numbers, arrow lines and styling tags are removed. When a cue has more than one line, the lines are joined with a space, so each subtitle becomes one line of text in the transcript.',
+        'Choose "Text with times" to keep the start and end of each cue in square brackets before its line. The times use the same hour, minute, second and millisecond form as the subtitle file. The download is UTF-8 text with Windows line endings, which Notepad, TextEdit and most editors read. A final newline is added at the end of the file. A cue whose text is only tags is dropped before the transcript is written.',
+      ],
+    },
     faq: [
       { q: 'What does the text look like?', a: 'Each subtitle becomes one line, with its own line breaks joined by a space. With times, each line starts with [00:01:02,500 - 00:01:04,000].' },
       PRIVACY_FAQ,
@@ -687,6 +701,13 @@ export const PAGES: ToolPage[] = [
     lede: 'Make a Word document from a subtitle file, as running text or as a table with the start and end time of each line. Useful for translation, review and scripts.',
     description: 'Convert SRT, VTT or ASS subtitles to a Word .docx file, as text or as a table with timestamps. Free, made in your browser.',
     steps: ['Drop in your subtitle file.', 'Choose "Word, as text" or "Word, as a table" under Save as.', 'Download the .docx file.'],
+    about: {
+      h2: 'What the Word document contains',
+      p: [
+        'As running text, each subtitle becomes a paragraph, and a line break inside a cue becomes a break inside the paragraph. As a table, the document has four columns: the line number, the start time, the end time and the text. The start and end times are set in a monospace font so the digits line up, and the header row repeats if the table runs onto another page.',
+        'The document is a standard .docx built in the browser, not a renamed text file. Styling tags are removed and the words keep only line breaks. A bold title at the top names the file, and the table keeps the cues in the order they had in the source. Running text puts each cue in its own paragraph with no cue numbers or times, which suits translation and review. The table option keeps the times beside each line, which is easier when you compare the words with the video.',
+      ],
+    },
     faq: [
       { q: 'Will it open in Google Docs or Pages?', a: 'Yes. The file is a standard .docx, which Word, Google Docs, Pages and LibreOffice all open.' },
       PRIVACY_FAQ,
@@ -702,6 +723,13 @@ export const PAGES: ToolPage[] = [
     lede: 'Get a spreadsheet with one row per subtitle: number, start, end, length in seconds and text. Handy for translation lists and timing reviews.',
     description: 'Convert SRT, VTT or ASS subtitles to an Excel .xlsx or a CSV file with one row per line and its timestamps. Free and private.',
     steps: ['Drop in your subtitle file.', 'Output is preset to Excel. Pick CSV instead if you prefer.', 'Download the spreadsheet.'],
+    about: {
+      h2: 'What the spreadsheet looks like',
+      p: [
+        'The workbook has one sheet named Subtitles. The first row is a bold header: Number, Start, End, Duration (s) and Text. That header row is frozen, so it stays on screen as you scroll. Each subtitle fills one row, and the duration column is a real number, in seconds, that comes from subtracting the start from the end.',
+        'The number and duration cells hold numbers, so you can sort or total them in Excel. The text cell has subtitle tags removed and wraps inside a wide column, while the time columns are narrower and hold text such as 00:01:02,500. The file is written in the browser as an .xlsx workbook, so nothing is uploaded. The sheet name and the column order are fixed, so an export from one file opens the same way as an export from another. Blank cues are dropped before the rows are written, and a long line wraps in its cell rather than pushing the other columns aside. The header uses a bold font, and the text column is the widest on the sheet.',
+      ],
+    },
     faq: [
       { q: 'Can I turn the spreadsheet back into subtitles?', a: 'Not yet. For now, edit text and times in the line editor here and save as SRT.' },
       PRIVACY_FAQ,

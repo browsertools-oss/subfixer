@@ -1,4 +1,4 @@
-- Row 8 (Fri 12-04 evening, README spec): write README.md with three tool lists plus Video files, a Guides line, a "How it is tested" section checked against package.json and test/browser.test.ts plus test/ffmpeg.test.ts, and Build steps. Every link must match a `slug:` in src/site.ts; no dashes; 300 to 500 words.
-- Every other row from 3 to 11 is done or pulled forward. After the README, add the README target line to ops/log.md and re-check the At a glance targets.
-- Thin pages are 14 of 89 and the site builds 90 pages; `NOINDEX` is empty, merges A, B and C are done, and the ten pages and About rewrite are done.
+- The 12-01 to 12-06 week plan is complete: rows 3 to 11 are DONE. README.md exists with every tool and guide link checked against src/site.ts.
+- Targets from At a glance: thin pages 14 of 89 (target 35 or fewer), ten pages done with the home list, privacy ad cookie opt out present, README done. Visitors were 0 since 11-20 and are not in the crew's hands.
+- Next run: re-check the numbers after a full fresh build, then ask the boss for the next piece of work (new plan or growth items). No new tests or pages unless the boss asks.
 - Tests: `npm test` 172 pass, 0 fail, 0 skipped. Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.

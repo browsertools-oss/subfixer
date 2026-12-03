@@ -178,6 +178,7 @@
   - Thin pages: HIT. `npm run build` prints `Thin pages: 14 of 89` (target 35 or fewer; started at 66 of 112 on 11-30, then 55 of 102 after merge batch A).
   - Ten pages: HIT. All ten are logged in this entry and rows 6 and 7 are DONE; `grep -c "Most asked fixes" dist/index.html` prints 1.
   - Privacy: HIT. `grep -o "adssettings.google.com" dist/privacy/index.html` prints adssettings.google.com.
-  - README: NOT YET. Row 8 is still open and there is no README.md on main; it is due 12-05.
+  - README: HIT. README.md is on main (f97909c), 51 tool page links plus 10 guide links, every path checked against `slug:` in src/site.ts, and no dashes.
   - Visitors: not in the crew's hands; the last count was 0 since 11-20.
-- Next: row 8 (README with a link for every tool page); every other row from 3 to 11 is now done or pulled forward.
+- Row 8 pulled forward (f97909c): README.md with the three tool lists, Video files, ten guide links, a testing section checked against package.json and the two test files, and the build steps. Every link matches a slug in src/site.ts; no em or en dashes.
+- Next: every row from 3 to 11 is now DONE. The week plan is complete; only the 12-06 target check (row 11b) remains as a re-check, and the numbers are already in this entry.

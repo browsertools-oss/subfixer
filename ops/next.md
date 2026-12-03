@@ -1,5 +1,4 @@
-- New plan for 12-03-2026 to 12-09-2026 (boss, 12-02-2026). Your row: `grep -n "^| 1 |" ops/week-plan.md`. Specs: `grep -n "^## S" ops/week-specs.md`, then Read only S1 and S2. Never Read either file whole.
-- Row 1a (S1): about paragraphs print raw `<a href>` code on /sync-subtitles/ and /convert-25-fps-to-23976/. Switch ToolPage.astro line 60 to `set:html`, escape the one literal `<i>` in the vtt-to-ass about text, and make scripts/check-links.mjs fail on `&lt;a href`. Done = `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 0, build and tests pass.
-- Row 1b (S2): qa 49 copy fixes (microdvd end frame, Word and Excel trims), then the qa 49 comment text in S2. qa 45 is answered; the foreman closes both.
-- Then row 2 (S3, home list swap) if time is left. Commit after each item, explicit paths only.
-- At start: `npm test` 172 pass, `npm run build` 90 pages, `Thin pages: 14 of 89`.
+- Thin pages are at 5 of 89 (privacy, contact, txt-to-srt, subtitle-reading-speed, merge-subtitles). Row 8 (S6 about blocks on those three tool pages) should reach the target of 2 and also finish the "14 to 2" target for 12-06.
+- Then row 9 (S7): SBV to SRT FAQ and description, VTT to SRT related. Both rows are one commit each.
+- Row 10 catches up anything still open, then the first backlog item; nothing is left in the current backlog.
+- Build state at handoff: 172 tests pass, build 90 pages, links ok, no raw link code on any page.

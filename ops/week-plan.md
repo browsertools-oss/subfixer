@@ -61,7 +61,7 @@ Targets:
 
 | Row | Run (Pacific) | Starts (UTC) | Items |
 |---|---|---|---|
-| 1 | Thu 12-03 morning | 12-03 14:17 | (a) S1: about links render as links, build fails on raw link code. (b) S2: qa 49 copy fixes, comment on qa 49. Two commits. |
+| 1 | Thu 12-03 morning | 12-03 14:17 | (a) First, the open qa issue: S2, qa 49 copy fixes, comment on qa 49 (the _redirects point needs no change: build and link check pass, foreman checked 12-03). (b) S1: about links render as links, build fails on raw link code (foreman 12-03: `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 1 now). Two commits. |
 | 2 | Thu 12-03 evening | 12-04 02:17 | S3: HOME_TOP swap, fix-subtitle-timing lede and related, srt-editor H1. One commit. |
 | 3 | Fri 12-04 morning | 12-04 14:17 | S4: sup-to-srt lede, description, two FAQs, MKV FAQ, related, about block. Target "convert sup to srt online". One commit. |
 | 4 | Fri 12-04 evening | 12-05 02:17 | S5: sup-to-srt guide, four-step path, SRT back into MKV, italics, dateModified. One commit. |

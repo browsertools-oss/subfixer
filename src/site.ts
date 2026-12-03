@@ -64,7 +64,7 @@ export const GUIDES = [
 
 // Guides shown under "Fix a common problem" on the home page. Each slug must be in GUIDES.
 export const HOME_GUIDES = ['vlc-subtitles-not-showing', 'plex-subtitles-not-showing', 'subtitles-out-of-sync', 'subtitles-weird-characters', 'chromecast-subtitles-not-showing', 'subtitles-too-fast'];
-export const HOME_TOP = ['/mkv-to-mp4/', '/extract-subtitles-from-mkv/', '/add-subtitles-to-mkv/', '/extract-subtitles-from-mp4/', '/shift-subtitle-timing/', '/sync-subtitles/', '/convert-25-fps-to-23976/', '/fix-subtitle-encoding/', '/guides/plex-subtitles-out-of-sync/', '/guides/mkv-not-playing-on-iphone-or-tv/'];
+export const HOME_TOP = ['/sup-to-srt/', '/sync-subtitles/', '/fix-subtitle-timing/', '/vtt-to-srt/', '/sbv-to-srt/', '/srt-editor/', '/remove-duplicate-subtitles/', '/mkv-to-mp4/', '/extract-subtitles-from-mkv/', '/guides/plex-subtitles-out-of-sync/'];
 
 const PRIVACY_FAQ = {
   q: 'Is my subtitle file uploaded anywhere?',
@@ -490,7 +490,7 @@ export const PAGES: ToolPage[] = [
     mode: 'edit',
     group: 'Text',
     title: 'SRT editor online: edit subtitle text and timing',
-    h1: 'Edit subtitle lines',
+    h1: 'SRT editor: edit subtitle lines online',
     lede: 'Change the text or the start and end time of any line, delete lines, or add new ones. Problems like overlaps and empty lines are marked as you go.',
     description:
       'Free online SRT and VTT editor. Edit subtitle text and timestamps, add or delete lines, and see overlaps and empty lines flagged. Nothing is uploaded.',
@@ -803,12 +803,13 @@ export const PAGES: ToolPage[] = [
   {
     slug: 'fix-subtitle-timing',
     guide: 'subtitles-out-of-sync',
+    related: ['/sync-subtitles/', '/shift-subtitle-timing/', '/guides/subtitles-out-of-sync/'],
     mode: 'timing',
     group: 'Timing',
     preset: { symptom: 'flicker' },
     title: 'Fix subtitle timing: overlaps, flicker, hanging lines',
     h1: 'Fix overlapping and flickering subtitles',
-    lede: 'Some lines cover each other, some blink past and some hang on screen long after the talking stops. This tidies all of them at once and leaves the start times alone.',
+    lede: 'Lines that cover each other, blink past or hang on screen after the talking stops are tidied at once, and start times stay. If every line is early, late or drifting instead, use Sync subtitles or Shift timing.',
     description: 'Fix overlapping subtitle lines, add a gap between lines, and set the shortest and longest time on screen. SRT, VTT, ASS. Free, in your browser.',
     steps: [
       'Drop in your subtitle file, or a whole season.',

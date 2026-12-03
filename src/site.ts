@@ -307,6 +307,7 @@ export const PAGES: ToolPage[] = [
   {
     slug: 'vtt-to-srt',
     guide: 'srt-vtt-ass',
+    related: ['/srt-to-vtt/', '/fix-subtitle-encoding/', '/guides/srt-vtt-ass/'],
     mode: 'convert',
     group: 'Convert',
     preset: { out: 'srt' },
@@ -428,7 +429,7 @@ export const PAGES: ToolPage[] = [
     title: 'SBV to SRT converter: YouTube captions to SRT',
     h1: 'Convert YouTube SBV to SRT',
     lede: 'YouTube Studio can download captions as .sbv files. Convert them to SRT to use in VLC, Plex or a video editor.',
-    description: 'Convert YouTube SBV captions to SRT, which works in most players and editors. Free, and it runs in your browser.',
+    description: 'Convert YouTube Studio SBV captions to SRT for VLC, Plex, TVs and video editors. Free, no sign-up, and the file stays in your browser.',
     steps: ['Drop in your .sbv file.', 'Output is preset to SRT.', 'Download the .srt file.'],
     example: {
       before: '0:00:01.000,0:00:02.500\n<i>Hello</i>\n\n0:00:04.000,0:00:06.000\nWhat time is it?\n',
@@ -443,6 +444,7 @@ export const PAGES: ToolPage[] = [
       ],
     },
     faq: [
+      { q: 'Why does YouTube give me an .sbv file?', a: 'SBV is the caption format YouTube made for its own uploads. YouTube Studio offers SBV, SRT and VTT when you download captions for your own video, so you can pick SRT there. If you already have the .sbv, convert it here.' },
       { q: 'Where do I get an SBV file from YouTube?', a: 'In YouTube Studio, open Subtitles and pick the video. On the language row, open the options menu (three dots) and choose Download. YouTube offers .sbv, .srt and .vtt. This works for videos on a channel you can sign into.' },
       { q: 'How is SBV different from SRT?', a: 'SBV puts the start and end time on one line separated by a comma and has no line numbers. SRT numbers each line and uses an arrow between the times. The text is the same.' },
       PRIVACY_FAQ,

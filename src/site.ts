@@ -885,9 +885,9 @@ export const PAGES: ToolPage[] = [
     mode: 'clean',
     group: 'Text',
     preset: { clean: 'dupes' },
-    title: 'Remove duplicate subtitle lines from SRT files online',
-    h1: 'Remove duplicate subtitle lines',
-    lede: 'The same line twice in a row, or a copy sitting on top of the first one. Duplicates get merged into one line that runs for the time of both.',
+    title: 'Remove duplicate subtitles from SRT files online',
+    h1: 'Remove duplicate subtitles',
+    lede: 'A duplicate is the same line, ignoring formatting, that comes within half a second of the one before or appears again while an earlier copy is still on screen, and the copies become one line that runs for the time of both.',
     description: 'Remove duplicate and doubled lines from SRT, VTT and ASS subtitles. Merges repeats into one line and renumbers the file. Free, in your browser.',
     steps: [
       'Drop in your subtitle file.',

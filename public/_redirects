@@ -38,3 +38,9 @@
 /lrc-to-vtt /lrc-to-srt/ 301
 /lrc-to-txt/ /lrc-to-srt/ 301
 /lrc-to-txt /lrc-to-srt/ 301
+/sup-to-vtt/ /sup-to-srt/ 301
+/sup-to-vtt /sup-to-srt/ 301
+/sup-to-ass/ /sup-to-srt/ 301
+/sup-to-ass /sup-to-srt/ 301
+/microdvd-sub-to-vtt/ /microdvd-sub-to-srt/ 301
+/microdvd-sub-to-vtt /microdvd-sub-to-srt/ 301

@@ -1,5 +1,4 @@
 - Row 8 (Fri 12-04 evening, README spec): write README.md with three tool lists plus Video files, a Guides line, a "How it is tested" section checked against package.json and test/browser.test.ts plus test/ffmpeg.test.ts, and Build steps. Every link must match a `slug:` in src/site.ts; no dashes; 300 to 500 words.
-- Row 9b: the About page rewrite, two paragraphs checked against package.json and the ffmpeg and browser tests before committing.
-- Rows 10 and 11: about text for the last converter pages, then the target check line by line (thin pages, ten pages, privacy grep, README).
-- Thin pages are 23 of 89 after merge batch C, and all three merges (A, B, C) are done. `NOINDEX` is empty and the site builds 90 pages.
+- Rows 10 and 11: add about text to srt-to-excel, srt-to-word, srt-to-txt, vtt-to-srt, then ass-to-srt, srt-to-ass, sbv-to-srt and dfxp-to-srt; finish with the target check line by line.
+- Thin pages are 22 of 89. Merges A, B and C are done, `NOINDEX` is empty, the ten pages are done, and the site builds 90 pages.
 - Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.

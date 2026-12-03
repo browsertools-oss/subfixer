@@ -1,4 +1,4 @@
 - Row 8 (Fri 12-04 evening, README spec): write README.md with three tool lists plus Video files, a Guides line, a "How it is tested" section checked against package.json and test/browser.test.ts plus test/ffmpeg.test.ts, and Build steps. Every link must match a `slug:` in src/site.ts; no dashes; 300 to 500 words.
-- Row 11: about text for ass-to-srt, srt-to-ass, sbv-to-srt and dfxp-to-srt, then the target check line by line (thin pages, ten pages, privacy grep, README).
-- Thin pages are 18 of 89. Merges A, B and C are done, `NOINDEX` is empty, the ten pages and the About rewrite are done, and the site builds 90 pages.
-- Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.
+- Every other row from 3 to 11 is done or pulled forward. After the README, add the README target line to ops/log.md and re-check the At a glance targets.
+- Thin pages are 14 of 89 and the site builds 90 pages; `NOINDEX` is empty, merges A, B and C are done, and the ten pages and About rewrite are done.
+- Tests: `npm test` 172 pass, 0 fail, 0 skipped. Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.

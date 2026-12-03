@@ -107,8 +107,9 @@ export const PAGES: ToolPage[] = [
     mode: 'shift',
     group: 'Timing',
     title: 'Shift subtitle timing online: delay or advance an SRT file',
-    h1: 'Shift subtitle timing',
-    lede: 'Move every line earlier or later by the same amount. Works with SRT, VTT, ASS and SSA, and keeps ASS styling intact.',
+    h1: 'Shift subtitle timing: delay or advance every line',
+    lede: 'Subtitles early or late by the same amount all the way through? Move every line earlier or later at once. Works with SRT, VTT, ASS and SSA, and keeps ASS styling intact.',
+    related: ['/sync-subtitles/', '/shift-subtitles-from-a-line/', '/guides/vlc-subtitle-delay/'],
     description:
       'Delay or advance every subtitle in an SRT, VTT or ASS file by a fixed number of seconds. Free, and the file never leaves your browser.',
     steps: [
@@ -157,6 +158,7 @@ export const PAGES: ToolPage[] = [
     preset: { from: 25, to: 24000 / 1001 },
     title: 'Convert 25 fps to 23.976 fps subtitles (PAL to NTSC)',
     h1: 'Convert subtitles from 25 to 23.976 fps',
+    related: ['/sync-subtitles/', '/change-subtitle-frame-rate/', '/guides/23976-vs-25-fps-subtitles/'],
     lede: 'Subtitles made for a 25 fps (PAL) release drift ahead on a 23.976 fps file, about 2.5 seconds per minute. This tool stretches every timestamp by the exact ratio so they line up again.',
     description:
       'Fix subtitles that drift out of sync because they were timed for 25 fps PAL video. Convert SRT, VTT and ASS timing to 23.976 fps free in your browser.',
@@ -169,6 +171,13 @@ export const PAGES: ToolPage[] = [
       before: '1\n00:10:00,000 --> 00:10:02,500\nAre we there yet?\n\n2\n01:30:00,000 --> 01:30:02,500\nAlmost home.\n',
       after: '1\n00:10:25,625 --> 00:10:28,232\nAre we there yet?\n\n2\n01:33:50,625 --> 01:33:53,232\nAlmost home.\n',
       note: 'Every time is multiplied by 25 ÷ 23.976 (about 1.0427). The line at 00:10:00 moves to 00:10:25,625 and the one at 01:30:00 moves to 01:33:50,625.',
+    },
+    about: {
+      h2: 'Why 25 fps subtitles drift on a 23.976 fps film',
+      p: [
+        'European PAL releases run at 25 frames a second, and most film releases run at 23.976. The same film is about 4% shorter at 25 fps, so subtitles timed for that copy are a little early at first and get further ahead as it plays, about 2.5 seconds a minute. By the end of a two hour film the lines are about 5 minutes early.',
+        'An SRT file stores times, not frames, so the file cannot tell you which rate it was made for. A shift cannot fix the drift because the gap keeps growing. This tool multiplies every time by 25 / 23.976, the exact rate 24000 / 1001, which makes the file about 4.3% longer. If the subtitles drift the other way, late and later, they were made for 23.976 and the video is 25: use <a href="/change-subtitle-frame-rate/">Change frame rate</a> with the rates swapped.',
+      ],
     },
     faq: [
       {
@@ -218,8 +227,9 @@ export const PAGES: ToolPage[] = [
     slug: 'sync-subtitles',
     mode: 'sync',
     group: 'Timing',
-    title: 'Sync SRT by two points: fix drifting subtitles online',
-    h1: 'Sync subtitles to two points',
+    title: 'Sync subtitles online: fix drifting SRT with two lines',
+    h1: 'Sync subtitles online by two lines',
+    related: ['/shift-subtitle-timing/', '/convert-25-fps-to-23976/', '/guides/subtitles-out-of-sync/'],
     lede: 'Enter when one early line and one late line are actually spoken. The tool stretches and moves every other line to match, which fixes an offset and a drift together.',
     description:
       'Resync drifting subtitles by matching two lines to the video. This fixes a fixed offset and frame-rate drift in one go for SRT, VTT and ASS files, free in your browser.',
@@ -232,6 +242,13 @@ export const PAGES: ToolPage[] = [
       before: '1\n00:00:02,000 --> 00:00:04,000\nFirst line\n\n2\n00:05:00,000 --> 00:05:02,000\nMiddle line\n\n3\n00:09:48,000 --> 00:09:50,000\nLast line\n',
       after: '1\n00:00:05,000 --> 00:00:07,031\nFirst line\n\n2\n00:05:07,577 --> 00:05:09,608\nMiddle line\n\n3\n00:10:00,000 --> 00:10:02,031\nLast line\n',
       note: 'Lines 1 and 3 are pinned to the times you type, here 00:00:05 and 00:10:00. The line in between is stretched to fit.',
+    },
+    about: {
+      h2: 'When two lines beat a simple shift',
+      p: [
+        'A shift moves every line by the same amount, so it fixes subtitles that are early or late by a fixed time. When the gap grows as the film goes on, one number cannot fix it. That happens when the subtitles were timed for a different frame rate, or when the two copies of the film are different cuts.',
+        'With two lines, the tool works out both the offset and the stretch and applies them to every line. The two lines you type are pinned exactly, and the lines between them are moved by the same scale, so the middle of the film lines up as well. Pick one line near the start and one near the end, because points far apart give the most exact stretch. If the subtitles are fine and then jump at one scene, use <a href="/shift-subtitles-from-a-line/">Shift from a line</a> instead.',
+      ],
     },
     faq: [
       {
@@ -320,7 +337,8 @@ export const PAGES: ToolPage[] = [
     mode: 'encoding',
     group: 'Text',
     title: 'Fix subtitle encoding: repair garbled text in SRT',
-    h1: 'Fix garbled subtitle characters',
+    h1: 'Fix subtitle encoding: garbled letters back to normal',
+    related: ['/guides/subtitles-weird-characters/', '/srt-validator/', '/guides/plex-subtitles-not-showing/'],
     lede: 'Accents showing up as Ã© or Ä‡, or letters turned into question marks? The file uses an old encoding. Pick the right one and save it as UTF-8, what current players expect.',
     description:
       'Repair SRT subtitles with broken accents and symbols. It detects Windows-1250/1251/1252, ISO-8859 and other encodings and saves the file as UTF-8. Free, in your browser.',

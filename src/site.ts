@@ -719,7 +719,7 @@ export const PAGES: ToolPage[] = [
       h2: 'What the Word document contains',
       p: [
         'As running text, each subtitle becomes a paragraph, and a line break inside a cue becomes a break inside the paragraph. As a table, the document has four columns: the line number, the start time, the end time and the text. The start and end times are set in a monospace font so the digits line up, and the header row repeats if the table runs onto another page.',
-        'The document is a standard .docx built in the browser, not a renamed text file. Styling tags are removed and the words keep only line breaks. A bold title at the top names the file, and the table keeps the cues in the order they had in the source. Running text puts each cue in its own paragraph with no cue numbers or times, which suits translation and review. The table option keeps the times beside each line, which is easier when you compare the words with the video.',
+        'The document is a standard .docx built in the browser, not a renamed text file. Styling tags are removed and the words keep only line breaks. A bold title at the top names the file, and the table keeps the cues in the order they had in the source. Pick running text for translation or review, and the table when you need the times beside each line. The download is named after your subtitle file, with the extension changed to .docx. A cue that spans two lines keeps its line break inside its paragraph, and stray control characters are removed from the text.',
       ],
     },
     faq: [
@@ -741,7 +741,7 @@ export const PAGES: ToolPage[] = [
       h2: 'What the spreadsheet looks like',
       p: [
         'The workbook has one sheet named Subtitles. The first row is a bold header: Number, Start, End, Duration (s) and Text. That header row is frozen, so it stays on screen as you scroll. Each subtitle fills one row, and the duration column is a real number, in seconds, that comes from subtracting the start from the end.',
-        'The number and duration cells hold numbers, so you can sort or total them in Excel. The text cell has subtitle tags removed and wraps inside a wide column, while the time columns are narrower and hold text such as 00:01:02,500. The file is written in the browser as an .xlsx workbook, so nothing is uploaded. The sheet name and the column order are fixed, so an export from one file opens the same way as an export from another. Blank cues are dropped before the rows are written, and a long line wraps in its cell rather than pushing the other columns aside. The header uses a bold font, and the text column is the widest on the sheet.',
+        'The number and duration cells hold numbers, so you can sort or total them in Excel. The text cell has subtitle tags removed and wraps inside a wide column, while the time columns are narrower and hold text such as 00:01:02,500. Blank cues are dropped before the rows are written, and a long line wraps in its cell rather than pushing the other columns aside. The header uses a bold font, and the text column is the widest on the sheet. The download is named after your subtitle file, with the extension changed to .xlsx. The header row stays in view while you scroll down the sheet, so the column names are always visible.',
       ],
     },
     faq: [
@@ -969,7 +969,7 @@ export const PAGES: ToolPage[] = [
       h2: 'How frame numbers become timestamps',
       p: [
         'MicroDVD stores each caption as two frame numbers, like {1025}{1090}, so there are no seconds in the file until you say what the frame rate is. The converter divides both numbers by the rate you pick and writes the result as an SRT time. A file can carry its own rate on the first line, in the form {1}{1}23.976, and then that value is used instead.',
-        'A pipe character splits one caption into two lines. The {y:i} tag marks a line as italic, and a line that begins with a slash is treated as italic too, so both become italic tags in the SRT. Other MicroDVD tags are removed from the text. If the end frame is empty, the line gets no duration, which the SRT will show as a zero length cue.',
+        'A pipe character splits one caption into two lines. The {y:i} tag marks a line as italic, and a line that begins with a slash is treated as italic too, so both become italic tags in the SRT. Other MicroDVD tags are removed from the text. A line with an empty end frame, like {1025}{}, gets the same end time as its start, so it would not show. Fix overlapping and flickering subtitles can give such lines a shortest time on screen.',
       ],
     },
     faq: [

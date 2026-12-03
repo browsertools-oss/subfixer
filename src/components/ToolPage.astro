@@ -57,7 +57,7 @@ const jsonld = [
   {page.about && (
     <section class="block">
       <h2>{page.about.h2}</h2>
-      {page.about.p.map((t) => <p>{t}</p>)}
+      {page.about.p.map((t) => <p set:html={t} />)}
     </section>
   )}
   {page.example && (

@@ -640,7 +640,7 @@ export const PAGES: ToolPage[] = [
       h2: 'What the ASS file looks like',
       p: [
         'ASS keeps its settings in named sections. The header holds script information and one style, and the cues live in an Events section, one Dialogue line each. The converter writes a fresh v4.00+ file with a single default style named DefaultVCD, so a player shows the subtitles in a plain font until you change the style in Aegisub.',
-        'ASS writes times in hours, minutes, seconds and hundredths of a second, so a VTT time in milliseconds is rounded to the nearest 10 ms. The tags inside a line become ASS override tags: <i> turns into {\\i1} and its close into {\\i0}, and the same happens for bold and underline. Other tags are removed.',
+        'ASS writes times in hours, minutes, seconds and hundredths of a second, so a VTT time in milliseconds is rounded to the nearest 10 ms. The tags inside a line become ASS override tags: &lt;i&gt; turns into {\\i1} and its close into {\\i0}, and the same happens for bold and underline. Other tags are removed.',
       ],
     },
     faq: [

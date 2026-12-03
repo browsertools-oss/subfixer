@@ -21,9 +21,11 @@ const exists = (url) => {
 };
 
 const broken = new Map();
+const rawLinks = [];
 for (const file of files.filter((f) => f.endsWith(".html"))) {
   // Drop scripts, code samples and comments, so example markup in guides isn't read as links.
   const html = fs.readFileSync(file, "utf8").replace(/<(script|pre|code|template)\b[\s\S]*?<\/\1>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  if (/&lt;a href/.test(html)) rawLinks.push("/" + path.relative(root, file).split(path.sep).join("/"));
   const here = "/" + path.relative(root, path.dirname(file)).split(path.sep).join("/");
   for (const m of html.matchAll(/<[a-z][^>]*?\s(?:href|src)="([^"]+)"/gi)) {
     let u = m[1];
@@ -35,6 +37,10 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
       broken.get(u).add(page);
     }
   }
+}
+if (rawLinks.length) {
+  console.log("Raw link markup shown as text on: " + rawLinks.join(", "));
+  process.exit(1);
 }
 if (broken.size) {
   console.log(`${broken.size} broken internal link(s):`);

@@ -4,12 +4,13 @@ import Tool from './Tool.astro';
 import MkvExtract from './MkvExtract.astro';
 import MkvEdit from './MkvEdit.astro';
 import MkvToMp4 from './MkvToMp4.astro';
-import { SITE, GUIDES, HOME_GUIDES, type ToolPage } from '../site';
+import { SITE, GUIDES, PAGES, HOME_GUIDES, HOME_TOP, type ToolPage } from '../site';
 import { NOINDEX } from '../noindex.mjs';
 interface Props { page: ToolPage }
 const { page } = Astro.props;
 const path = page.slug ? `/${page.slug}/` : '/';
 const home = !page.slug;
+const labelFor = (href: string) => GUIDES.find((g) => href === `/guides/${g.slug}/`)?.title ?? PAGES.find((p) => p.slug && href === `/${p.slug}/`)?.h1 ?? href;
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -38,6 +39,12 @@ const jsonld = [
   <div class="adslot" aria-hidden="true"></div>
   {home && (
     <section class="block">
+      <h2>Most asked fixes</h2>
+      <ul class="plainlist">{HOME_TOP.map((href) => <li><a href={href}>{labelFor(href)}</a></li>)}</ul>
+    </section>
+  )}
+  {home && (
+    <section class="block">
       <h2>Fix a common problem</h2>
       <p>Each guide starts from what you see on screen, then walks through the cause and the fix.</p>
       <ul class="plainlist">{HOME_GUIDES.flatMap((slug) => GUIDES.filter((g) => g.slug === slug)).map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
@@ -47,6 +54,12 @@ const jsonld = [
     <h2>How it works</h2>
     <ol class="steps">{page.steps.map((s, i) => <li><span class="stepno" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>)}</ol>
   </section>
+  {page.about && (
+    <section class="block">
+      <h2>{page.about.h2}</h2>
+      {page.about.p.map((t) => <p>{t}</p>)}
+    </section>
+  )}
   {page.example && (
     <section class="block">
       <h2>What changes in your file</h2>
@@ -67,6 +80,12 @@ const jsonld = [
     <h2>Questions</h2>
     <div class="faq">{page.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
   </section>
+  {page.related && page.related.length > 0 && (
+    <section class="block">
+      <h2>Related fixes</h2>
+      <ul class="plainlist">{page.related.map((href) => <li><a href={href}>{labelFor(href)}</a></li>)}</ul>
+    </section>
+  )}
   {page.external && (
     <section class="block">
       <p class="guide-link">{page.external.lead} <a href={page.external.href}>{page.external.text}</a>.</p>

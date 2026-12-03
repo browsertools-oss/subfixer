@@ -21,6 +21,8 @@ export interface ToolPage {
   faq: { q: string; a: string }[];
   example?: { before: string; after: string; note: string };
   guide?: string; // slug of a guide in GUIDES
+  related?: string[]; // 2 or 3 paths to other pages, like '/sync-subtitles/' or '/guides/plex-subtitles-out-of-sync/'
+  about?: { h2: string; p: string[] }; // the page's own explanation, 120 to 220 words
   external?: { lead: string; href: string; text: string }; // a link to a guide on another site, shown after the questions
 }
 
@@ -62,6 +64,7 @@ export const GUIDES = [
 
 // Guides shown under "Fix a common problem" on the home page. Each slug must be in GUIDES.
 export const HOME_GUIDES = ['vlc-subtitles-not-showing', 'plex-subtitles-not-showing', 'subtitles-out-of-sync', 'subtitles-weird-characters', 'chromecast-subtitles-not-showing', 'subtitles-too-fast'];
+export const HOME_TOP = ['/mkv-to-mp4/', '/extract-subtitles-from-mkv/', '/add-subtitles-to-mkv/', '/extract-subtitles-from-mp4/', '/shift-subtitle-timing/', '/sync-subtitles/', '/convert-25-fps-to-23976/', '/fix-subtitle-encoding/', '/guides/plex-subtitles-out-of-sync/', '/guides/mkv-not-playing-on-iphone-or-tv/'];
 
 const PRIVACY_FAQ = {
   q: 'Is my subtitle file uploaded anywhere?',

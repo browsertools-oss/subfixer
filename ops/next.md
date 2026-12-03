@@ -1,5 +1,5 @@
-- Row 7 (Thu 12-03 evening, Ten pages spec part 2): sync-subtitles (title and H1 change, about text on two lines versus a shift, related), shift-subtitle-timing (H1 and lede), convert-25-fps-to-23976 (about text on PAL drift), fix-subtitle-encoding (H1), and the Plex guide links. One commit, log each page by name.
-- Row 8: README.md with a link for every tool page, no dashes, checked against `slug:` in src/site.ts.
-- Row 9: merge batch C (sup-to-ass, sup-to-vtt, microdvd-sub-to-vtt and the sup guide link) and the About page rewrite.
-- Thin pages are 29 of 92, under the 35 target a week early. Rows 10 and 11 are the target check and the last four converter pages.
+- Row 8 (Fri 12-04 evening, README spec): write README.md with three tool lists plus Video files, a Guides line, a "How it is tested" section checked against package.json and test/browser.test.ts plus test/ffmpeg.test.ts, and Build steps. Every link must match a `slug:` in src/site.ts; no dashes; 300 to 500 words.
+- Row 9: merge batch C (sup-to-ass, sup-to-vtt, microdvd-sub-to-vtt and the sup guide link) and the About page rewrite with the two checked paragraphs.
+- Rows 10 and 11: the last converter pages get about text, then the target check line by line.
+- Thin pages are 27 of 92, under the 35 target a week early; the ten pages are done, so the README and the last merges are what remain.
 - Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.

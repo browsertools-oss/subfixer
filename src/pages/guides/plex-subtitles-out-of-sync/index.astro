@@ -6,7 +6,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
 <Base title={`${title} | SubFixer`} description="Plex has a subtitle offset, but it only helps on some devices and never fixes the file. How to fix the .srt itself so every device plays in sync." path="/guides/plex-subtitles-out-of-sync/" jsonld={jsonld} ogType="article">
   <article class="guide">
     <h1>{title}</h1>
-    <p class="lede">Plex has a subtitle offset setting, but it is a nudge inside one app, not a repair of the file. If your subtitles are out of sync on Plex, fix the subtitle file itself and every device, and every person using the server, gets the fixed timing. A constant gap needs <a href="/shift-subtitle-timing/">shift timing</a>; a gap that grows needs <a href="/sync-subtitles/">two-point sync</a>.</p>
+    <p class="lede">Plex has a subtitle offset setting, but it is a nudge inside one app, not a repair of the file. If your subtitles are out of sync on Plex, fix the subtitle file itself and every device, and every person using the server, gets the fixed timing. A constant gap needs <a href="/shift-subtitle-timing/">shift timing</a>; a gap that grows needs a frame-rate conversion or <a href="/sync-subtitles/">two-point sync</a>.</p>
 
     <h2>Why Plex's offset is not enough</h2>
     <p>The offset setting exists, but it has limits that the support article spells out and users bump into every day.</p>

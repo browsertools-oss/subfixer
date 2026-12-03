@@ -405,6 +405,14 @@ export const PAGES: ToolPage[] = [
       after: '1\n00:00:03,000 --> 00:00:05,000\nWe have to go\n',
       note: 'Lines that are only a sound description or a music line are deleted, and "JOHN:" is stripped from the front of the line. The timing of the surviving line does not move.',
     },
+    about: {
+      h2: 'What counts as hearing-impaired text',
+      p: [
+        'Square and round brackets are removed wherever they appear, which covers [DOOR SLAMS] and (laughs) in the middle of a line. Speaker names in capitals at the start of a line, with an optional dash or note in brackets, are stripped, so JOHN: and - SARAH (V.O.): both go while the words stay. Mixed-case names are left alone.',
+        'A line is deleted when a music marker starts it or a music marker ends it; a marker in the middle of a line is kept. After the clean-up, any line left with no text is dropped. The timing of the remaining lines does not move.',
+        'To remove only some of these, use <a href="/subtitle-cleaner/">the subtitle cleaner</a>, where each kind has its own tick box.',
+      ],
+    },
     faq: [
       { q: 'Will it remove real dialogue in brackets?', a: 'Anything in [square] or (round) brackets is removed, which is nearly always a sound description. Check the preview before downloading.' },
       { q: 'Which speaker names and music lines are removed?', a: 'Speaker names are matched in caps at the start of a line, like JOHN: or - JOHN (V.O.):. Mixed-case names are kept. A music line is removed when it starts with a ♪, ♫ or # marker or ends with ♪ or ♫; other lines are kept.' },
@@ -589,6 +597,14 @@ export const PAGES: ToolPage[] = [
       before: '1\n00:00:01,000 --> 00:00:02,000\n(laughs)\n\n2\n00:00:03,000 --> 00:00:04,000\nWe made it\n\n3\n00:00:04,300 --> 00:00:05,300\nWe made it\n',
       after: '1\n00:00:03,000 --> 00:00:05,300\nWe made it\n',
       note: 'The bracket line is deleted and the two identical lines are merged into one that runs from 00:00:03,000 to 00:00:05,300. Every option can be unticked.',
+    },
+    about: {
+      h2: 'How the clean-up options work',
+      p: [
+        'Each tick box is independent: sound descriptions in brackets, speaker names in capitals, music lines, formatting tags and repeated lines. Untick any you want to keep, and the preview updates as you change them.',
+        'Removing a bracketed description can leave a cue with no words, so those cues are dropped. When repeated lines are merged, the kept line takes the later end time, so the text stays up for both. Everything else keeps its text and times.',
+        'If you only need the SDH parts gone, <a href="/remove-hearing-impaired-subtitles/">remove hearing-impaired text</a> does that with one set of options. To fix overlaps or short lines instead, use <a href="/fix-subtitle-timing/">fix subtitle timing</a>.',
+      ],
     },
     faq: [
       {
@@ -1119,6 +1135,14 @@ export const PAGES: ToolPage[] = [
       before: '1\n00:00:01,000 --> 00:00:02,500\n<i>Hello there</i>\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n',
       after: '<?xml version="1.0" encoding="UTF-8"?>\n<tt xmlns="http://www.w3.org/2006/10/ttaf1" xmlns:tts="http://www.w3.org/2006/10/ttaf1#styling" xml:lang="en">\n  <head>\n    <styling>\n      <style xml:id="s1" tts:textAlign="center" tts:color="white"/>\n    </styling>\n  </head>\n  <body>\n    <div style="s1">\n      <p begin="00:00:01.000" end="00:00:02.500"><span tts:fontStyle="italic">Hello there</span></p>\n      <p begin="00:00:04.000" end="00:00:06.000">What time is it?</p>\n    </div>\n  </body>\n</tt>',
       note: 'Italics become DFXP italic spans. Times, text and line breaks carry over; SRT has no other styling to keep.',
+    },
+    about: {
+      h2: 'What the DFXP file contains',
+      p: [
+        'The file is XML with the older DFXP namespace, which some broadcast and streaming systems still ask for. Each cue becomes a p element with begin and end times, and a line break inside a cue becomes a br element.',
+        'Italic runs become span elements with an italic style, so a half-italic line keeps its shape. Other formatting tags are removed and only the words remain. The text is escaped, so characters like &amp; and &lt; are written in a form the XML reader accepts.',
+        'If your platform asks for the newer TTML namespace instead, use <a href="/srt-to-ttml/">SRT to TTML</a>. The timing is not shifted in either direction.',
+      ],
     },
     faq: [
       { q: 'Is DFXP the same as TTML?', a: 'Mostly. DFXP is the earlier name for TTML, and the W3C standard came out of it. Most players and upload forms accept either one.' },

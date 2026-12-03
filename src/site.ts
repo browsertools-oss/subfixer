@@ -894,6 +894,14 @@ export const PAGES: ToolPage[] = [
       after: '1\n00:00:10,000 --> 00:00:12,500\nThis line is long and fast\nand has too many characters per second\nfor comfort.\n',
       note: 'The line was 85 characters in 2 seconds (42.5 CPS). Rewrapped to two lines and stretched by 0.5 seconds, it drops to about 21 CPS.',
     },
+    about: {
+      h2: 'What the checker measures',
+      p: [
+        'Characters per second is the usual measure of how much text a viewer has to read before a line disappears. The checker counts the visible characters in a cue and divides by the time it is on screen, so tags and line breaks do not inflate the number. It also reports the longest row.',
+        'After you pick a limit, the list of fast lines appears before anything changes. Rewrap moves long rows into two even lines, and the stretch option adds time to fast lines only where the next cue leaves room. The words stay as written.',
+        'Limits differ by audience and language, so the guide on <a href="/guides/subtitles-too-fast/">subtitles that are too fast</a> explains where to set it. If the lines still will not fit, the text itself needs shortening.',
+      ],
+    },
     faq: [
       { q: 'Does the tool shorten my words?', a: 'It rewraps long rows into two even lines and gives fast lines more time, but the words stay the same. The guide on subtitles that are too fast explains when more time is enough and when you need to shorten the text yourself.' },
       { q: 'Does it check the whole file at once?', a: 'After you pick a reading speed, the tool lists the lines that are too fast before it changes anything. The guide on subtitles that are too fast walks through that list step by step.' },
@@ -1583,6 +1591,14 @@ export const PAGES: ToolPage[] = [
       after: '1\n00:00:01,000 --> 00:00:03,000\nFirst line of the transcript\n\n2\n00:00:04,000 --> 00:00:06,000\nSecond line of the transcript\n',
       note: 'The times in brackets are used as they are. A line with no time would be timed by reading speed instead.',
     },
+    about: {
+      h2: 'When there are no timestamps to copy',
+      p: [
+        'Transcripts from interviews, meetings or captions saved as text usually have no timing at all. This page reads each paragraph, splits it into sentences, wraps the words into rows of up to 42 characters and gives each cue time from a reading speed you choose. The gap between cues is 100 ms, and the first line starts at the time you enter.',
+        'If the text already carries times, like 0:05 or [00:01:05.300], those are used instead, and a following line with no time joins the line above. A cue with no end time is cut back to the next cue start.',
+        'The result is a reading estimate, not the timing of your video. After the download, line it up with <a href="/shift-subtitle-timing/">shift timing</a> or check it against the picture with <a href="/preview-subtitles-with-video/">the video preview</a>.',
+      ],
+    },
     faq: [
       { q: 'Which timestamps does it understand?', a: 'A time at the start of a line, like 0:05, 01:02:03 or [00:01:05.300], and ranges like [0:05 - 0:09]. Lines without a time join the line above.' },
       { q: 'How is a line timed without timestamps?', a: 'About 15 characters per second, at least one second and at most seven per line. Lines wrap at 42 characters, two rows per subtitle, and a new subtitle starts at the end of a sentence where it can.' },
@@ -1637,6 +1653,14 @@ export const PAGES: ToolPage[] = [
       before: '1\n00:00:01,000 --> 00:00:02,500\nHello there\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n\n+\n\n1\n00:00:01,000 --> 00:00:02,500\nHola\n\n2\n00:00:04,000 --> 00:00:06,000\n¿Qué hora es?\n',
       after: '1\n00:00:01,000 --> 00:00:02,500\nHello there\nHola\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n¿Qué hora es?\n',
       note: 'English above the +, Spanish below it. Where both files cover the same moment, the lines are stacked into one subtitle with English on top.',
+    },
+    about: {
+      h2: 'Two ways to combine the files',
+      p: [
+        'Stacked mode is for two languages at the same time. The merged timeline is cut at every start and end in either file, so each cue carries the lines that are on screen at that moment, with the first file above and the second below. A tick box moves the second language to the top with an ASS tag that VLC and mpv honour.',
+        'Parts mode is for CD1 and CD2. Each part gets a start time, and part 2 is placed one second after the last line of part 1 by default; change the time to match where the second part begins in the joined video.',
+        'The preview shows the combination before you download. If the merged timing needs work afterwards, <a href="/shift-subtitle-timing/">shift timing</a> moves every line by one offset.',
+      ],
     },
     faq: [
       { q: 'Can the second language go at the top of the screen?', a: 'Yes. Tick "Put the second language at the top". That adds the ASS tag {\\an8}. Players with ASS rendering, like VLC and mpv, put the second language on top; other players ignore it or show both at the bottom. VTT output drops the tag.' },

@@ -69,7 +69,7 @@ Targets:
 | 6 | Sat 12-05 evening | 12-06 02:17 | S6: renumber-srt, srt-validator, preview-subtitles-with-video. DONE f8cfd5b (thin 11 to 8) |
 | 7 | Sun 12-06 morning | 12-06 14:17 | S6: remove-hearing-impaired-subtitles, subtitle-cleaner, srt-to-dfxp. DONE 64ff9c9 (thin 8 to 5) |
 | 8 | Sun 12-06 evening | 12-07 02:17 | S6: txt-to-srt, subtitle-reading-speed, merge-subtitles. Done = `Thin pages: 2 of 89` (privacy, contact). DONE afdd872 |
-| 9 | Mon 12-07 morning | 12-07 14:17 | S7: sbv-to-srt FAQ and description, vtt-to-srt related. One commit. |
+| 9 | Mon 12-07 morning | 12-07 14:17 | S7: sbv-to-srt FAQ and description, vtt-to-srt related. One commit. DONE d82d675 |
 | 10 | Mon 12-07 evening | 12-08 02:17 | Any row above not DONE, then backlog 1. |
 | 11 | Tue 12-08 morning | 12-08 14:17 | Next backlog item not DONE. |
 | 12 | Tue 12-08 evening | 12-09 02:17 | (a) Next backlog item. (b) In ops/log.md one line per target: hit or not, with the number (`grep -c "&lt;a href" dist/*/index.html`, the thin line, the S4 greps, qa 45 and 49 state). |

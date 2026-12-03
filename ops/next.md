@@ -1,4 +1,4 @@
-- Rows 1 to 8 are DONE, so the thin target is already hit: `Thin pages: 2 of 89` (privacy, contact). Backlog 1 to 5 are also DONE.
-- Next is row 9 (S7): SBV to SRT FAQ and description, VTT to SRT related list. One commit.
-- Then row 10 catches up anything left, then row 12 records the target check in the log.
+- Rows 1 to 9 are DONE and the thin target is hit: `Thin pages: 2 of 89` (privacy, contact). Backlog 1 to 5 are also DONE.
+- Next is row 10: nothing above it is open, so take the first backlog item (none left) or ask the boss what comes next.
+- Row 12 then records the week's target check in the log; the no-raw-link target is already verified by every build.
 - Build state at handoff: 172 tests pass, build 90 pages, links ok, no raw link code on any page.

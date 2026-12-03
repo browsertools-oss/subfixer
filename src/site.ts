@@ -547,6 +547,13 @@ export const PAGES: ToolPage[] = [
       after: 'WEBVTT\n\n1\n00:00:01.000 --> 00:00:02.500\n<i>Hello</i>\nthere\n\n2\n00:00:04.000 --> 00:00:06.000\n<b>What time is it?</b>\n',
       note: 'The override tags become HTML tags that VTT keeps, so italics and bold survive. The \\N line break becomes a real line break, and the header and named styles are dropped.',
     },
+    about: {
+      h2: 'How ASS styling reaches WebVTT',
+      p: [
+        'An ASS file has three parts: script information, a list of named styles, and the event lines that hold the cues. The converter reads the Dialogue lines, keeps their start and end times to the millisecond, and drops the header and the named styles. A player will show the VTT file with its own plain font.',
+        'Inside the text, override tags for italic, bold and underline are turned into HTML tags, so {\\i1} opens an italic tag and {\\i0} closes it. The \\N code for a line break becomes a real line break, and other override blocks are removed. Signs placed on screen and effects have no VTT equivalent, so those lines are written as ordinary text.',
+      ],
+    },
     faq: [
       { q: 'What about fonts, colors and positions?', a: 'VTT has no place for most ASS styling, so fonts, colors, positions and effects are dropped. If you need those, keep the ASS file and use a player that supports it, like VLC or mpv.' },
       PRIVACY_FAQ,
@@ -720,6 +727,13 @@ export const PAGES: ToolPage[] = [
       'Pick the fix and the output format. The preview shows the file selected in the list.',
       'Download. Several files come back as one zip.',
     ],
+    about: {
+      h2: 'How a batch is saved',
+      p: [
+        'Every file in the list is read and fixed in the browser with the same settings. The preview shows the file selected in the list, so you can check one before you run the rest. Each file keeps its own name in the list, so a batch of episodes is easy to scan.',
+        'On download, each file is written with the chosen output format and its own name plus the new extension. A batch of more than one comes back as a single zip named subtitles-fixed.zip. If you pick an older single byte encoding, any character the encoding cannot hold is saved as a question mark, and the page reports how many in total.',
+      ],
+    },
     faq: [
       { q: 'Is there a limit?', a: 'Up to 100 files at a time. The browser reads the files into memory, so a season of normal subtitle files, usually under 1 MB each, is fine. Very large files or a very large batch can run slowly.' },
       { q: 'Each file needs a different offset.', a: 'Then fix them one at a time. A batch applies the same settings to every file.' },
@@ -1206,6 +1220,13 @@ export const PAGES: ToolPage[] = [
       'Output is preset to SRT.',
       'Download the .srt file.',
     ],
+    about: {
+      h2: 'How the lyric times are read',
+      p: [
+        'LRC timestamps are written as minutes, seconds and hundredths of a second inside square brackets, like [00:12.50]. The converter turns each one into milliseconds and writes a normal SRT time with hours, minutes, seconds and milliseconds, so a lyric that starts at 12.5 seconds becomes 00:00:12,500.',
+        'One timestamp line becomes one caption. Lines that carry a metadata tag rather than a time are skipped. Because SRT numbers its cues, the converter adds a number to each lyric and starts again at one. The output is SRT text with Windows line endings, and the words keep the order the file listed them.',
+      ],
+    },
     faq: [
       { q: 'How are the end times worked out?', a: 'Each line runs until the next one begins. The last line gets two seconds. Trim it under "Check and edit" if it hangs on too long.' },
       { q: 'What happens to the [ti] and [ar] tags?', a: 'Title and artist tags are dropped. The words and their times are kept.' },
@@ -1487,6 +1508,13 @@ export const PAGES: ToolPage[] = [
       before: '[00:01.000] Hello there\n[00:04.000] What time is it?\n',
       after: 'WEBVTT\n\n1\n00:00:01.000 --> 00:00:02.000\nHello there\n\n2\n00:00:04.000 --> 00:00:05.000\nWhat time is it?',
       note: 'Timestamped lines become cues at those times. Each end is the start plus the time the line needs to be read, and text without timestamps would be timed the same way.',
+    },
+    about: {
+      h2: 'How a plain transcript gets its timing',
+      p: [
+        'If most lines in the text start with a time in brackets or before a colon, those times are read and used. A line with a start and an end keeps both. A line with only a start runs until the next timed line, or until the time needed to read its words, whichever comes first. Untimed lines under a timed one are joined to it.',
+        'A file with no timestamps is split into paragraphs and sentences, cut into rows of at most 42 characters and two rows per cue, and timed at fifteen characters a second by default. The reading speed and the start of the first line can be changed before you download. A short gap is added between cues so they do not run together.',
+      ],
     },
     faq: [
       { q: 'Will the timing match my video?', a: 'Only roughly when the text has no timestamps. Load the .vtt again and use "Sync two points" with a line near the start and one near the end to line it up.' },

@@ -1,4 +1,5 @@
-- The 12-01 to 12-06 week plan is complete: rows 3 to 11 are DONE. README.md exists with every tool and guide link checked against src/site.ts.
-- Targets from At a glance: thin pages 14 of 89 (target 35 or fewer), ten pages done with the home list, privacy ad cookie opt out present, README done. Visitors were 0 since 11-20 and are not in the crew's hands.
-- Next run: re-check the numbers after a full fresh build, then ask the boss for the next piece of work (new plan or growth items). No new tests or pages unless the boss asks.
-- Tests: `npm test` 172 pass, 0 fail, 0 skipped. Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.
+- New plan for 12-03-2026 to 12-09-2026 (boss, 12-02-2026). Your row: `grep -n "^| 1 |" ops/week-plan.md`. Specs: `grep -n "^## S" ops/week-specs.md`, then Read only S1 and S2. Never Read either file whole.
+- Row 1a (S1): about paragraphs print raw `<a href>` code on /sync-subtitles/ and /convert-25-fps-to-23976/. Switch ToolPage.astro line 60 to `set:html`, escape the one literal `<i>` in the vtt-to-ass about text, and make scripts/check-links.mjs fail on `&lt;a href`. Done = `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 0, build and tests pass.
+- Row 1b (S2): qa 49 copy fixes (microdvd end frame, Word and Excel trims), then the qa 49 comment text in S2. qa 45 is answered; the foreman closes both.
+- Then row 2 (S3, home list swap) if time is left. Commit after each item, explicit paths only.
+- At start: `npm test` 172 pass, `npm run build` 90 pages, `Thin pages: 14 of 89`.

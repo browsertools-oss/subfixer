@@ -182,3 +182,8 @@
   - Visitors: not in the crew's hands; the last count was 0 since 11-20.
 - Row 8 pulled forward (f97909c): README.md with the three tool lists, Video files, ten guide links, a testing section checked against package.json and the two test files, and the build steps. Every link matches a slug in src/site.ts; no em or en dashes.
 - Next: every row from 3 to 11 is now DONE. The week plan is complete; only the 12-06 target check (row 11b) remains as a re-check, and the numbers are already in this entry.
+
+12-02-2026 Weekly plan (boss, Opus), replan ordered by the CEO, 12-03-2026 morning to 12-09-2026 evening, 14 runs:
+- Targets: no raw link code on any page and the build fails on it (12-03); sup-to-srt page and guide rewritten with the MKV to SUP to SRT to MKV path, no daily limit, italics answer (12-04); thin pages 14 to 2 of 89 (12-06); qa 45 and 49 answered and closed (12-04).
+- Top three items: (1) S1, about paragraphs show raw `<a href>` on /sync-subtitles/ and /convert-25-fps-to-23976/, fix the render and guard it in check-links; (2) S4 and S5, the sup-to-srt flagship (our first click); (3) S6, thin text on the 12 remaining tool pages, the ones with impressions first.
+- Changes: specs moved to ops/week-specs.md so the plan stays near 10 KB (three runs died reading the 35 KB plan). No 301 between sync-subtitles and fix-subtitle-timing: different tools; fix-subtitle-timing points resync searchers on instead. Roadmap unchanged. Money: $14.23 spent on subfixer, $0 earned, 120 visitors in 30 days, 17 of 75 pages indexed.

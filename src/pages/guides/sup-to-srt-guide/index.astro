@@ -1,12 +1,21 @@
 ---
 import Base from '../../../layouts/Base.astro';
 const title = "PGS subtitles won't show? Convert them to SRT";
-const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-11-16', author: { '@type': 'Organization', name: 'SubFixer' } }];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-11-16', dateModified: '2026-12-04', author: { '@type': 'Organization', name: 'SubFixer' } }];
 ---
 <Base title={`${title} | SubFixer`} description="TV or player won't show your Blu-ray picture subtitles? A .sup file stores them as images. Read them with free OCR in your browser and save an SRT." path="/guides/sup-to-srt-guide/" jsonld={jsonld} ogType="article">
   <article class="guide">
     <h1>{title}</h1>
     <p class="lede">A .sup file from a Blu-ray does not contain words. It contains one picture per subtitle line, so nothing can read it as text until a program looks at those pictures and guesses the letters. That guess is called OCR, and you can do it for free in your browser.</p>
+
+    <h2>The whole path in four steps</h2>
+    <ol>
+      <li>Save the PGS track from the MKV as .sup with the <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a>.</li>
+      <li>Read the .sup into text with <a href="/sup-to-srt/">SUP to SRT</a>.</li>
+      <li>Check the words in Check and edit.</li>
+      <li>Put the SRT back into the MKV with <a href="/add-subtitles-to-mkv/">add subtitles to MKV</a>, or keep it next to the video with the same file name.</li>
+    </ol>
+    <p>No installs, no daily limit, and nothing is uploaded.</p>
 
     <h2>Why a TV or player skips the track</h2>
     <p>Many TVs, casting devices and web players only accept text subtitle tracks, such as SRT or WebVTT. A PGS track is a picture, so the device has no text to show, and it skips the track or shows nothing. Some desktop players, VLC for one, can draw picture tracks themselves, which is why the same file can work on a computer and fail on the TV.</p>
@@ -34,6 +43,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Two habits make this quick. First, read the output with fresh eyes in Check and edit, top to bottom. OCR damage is sparse, so a fast skim catches most of it.</p>
     <p>Second, if the same error shows up over and over, fix it once for the whole file with <a href="/find-and-replace-subtitles/">Find and replace</a> instead of one line at a time. A common case is the pronoun "I" coming out as a lowercase "l". Set Find to "l" and Replace with to "I". Keep Whole words only ticked, which it is by default, so the swap only touches a standalone letter and leaves words like "loving" alone. Turn on Match case so that only the lowercase l changes. For anything rarer, replace the misread word pair directly, for example "rn" mistaken for "m" in a name that repeats.</p>
     <p>If the track is in a language with accented characters and those come out wrong, the track may be in a different language than you picked. Re-run with the right one selected rather than patching hundreds of letters by hand.</p>
+    <p>Italics do not survive OCR, because the reader sees letters and not their slant, so every line comes out plain. If a few lines should be italic, type &lt;i&gt; before each line and &lt;/i&gt; after it in Check and edit. The SRT keeps what you type.</p>
 
     <h2>Getting the .sup out of an MKV</h2>
     <p>Most SUP files arrive inside an MKV rip rather than on their own. You can pull the track out in your browser, with nothing to install:</p>
@@ -47,6 +57,10 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
       <li>Run <code>mkvextract tracks movie.mkv 3:subs.sup</code>, using your track's ID in place of 3. This writes the track to subs.sup.</li>
     </ol>
     <p>That .sup file is what you drop into the converter. If the MKV also carries an SRT or ASS track, grab that instead and skip OCR entirely; text tracks are always worth preferring. Text subtitle tracks are saved as SRT or ASS by the same <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a>, in your browser.</p>
+
+    <h2>Putting the SRT back into the MKV</h2>
+    <p>If you want the text as a track inside the film, open <a href="/add-subtitles-to-mkv/">add subtitles to MKV</a> and pick the MKV, then the SRT you just saved. The tool copies the video and audio as they are, adds the SRT as a track with a language and name, and lets you pick which track turns on by default. Nothing is re-encoded.</p>
+    <p>If your player wants MP4 instead, use <a href="/mkv-to-mp4/">convert the MKV to MP4 without re-encoding</a>, which keeps text subtitle tracks.</p>
 
     <h2>Which file is yours</h2>
     <p>Three formats get called "sub", and picking the wrong page wastes your time. A Blu-ray .sup is picture subtitles and needs OCR, which is what this guide covers. A MicroDVD .sub is plain text with frame numbers instead of times, and SubFixer reads it directly as text; see <a href="/microdvd-sub-to-srt/">MicroDVD SUB to SRT</a>. A VobSub .sub paired with an .idx is the DVD format described above, and this tool does not read it. If you are not sure, open the file in a text editor. Readable numbers and sentences mean MicroDVD. Garbage bytes mean PGS or VobSub, and the folder the file came from usually tells you which disc it was.</p>

@@ -1047,6 +1047,13 @@ export const PAGES: ToolPage[] = [
       after: '1\n00:00:01,000 --> 00:00:04,000\nHello there\n\n2\n00:00:04,000 --> 00:00:07,000\nWhat time is it?\n',
       note: 'The first language track in the file becomes the cues. Each line runs until the next one starts; the last line gets 3 seconds.',
     },
+    about: {
+      h2: 'How SAMI languages and times become SRT',
+      p: [
+        'A SAMI file looks like a web page. Its SYNC elements hold a start time in milliseconds, and each P element inside belongs to a class that names a language in the STYLE block. When the file holds more than one language, the converter builds one track per class, and you pick the track you want at the top of the tool.',
+        'Inside a track, each line runs until the next line starts. The last line gets three seconds. A br tag becomes a line break, and the basic italic, bold and underline tags are kept as tags in the SRT. Fonts, colours and positions from the SAMI styling are dropped, since SRT players ignore them. Character entities are decoded on the way through.',
+      ],
+    },
     faq: [
       { q: 'The file is in Korean and the letters look broken.', a: 'Many older SAMI files are saved in EUC-KR. Open "Fix characters" and pick the version that reads correctly before you download.' },
       { q: 'Can I make a SAMI file?', a: 'Yes. Choose SAMI (.smi) under "Save as". It is written as one English track, which Windows Media Player and most TVs read.' },
@@ -1067,6 +1074,13 @@ export const PAGES: ToolPage[] = [
       before: '<tt xmlns="http://www.w3.org/ns/ttml">\n  <body>\n    <div>\n      <p begin="00:00:01.000" end="00:00:02.500">Hello there</p>\n      <p begin="00:00:04.000" end="00:00:06.000">What time is it?</p>\n    </div>\n  </body>\n</tt>\n',
       after: '1\n00:00:01,000 --> 00:00:02,500\nHello there\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n',
       note: 'Each p begin/end pair becomes an SRT cue. The namespace, styles and layout are dropped; italics carry over.',
+    },
+    about: {
+      h2: 'How TTML timing and italics are read',
+      p: [
+        'A TTML file marks each caption with a p element that has a begin and usually an end. Begin and end can be written as clock time, as hours, minutes, seconds and frames, or as an offset with a unit such as s, ms, f or t. The converter reads the frame rate and tick rate from the tt header, including the frame rate multiplier that streaming files use for 23.976, and turns every value into milliseconds.',
+        'When a caption has no end, the converter uses its dur attribute if there is one, and otherwise keeps it on screen for three seconds. Cues are sorted by start time before the SRT is written. Italics are the only styling that survives: an italic p or a span inside one becomes an italic tag in the SRT. Colours, fonts, regions and other span styling are dropped.',
+      ],
     },
     faq: [
       { q: 'What happens to colors and positions?', a: 'SRT has neither, so they are dropped. Italics are kept, and line breaks stay where they were.' },
@@ -1108,6 +1122,13 @@ export const PAGES: ToolPage[] = [
       before: '<transcript>\n<text start="1.0" dur="1.5">Hello &amp; welcome</text>\n<text start="4.0" dur="2.0">What time is it?</text>\n</transcript>\n',
       after: '1\n00:00:01,000 --> 00:00:02,500\nHello & welcome\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n',
       note: 'The start and dur attributes become an SRT arrow line, and the &amp; escape becomes &. Rolling auto-captions are cut off when the next one begins.',
+    },
+    about: {
+      h2: 'Where the XML caption file comes from',
+      p: [
+        'YouTube can hand you captions as an XML file. It is a list of text elements, each with a start time in seconds and a duration. The converter reads those two numbers, turns them into hours, minutes and seconds for the SRT arrow line, and numbers the lines from one. A text element with no start attribute is skipped, because there is no way to place it on the timeline.',
+        'The reader also removes the HTML tags that sit inside the text, so a line with a bold tag in the XML comes out as plain words. Character escapes such as &amp; and &#39; are turned back into the real characters. If the duration is missing, the line stays up for three seconds. Files that use a transcript or timedtext root are both recognised, and a TTML caption file with an .xml name goes through the TTML reader instead.',
+      ],
     },
     faq: [
       { q: 'Why do the lines overlap in the original?', a: 'YouTube auto captions roll, so each line stays up while the next one starts. The converter cuts each line off when the next one begins, so players show one at a time.' },
@@ -1165,6 +1186,13 @@ export const PAGES: ToolPage[] = [
       before: '00:00:01:00, 00:00:03:00, First line\n00:00:04:00, 00:00:06:00, Second line\n',
       after: '1\n00:00:01,000 --> 00:00:03,000\nFirst line\n\n2\n00:00:04,000 --> 00:00:06,000\nSecond line',
       note: 'Spruce STL lines have start and end times in HH:MM:SS:FF format at a given frame rate. The lines become SRT cues with millisecond timestamps.',
+    },
+    about: {
+      h2: 'What an EBU or Spruce STL file contains',
+      p: [
+        'EBU STL is a binary broadcast format. The file starts with a header that names the frame rate and the character set, then stores each caption in blocks of 128 bytes. The converter checks the header for the STL signature, reads the timecodes in and out of each block, and turns the text codes for italics and line breaks into SRT tags. Colour and box codes have no SRT equivalent, so they become spaces.',
+        'Spruce STL is the text kind, with one line per caption in the form start time, end time, text. A pipe character starts a new line, and caret codes switch italic, bold and underline on and off. Because both times are frames as well as seconds, the frame rate you pick for a Spruce file has to match the video the subtitles were made for.',
+      ],
     },
   },
   {

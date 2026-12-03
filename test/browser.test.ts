@@ -115,13 +115,8 @@ test('/mkv-to-mp4/ lists the audio and subtitle tracks of a file', async (t) => 
   assert.deepEqual(errors, []);
 });
 
-test('/mkv-to-mp4/ saves an MP4 that has ftyp and moov', async (t) => {
+test('/mkv-to-mp4/ saves an MP4 that has ftyp, mdat and moov', async (t) => {
   if (!ready(t)) return;
-  // Known issue: the browser remux streams the file (ftyp first, moov at the end).
-  // The download fires before moov is written. Real-file tests with ffmpeg prove the remux logic works.
-  // Measured ~0.9s on this runner; moov missing in streamed bytes. Skip in CI until a small fixture streams completely.
-  t.skip('browser remux streams ftyp then moov; download fires early; covered by ffmpeg real-file tests');
-  return;
   const { page, errors, close } = await openPage('/mkv-to-mp4/');
   try {
     await page.setInputFiles('#mkvFile', mkvFile());
@@ -130,10 +125,11 @@ test('/mkv-to-mp4/ saves an MP4 that has ftyp and moov', async (t) => {
     await page.click('input[name=keepAudio][value="2"]');
     await page.click('input[name=defaultAudio][value="2"]');
     await page.click('input[name=keepSub][value="3"]');
-    await page.click('#saveBtn');
+    const bytes = await savedFile(page);
     await page.locator('#saveText').waitFor({ state: 'visible', timeout: 60000 });
     await page.waitForFunction(() => (document.getElementById('saveText') as HTMLElement).textContent?.includes('Saved'), undefined, { timeout: 60000 });
     assert.match(await page.locator('#saveText').innerText(), /Saved/);
+    assert.deepEqual(topBoxes(bytes), ['ftyp', 'mdat', 'moov']);
   } finally {
     await close();
   }
@@ -213,7 +209,9 @@ async function savedFile(page: Page): Promise<Buffer> {
 function topBoxes(bytes: Buffer): string[] {
   const out: string[] = [];
   for (let at = 0; at + 8 <= bytes.length;) {
-    const size = bytes.readUInt32BE(at);
+    let size = bytes.readUInt32BE(at);
+    if (size === 1) size = Number(bytes.readBigUInt64BE(at + 8));
+    else if (size === 0) size = bytes.length - at;
     if (size < 8) break;
     out.push(bytes.toString('latin1', at + 4, at + 8));
     at += size;

@@ -453,6 +453,13 @@ export const PAGES: ToolPage[] = [
       'Edit any line. Times take the same form as the file, like 00:01:02,500.',
       'Download. Lines are renumbered and saved as UTF-8.',
     ],
+    about: {
+      h2: 'What the editor checks as you type',
+      p: [
+        'The editor looks at every line and reports six kinds of problem: no text, an end time equal to the start, an end before the start, a line on screen for under half a second, a line that overlaps the next one, and a line that starts before the one above it. The count appears above the list, and "Only lines with problems" hides the clean ones.',
+        'For an SRT file that has not been edited yet, the tool also checks the raw text for timestamp lines it could not read and reports the file line number. If the file is not UTF-8, it says so, because downloads are saved as UTF-8. The checks run on the current text, so a corrected line stops being flagged.',
+      ],
+    },
     faq: [
       {
         q: 'Can I edit a long file?',
@@ -619,6 +626,13 @@ export const PAGES: ToolPage[] = [
       after: 'Hello there\nWhat time is it?',
       note: 'Each caption becomes one line with the tags removed, including voice and class tags. Times and the WEBVTT header are dropped; "Text with times" keeps them in brackets.',
     },
+    about: {
+      h2: 'What happens to the WebVTT markup',
+      p: [
+        'WebVTT files carry a WEBVTT header, an optional identifier above each cue, and a timestamp line. None of that goes into a plain text transcript. The converter keeps the words of each cue, joins the lines inside a cue with a space, and writes one line of text per cue. Character entities are decoded, so an escaped ampersand comes out as &.',
+        'Choosing "Text with times" keeps the start and end of each cue in square brackets before its line, in the same hour, minute, second and millisecond form. That version is useful when someone needs to find a moment in the recording by its timestamp. The output is UTF-8 text with Windows line endings.',
+      ],
+    },
     faq: [
       { q: 'Are voice and class tags removed?', a: 'Yes. Tags like <v Speaker> and <c.yellow> are removed, so only the words are left.' },
       PRIVACY_FAQ,
@@ -665,6 +679,13 @@ export const PAGES: ToolPage[] = [
     lede: 'Export each subtitle line as a CSV row with its number, start and end time, length and text. It opens in Excel, Numbers and Google Sheets.',
     description: 'Convert SRT, VTT or ASS subtitles to CSV with timestamps. Saved as UTF-8 so accents show correctly in Excel. Free, in your browser.',
     steps: ['Drop in your subtitle file.', 'Output is preset to CSV.', 'Download the .csv file.'],
+    about: {
+      h2: 'What ends up in each CSV column',
+      p: [
+        'The sheet has a header row and then one row per subtitle line. The columns are the line number, the start time, the end time, the duration in seconds to three decimal places, and the text. Duration is worked out from the two timestamps, so you can sort by it to find lines that stay up too long or flash past.',
+        'The text column has subtitle tags removed but keeps the line breaks inside a caption. A field with a comma, a quote or a line break is wrapped in quotes, and any inner quote is doubled, so the columns stay aligned. The header row names the columns Number, Start, End, Duration (s) and Text.',
+      ],
+    },
     faq: [
       { q: 'Why do accented letters look wrong in Excel?', a: 'Older Excel versions guess the wrong encoding for CSV. This file starts with a UTF-8 marker that tells Excel how to read it, so accents should show correctly.' },
       { q: 'Why does the CSV open in one column in Excel?', a: 'The file separates columns with commas. Excel in some regions expects semicolons instead, so every row lands in column A. In Excel, use Data, then Text to Columns, pick Delimited and tick Comma.' },
@@ -856,6 +877,13 @@ export const PAGES: ToolPage[] = [
       'If the file does not name its frame rate, pick the rate of your video. 23.976 is the usual one.',
       'Download the .srt file.',
     ],
+    about: {
+      h2: 'How frame numbers become timestamps',
+      p: [
+        'MicroDVD stores each caption as two frame numbers, like {1025}{1090}, so there are no seconds in the file until you say what the frame rate is. The converter divides both numbers by the rate you pick and writes the result as an SRT time. A file can carry its own rate on the first line, in the form {1}{1}23.976, and then that value is used instead.',
+        'A pipe character splits one caption into two lines. The {y:i} tag marks a line as italic, and a line that begins with a slash is treated as italic too, so both become italic tags in the SRT. Other MicroDVD tags are removed from the text. If the end frame is empty, the line gets no duration, which the SRT will show as a zero length cue.',
+      ],
+    },
     faq: [
       { q: 'My .sub file came with an .idx file.', a: 'That is a VobSub file: pictures of text taken from a DVD, not text. It needs OCR, which is a different job from this converter.' },
       { q: 'The SRT is in sync at the start and drifts later.', a: 'The frame rate was wrong. Pick a different one at the top of the tool and download again, or use "Change frame rate" afterwards.' },

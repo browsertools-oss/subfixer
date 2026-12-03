@@ -122,6 +122,13 @@ export const PAGES: ToolPage[] = [
       after: '1\n00:00:03,500 --> 00:00:05,000\nHello there\n\n2\n00:00:06,500 --> 00:00:08,500\nWhat time is it?\n',
       note: 'Every line moves 2.5 seconds later. The words and the order stay the same.',
     },
+    about: {
+      h2: 'When to shift every line, and when to use another tool',
+      p: [
+        'Use this when every line is early or late by the same amount from start to finish, which usually means the subtitles were timed for a different copy of the video. Use <a href="/shift-subtitles-from-a-line/">Shift from a line</a> when only the lines after a point are wrong. Use <a href="/sync-subtitles/">Sync subtitles</a> when the gap grows or shrinks as the video plays, since a fixed shift cannot close a gap that changes.',
+        'The offset is added to the start and end of every cue, and no time goes below zero. The words, the order and the cue numbers stay as they were. If the file is ASS or SSA, the styling and override tags are left in place.',
+      ],
+    },
     faq: [
       {
         q: 'How do I find the right offset?',

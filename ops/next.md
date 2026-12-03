@@ -1,5 +1,4 @@
-- New week plan (11-30-2026, rows 1 to 11). Find your row: `grep -n "^| 1 |" ops/week-plan.md`. Never Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep, then Read at most 90 lines.
-- Row 1 (Tue 12-01 morning): `git rm tmp-check-mkv.ts tmp-check-remux.ts`, `npm test`, commit "Remove leftover probe files".
-- Row 1 (b): comment on `qa` 45 that the decode check is in test/ffmpeg.test.ts lines 105 to 108. No code change.
-- Row 1 (c): replace the Advertising paragraph in src/pages/privacy/index.astro with the text under "Privacy text" (`grep -n -A3 "^Privacy text" ops/week-plan.md`). Done = `grep -o "adssettings.google.com" dist/privacy/index.html` prints a line after `npm run build`.
-- Then pull row 2 forward (the thin page report in `npm run build`). No new tests, no new pages this week.
+- Row 6 (Thu 12-03 evening, Ten pages spec): add `related` lists to mkv-to-mp4, extract-subtitles-from-mkv, add-subtitles-to-mkv and extract-subtitles-from-mp4, and link /mkv-to-mp4/ from the first paragraph of the iPhone/TV guide. Done = `grep -c "Related fixes"` prints 1 on each of the four tool pages.
+- Row 7: sync-subtitles, shift-subtitle-timing, convert-25-fps-to-23976 and fix-subtitle-encoding (titles, H1s, about text, related lists) plus the plex guide links. One commit, log each page by name.
+- Thin pages are 37 of 92 after this run. One more four-page batch (vtt-to-ass, srt-to-ttml, srt-to-sbv, sbv-to-vtt) would put the count under the 35 target.
+- Row 8 is the README, every tool page linked, no dashes; row 9 is merge batch C and the About rewrite.

@@ -61,9 +61,9 @@ Targets:
 
 | Row | Run (Pacific) | Starts (UTC) | Items |
 |---|---|---|---|
-| 1 | Thu 12-03 morning | 12-03 14:17 | (a) First, the open qa issue: S2, qa 49 copy fixes, comment on qa 49 (the _redirects point needs no change: build and link check pass, foreman checked 12-03). (b) S1: about links render as links, build fails on raw link code (foreman 12-03: `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 1 now). Two commits. |
-| 2 | Thu 12-03 evening | 12-04 02:17 | S3: HOME_TOP swap, fix-subtitle-timing lede and related, srt-editor H1. One commit. |
-| 3 | Fri 12-04 morning | 12-04 14:17 | S4: sup-to-srt lede, description, two FAQs, MKV FAQ, related, about block. Target "convert sup to srt online". One commit. |
+| 1 | Thu 12-03 morning | 12-03 14:17 | (a) First, the open qa issue: S2, qa 49 copy fixes, comment on qa 49 (the _redirects point needs no change: build and link check pass, foreman checked 12-03). (b) S1: about links render as links, build fails on raw link code (foreman 12-03: `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 1 now). Two commits. DONE a425c4a 60074e2 |
+| 2 | Thu 12-03 evening | 12-04 02:17 | S3: HOME_TOP swap, fix-subtitle-timing lede and related, srt-editor H1. One commit. DONE cfd6b9e |
+| 3 | Fri 12-04 morning | 12-04 14:17 | S4: sup-to-srt lede, description, two FAQs, MKV FAQ, related, about block. Target "convert sup to srt online". One commit. DONE e876ff1 |
 | 4 | Fri 12-04 evening | 12-05 02:17 | S5: sup-to-srt guide, four-step path, SRT back into MKV, italics, dateModified. One commit. |
 | 5 | Sat 12-05 morning | 12-05 14:17 | S6: remove-duplicate-subtitles, change-subtitle-frame-rate, shift-subtitles-from-a-line. Done = all three off the thin list. |
 | 6 | Sat 12-05 evening | 12-06 02:17 | S6: renumber-srt, srt-validator, preview-subtitles-with-video. |
@@ -78,11 +78,11 @@ Targets:
 
 ## Backlog (in order)
 
-1. remove-duplicate-subtitles (has a click): check its title and H1 say "remove duplicate subtitles" and its lede answers in one sentence what counts as a duplicate (read src/lib/tidy.ts). One commit.
-2. Guides plex-subtitles-not-showing and mkv-wrong-default-subtitles: if the guide mentions picture or PGS or Blu-ray subtitles, link that phrase to /sup-to-srt/ (anchor "convert the PGS track to SRT"). If neither mentions them, add nothing; mark DONE with "no fit".
-3. vtt-to-srt (23 impressions): add an about block per S6 if it has none (where VTT files come from: web players, YouTube downloads; what is dropped: grep the VTT reader in src/lib/subs.ts).
-4. shift-subtitle-timing: first about sentence says when to use it versus Shift from a line and Sync (links allowed). One commit.
-5. Claims check of src/pages/guides/plex-subtitles-out-of-sync/index.astro against Tool.astro and src/lib: fix any sentence the code does not back. Log what changed.
+1. remove-duplicate-subtitles (has a click): check its title and H1 say "remove duplicate subtitles" and its lede answers in one sentence what counts as a duplicate (read src/lib/tidy.ts). One commit. DONE 9c508dd
+2. Guides plex-subtitles-not-showing and mkv-wrong-default-subtitles: if the guide mentions picture or PGS or Blu-ray subtitles, link that phrase to /sup-to-srt/ (anchor "convert the PGS track to SRT"). If neither mentions them, add nothing; mark DONE with "no fit". DONE e661943 (plex guide has no fit: BluRay is a file name tag; mkv guide got the sup link)
+3. vtt-to-srt (23 impressions): add an about block per S6 if it has none (where VTT files come from: web players, YouTube downloads; what is dropped: grep the VTT reader in src/lib/subs.ts). DONE no change: about block already present and off thin list
+4. shift-subtitle-timing: first about sentence says when to use it versus Shift from a line and Sync (links allowed). One commit. DONE 8512483
+5. Claims check of src/pages/guides/plex-subtitles-out-of-sync/index.astro against Tool.astro and src/lib: fix any sentence the code does not back. Log what changed. DONE 567e809
 
 ## Cut, and why
 

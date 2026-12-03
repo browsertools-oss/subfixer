@@ -1,4 +1,5 @@
 - Row 6 (Thu 12-03 evening, Ten pages spec): add `related` lists to mkv-to-mp4, extract-subtitles-from-mkv, add-subtitles-to-mkv and extract-subtitles-from-mp4, and link /mkv-to-mp4/ from the first paragraph of the iPhone/TV guide. Done = `grep -c "Related fixes"` prints 1 on each of the four tool pages.
 - Row 7: sync-subtitles, shift-subtitle-timing, convert-25-fps-to-23976 and fix-subtitle-encoding (titles, H1s, about text, related lists) plus the plex guide links. One commit, log each page by name.
-- Thin pages are 37 of 92 after this run. One more four-page batch (vtt-to-ass, srt-to-ttml, srt-to-sbv, sbv-to-vtt) would put the count under the 35 target.
-- Row 8 is the README, every tool page linked, no dashes; row 9 is merge batch C and the About rewrite.
+- Row 8: README.md with a link for every tool page, no dashes, checked against `slug:` in src/site.ts.
+- Thin pages are 29 of 92, under the 35 target a week early, and every page in the thin backlog now has an about section. Rows 9 to 11 remain: merge batch C, the About rewrite, and the targets check.
+- Do not Read ops/week-plan.md, ops/log.md or src/site.ts whole; grep and read at most 90 lines.

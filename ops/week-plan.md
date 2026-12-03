@@ -224,11 +224,11 @@ Backlog order for thin text (after rows 10 and 11): xml-to-srt, ttml-to-srt, smi
 Take one, finish it, commit, then the next. Don't ask the boss for work while items remain.
 
 1. Pull the next row forward. This beats every other item.
-2. Thin text, next four pages from the backlog order above.
+2. Thin text, next four pages from the backlog order above. DONE 9936db1 (xml-to-srt, ttml-to-srt, smi-to-srt, stl-to-srt).
 3. Contact page (src/pages/contact/index.astro, 190 words): add a paragraph "What to send": the subtitle format, the player or TV, what you see on screen, and a short sample of the file (a few lines, not the whole file) if it is private. Say replies come by email. No promise of a reply time.
-4. Thin text, next four pages.
+4. Thin text, next four pages. DONE bb4dc86 (microdvd-sub-to-srt, vtt-to-txt, srt-to-csv, srt-editor).
 5. /mkv-to-mp4/ browser save test (test/browser.test.ts line 118, skipped). The 11-30 note says the download had only `ftyp`, but the fallback builds one Blob from all parts, so the test is likely wrong, not the page. Fix the test: before `goto`, `page.addInitScript(() => { delete (window as any).showSaveFilePicker; })`, then `const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#saveBtn')])`, `const bytes = readFileSync((await dl.path())!)`, and assert the top-level box list (helper at line 212) contains `moov` and `mdat`. Remove the `t.skip` only when it passes. If `moov` really is missing, that is a bug a visitor would hit: write it in the log and ask the boss before changing the page. DONE 3f9a284 (boss: the box walker stopped at the 64-bit mdat header; page was never broken; test now passes, 172 pass, 0 skipped).
-6. Thin text, the rest of the list.
+6. Thin text, the rest of the list. DONE 0fd2818, ff609be (all 16 pages; `Thin pages: 29 of 92`).
 
 ## Cut, and why
 

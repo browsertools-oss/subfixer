@@ -556,6 +556,14 @@ export const PAGES: ToolPage[] = [
       'Read the list of problems. Each one names the line it is on.',
       'Fix lines in the editor below the list, or use "Clean up" to fix overlaps in one go, then download.',
     ],
+    about: {
+      h2: 'What the check looks at',
+      p: [
+        'The check reads the file as text before anything is fixed, so it can name problems a normal player hides. It reports numbering that skips or repeats, timestamps that use dots or drop the line number, and blocks with no readable timing line.',
+        'On the parsed cues it reports empty text, an end before the start, a zero length line, a line under half a second, lines that overlap and cues out of order.',
+        'Nothing is rewritten while you read the list. Edits happen in the editor, and Clean up fixes overlaps in one pass; the file you download is the one you fixed. For a file a video editor rejects, the <a href="/guides/premiere-pro-srt-import-error/">Premiere import guide</a> covers the checks that app makes.',
+      ],
+    },
     faq: [
       { q: 'Does it check the problems the YouTube upload guide lists?', a: 'It flags numbers out of sequence and timestamps that use dots. The YouTube upload guide covers those checks in more detail.' },
       { q: 'Does the tool change my file on its own?', a: 'Nothing changes until you edit a line or press "Clean up", and the file you download is the one you fixed.' },
@@ -951,6 +959,14 @@ export const PAGES: ToolPage[] = [
       'Change the starting number next to Save as if you need one other than 1.',
       'Download the renumbered file.',
     ],
+    about: {
+      h2: 'What renumbering changes, and what it leaves',
+      p: [
+        'The lines are sorted by their start time first, so a file whose cues were added out of order comes out in playing order. Each cue then gets a number from the starting number you set, one after another, with no gaps and no repeats. Empty cues are dropped along the way.',
+        'The times and the words are not changed. Cue text, line breaks and tags stay as they were, so subtitles that already read well keep their look.',
+        'If the numbers are only part of the problem, <a href="/srt-validator/">check the file for errors</a> first: overlaps, zero-length lines and odd timestamps are easier to spot in the list than in a text editor.',
+      ],
+    },
     faq: [
       { q: 'Why would I start from another number?', a: 'When a file is the second part of a longer one, you can carry the numbering on from where the first part ended.' },
       { q: 'Does it change the text?', a: 'No. Nothing else changes unless you tick one of the clean-up options. Lines with no text at all are dropped.' },
@@ -976,6 +992,14 @@ export const PAGES: ToolPage[] = [
       'Press "Watch with your video" and pick the video file. It plays right here, from your own device.',
       'Use the +0.1 s and -0.1 s buttons while it plays, then download the fixed file.',
     ],
+    about: {
+      h2: 'Line up the subtitles while you watch',
+      p: [
+        'Numbers on paper are hard to judge. This page plays your video in the browser with the subtitle lines, and the +0.1 s and -0.1 s buttons move every line while it plays, so you can hear the speech and see the words meet.',
+        'It applies one constant offset to all lines, which suits subtitles that are early or late by the same amount throughout. The video is played from your own device and is never uploaded, and the subtitle file is not changed until you download.',
+        'A file that slips further out of sync as it plays needs more than an offset. <a href="/sync-subtitles/">Sync two points</a> matches two moments instead, and a steady drift usually points to the frame rate.',
+      ],
+    },
     faq: [
       { q: 'Is my video uploaded?', a: 'No. The browser plays it straight from your device, the same way it opens a photo. Nothing is sent anywhere.' },
       { q: 'Which videos play?', a: 'Whatever your browser can play. MP4 and WebM work almost everywhere. Some MKV and AVI files only open in a video player.' },

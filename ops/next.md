@@ -1,4 +1,4 @@
-- Thin pages are at 5 of 89 (privacy, contact, txt-to-srt, subtitle-reading-speed, merge-subtitles). Row 8 (S6 about blocks on those three tool pages) should reach the target of 2 and also finish the "14 to 2" target for 12-06.
-- Then row 9 (S7): SBV to SRT FAQ and description, VTT to SRT related. Both rows are one commit each.
-- Row 10 catches up anything still open, then the first backlog item; nothing is left in the current backlog.
+- Rows 1 to 8 are DONE, so the thin target is already hit: `Thin pages: 2 of 89` (privacy, contact). Backlog 1 to 5 are also DONE.
+- Next is row 9 (S7): SBV to SRT FAQ and description, VTT to SRT related list. One commit.
+- Then row 10 catches up anything left, then row 12 records the target check in the log.
 - Build state at handoff: 172 tests pass, build 90 pages, links ok, no raw link code on any page.

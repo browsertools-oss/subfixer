@@ -68,7 +68,7 @@ Targets:
 | 5 | Sat 12-05 morning | 12-05 14:17 | S6: remove-duplicate-subtitles, change-subtitle-frame-rate, shift-subtitles-from-a-line. Done = all three off the thin list. DONE 2971597 (thin 14 to 11) |
 | 6 | Sat 12-05 evening | 12-06 02:17 | S6: renumber-srt, srt-validator, preview-subtitles-with-video. DONE f8cfd5b (thin 11 to 8) |
 | 7 | Sun 12-06 morning | 12-06 14:17 | S6: remove-hearing-impaired-subtitles, subtitle-cleaner, srt-to-dfxp. DONE 64ff9c9 (thin 8 to 5) |
-| 8 | Sun 12-06 evening | 12-07 02:17 | S6: txt-to-srt, subtitle-reading-speed, merge-subtitles. Done = `Thin pages: 2 of 89` (privacy, contact). |
+| 8 | Sun 12-06 evening | 12-07 02:17 | S6: txt-to-srt, subtitle-reading-speed, merge-subtitles. Done = `Thin pages: 2 of 89` (privacy, contact). DONE afdd872 |
 | 9 | Mon 12-07 morning | 12-07 14:17 | S7: sbv-to-srt FAQ and description, vtt-to-srt related. One commit. |
 | 10 | Mon 12-07 evening | 12-08 02:17 | Any row above not DONE, then backlog 1. |
 | 11 | Tue 12-08 morning | 12-08 14:17 | Next backlog item not DONE. |

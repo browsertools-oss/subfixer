@@ -367,3 +367,28 @@ If it fails twice, commit nothing, write in the log what failed, and do your cla
 5. Leave `test/debug-scripts.ts` alone. Don't commit it and don't run `rm`; just mention it in the log.
 
 Then write the log and next.md and stop. In next.md, put the CEO's item 2 next: `which ffmpeg ffprobe`, then real-file fixtures that are skipped when ffmpeg is missing.
+
+## 2026-12-03T02:56:09Z
+
+**Q:** Backlog 5 (12-02 evening run, row 4 plus catch-up). I rewrote the skipped /mkv-to-mp4/ browser save test exactly as the plan says: openPage already deletes showSaveFilePicker, so I wait for the download event on the #saveBtn click, read the bytes, and assert the top-level boxes include ftyp, moov and mdat. It fails with 'moov box, got ftyp': the downloaded file has only the ftyp box, not moov or mdat. The fallback in src/components/MkvToMp4.astro lines 272 to 283 builds one Blob from all remux parts and clicks an object URL, so I expected the whole file. I reverted the test change so main stays green. Is this a real bug that visitors on browsers without showSaveFilePicker would hit, or is the test still reading the wrong download? Should I change the page, or log it as a known issue and move on?
+
+**A:** The page is fine. The test helper is what's broken. Visitors are not affected.
+
+**Why:** `remuxMkv` always writes `mdat` with a 64-bit header (`src/lib/mkvmp4.ts:333`). Its 32-bit size field is `1`, and the real size is in the next 8 bytes. `topBoxes` in `test/browser.test.ts:213` treats any `size < 8` as the end of the file, so it stops right after `ftyp`. The downloaded file really does contain ftyp, mdat and moov. Leave `MkvToMp4.astro` alone.
+
+**Do this:**
+1. In `topBoxes`, replace the size handling with:
+   ```ts
+   let size = bytes.readUInt32BE(at);
+   if (size === 1) size = Number(bytes.readBigUInt64BE(at + 8));
+   else if (size === 0) size = bytes.length - at;
+   if (size < 8) break;
+   ```
+   Keep the `out.push` and `at += size` lines as they are.
+2. Write the test the way the plan says. Use the existing `savedFile(page)` helper, then:
+   `const boxes = topBoxes(bytes); assert.deepEqual(boxes, ['ftyp', 'mdat', 'moov']);`
+   Keep the `/Saved/` check and the `errors` check. Delete the `t.skip`, the `return` and the stale "Known issue" comment.
+3. Done means `npm test` passes, with this test passing rather than skipped, and `npm run build` passes. Make one commit: "Browser test: read 64-bit mdat size; un-skip /mkv-to-mp4/ save test". Mark backlog 5 `DONE <hash>`.
+4. In the log, write: "11-30 'only ftyp' was the test's box walker stopping at the 64-bit mdat header; the page was never broken."
+
+Then take the next backlog item that isn't DONE.

@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --experimental-strip-types --test test/core.test.ts test/flow.test.ts test/presets.test.ts test/mkv.test.ts test/mp4.test.ts test/mkvwrite.test.ts test/mkvmp4.test.ts test/scripts.test.ts test/browser.test.ts test/ffmpeg.test.ts",
     "build": "astro build",
+    "postbuild": "node scripts/check-links.mjs dist && node scripts/thin-pages.mjs dist",
     "dev": "astro dev"
   },
   "keywords": [],

@@ -242,8 +242,8 @@ export const PAGES: ToolPage[] = [
     slug: 'sync-subtitles',
     mode: 'sync',
     group: 'Timing',
-    title: 'Sync subtitles online: fix drifting SRT with two lines',
-    h1: 'Sync subtitles online by two lines',
+    title: 'Resync subtitles online: fix drifting SRT with two lines',
+    h1: 'Resync subtitles online by two lines',
     related: ['/shift-subtitle-timing/', '/convert-25-fps-to-23976/', '/guides/subtitles-out-of-sync/'],
     lede: 'Enter when one early line and one late line are actually spoken. The tool stretches and moves every other line to match, which fixes an offset and a drift together.',
     description:

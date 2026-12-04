@@ -57,6 +57,7 @@ const jsonld = [
   {page.about && (
     <section class="block">
       <h2>{page.about.h2}</h2>
+      {/* About text is trusted HTML: write &lt; and &amp; for literal characters, not raw < or &. */}
       {page.about.p.map((t) => <p set:html={t} />)}
     </section>
   )}

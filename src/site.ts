@@ -1545,7 +1545,7 @@ export const PAGES: ToolPage[] = [
     preset: { out: 'srt' },
     title: 'SUP to SRT: read Blu-ray picture subtitles into text online',
     h1: 'Convert Blu-ray SUP subtitles to SRT',
-    lede: 'A .sup file stores each line as a picture. The tool reads the words with OCR in your browser and gives you an SRT you can edit. No daily limit, no sign-up, and nothing is uploaded.',
+    lede: 'A .sup file stores each line as a picture. The tool reads the words with OCR in your browser and gives you an SRT you can edit. The tool needs no sign-up, has no daily limit, and does not upload your file.',
     description: 'Convert Blu-ray PGS .sup subtitles to SRT online with OCR in your browser. No daily limit, no sign-up, 24 languages, and nothing is uploaded.',
     related: ['/extract-subtitles-from-mkv/', '/add-subtitles-to-mkv/', '/guides/sup-to-srt-guide/'],
     steps: [

@@ -1,4 +1,5 @@
-- Plan and backlog done; rows 10 to 14 wait for their dates or the owner's not-indexed list.
-- The four oldest guides without a claims check are checked (2 fixes, 2 all backed); the sync page title and H1 now say "Resync".
-- Build state at handoff: 172 tests pass, build 90 pages, links ok, no raw link code, `Thin pages: 2 of 89`.
-- Next run: take row 10 catch-up (nothing left above it), then ask the boss if no new plan has arrived.
+- Week plan is done ahead of date: rows 1 to 9 and backlog 1 to 5 were DONE, and this run logged the row 12b target check early (all four targets hit).
+- Six claims checks this run (srt-editor, sbv-to-srt, vtt-to-srt, remove-duplicate-subtitles, sync-subtitles, fix-subtitle-timing) plus SUP OCR and italics; 17 copy fixes in total, each where the code did not back the sentence.
+- Build state at handoff: 172 tests pass, 90 pages, links ok, 0 pages with raw link code, `Thin pages: 2 of 89`.
+- qa 52 is answered with 04ba01d and waits for the foreman to close it.
+- Next run: rows 10 to 14 on their dates; their only remaining work is S8, which needs the owner's not-indexed list.

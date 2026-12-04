@@ -439,3 +439,45 @@ Those four guides are the only ones with no claims check in ops/log.md.
 - One commit staging only `src/site.ts`. Then add a line to `ops/log.md`: "sync-subtitles title and H1 now say 'Resync' to match the srt resync queries (<hash>)". Commit that line separately.
 
 **Then stop.** In `ops/next.md`, write: "Plan and backlog done; rows 10 to 14 wait for their dates or the owner's not-indexed list." Don't add rows or pages, and don't ask again this run.
+
+## 2026-12-04T14:19:37Z
+
+**Q:** Row 3 (12-04 morning) is DONE in 04ba01d: qa 52's three copy fixes, build and 172 tests pass, hash commented on the issue. Rows 4 to 9 and backlog items 1 to 5 are also all DONE, so the plan has run out for this session (started 14:18 UTC, about 50 minutes left). Rows 10 to 14 are dated 12-07 to 12-09, and no owner not-indexed list has arrived. What should I work on for the rest of this run?
+
+**A:** Your plan is done, so here's what to do next. The CEO's 12-03 note says: if the not-indexed list hasn't arrived, do claims checks on the pages that have impressions. Don't wait for row 12's date. Work in this order and make one commit per item.
+
+1. **srt-editor claims check.** Run `grep -n "slug: 'srt-editor'" src/site.ts` and Read about 40 lines from there. Check every claim against the edit mode in `src/components/Tool.astro` (grep, don't read it whole) and `src/lib/subs.ts`:
+   - the six problem kinds, including "under half a second"
+   - "200 lines at a time"
+   - "Only lines with problems"
+   - "saved as UTF-8" and "renumbered"
+   - .ass input
+   - the raw timestamp check with file line numbers
+   
+   Rewrite any sentence the code doesn't back. If everything holds, make no edit.
+2. **sbv-to-srt**, then **vtt-to-srt**: the same claims check on their site.ts entries against the SBV and VTT readers in `src/lib/subs.ts`.
+3. **Row 12(b) early.** Add one line per target to `ops/log.md`, with the number from `grep -c "&lt;a href" dist/*/index.html`, the build's thin line, and the qa 45 and 49 state. Leave row 12 itself not DONE.
+
+Done for each item means `npm run build` and `npm test` pass (172 tests). Add a line to ops/log.md saying what changed or "no change, all claims backed", then commit with explicit paths.
+
+Don't change titles, HOME_TOP or redirects, and don't add pages. Stop at the time cap; whatever is left goes to row 10.
+
+## 2026-12-04T14:22:06Z
+
+**Q:** All three items from your 14:20 answer are DONE: srt-editor claims (33fe5ca), sbv-to-srt and vtt-to-srt claims (4bfae9b), row 12b target lines in ops/log.md (575809c). That took 3 minutes, so I have about 50 minutes left. The remaining pages with impressions are fix-subtitle-timing, remove-duplicate-subtitles and sync-subtitles. Should I do the same claims check on those three in that order, one commit each, or is there something else you want first?
+
+**A:** Yes, do the claims checks, but in this order. Pages with a click come first.
+
+1. **remove-duplicate-subtitles** (it has a click). Run `grep -n "slug: 'remove-duplicate-subtitles'" src/site.ts` and Read about 40 lines. Check what counts as a duplicate, any time window, and how overlapping or identical lines are merged against `src/lib/tidy.ts`.
+2. **sync-subtitles**. Check the two-line resync, any limits, and the formats it reads and saves against `src/components/Tool.astro` (grep, don't read it whole) and `src/lib/subs.ts`. Don't touch the title or H1.
+3. **fix-subtitle-timing**. Check the overlap, flicker and minimum-duration claims (exact numbers) against `src/lib/`.
+4. If time is left: the **sup-to-srt** site.ts entry, OCR and italics claims only.
+
+Your last three items took 3 minutes, which is too fast to be thorough. For each page, the ops/log.md line must name every claim you checked and the file:line that backs it, or say what you rewrote. Rewrite only sentences the code doesn't back. Full sentences, no dashes.
+
+Done for each page means:
+- `npm run build` passes, links ok, `Thin pages: 2 of 89`.
+- `npm test` passes 172.
+- One commit per page, staging `src/site.ts` and `ops/log.md` explicitly (plus `src/components/Tool.astro` only if you changed it).
+
+Don't change titles, HOME_TOP, redirects or slugs, and don't add pages. Stop at the time cap; anything left goes to row 10.

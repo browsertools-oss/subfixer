@@ -24,14 +24,14 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
       <li><strong>Shorten the text.</strong> Cut words that repeat the picture or the line before it. Keep the meaning, and keep the line the way the speaker said it where you can.</li>
       <li><strong>Merge it with a neighbour.</strong> Two short lines from the same speaker, shown back to back, can become one line with the same total time. This suits lines that are fast only because they are split.</li>
     </ol>
-    <p>The reading speed tool does the first fix on its own where there is room. It extends a fast line into the gap after it, and it rewraps a long line into two even rows. Any line it cannot stretch is still listed, so you can fix it by hand in the editor.</p>
+    <p>The reading speed tool does the first fix on its own where there is room. It extends a fast line into the gap after it, and it rewraps a long line into two even rows. The report counts the lines it could not stretch, so you can shorten their words in the editor.</p>
 
     <h2>When the problem is sync, not speed</h2>
     <p>Speed and sync look alike. A subtitle is fast when the text is correct but crowded into too little time. A subtitle is out of sync when the text comes early or late compared with the speaker. If every line is early or late by the same amount, the file is out of sync, and extending lines will not help.</p>
     <p>If the gap grows as the film plays, the cause is usually a frame-rate mismatch rather than speed. The <a href="/guides/23976-vs-25-fps-subtitles/">23.976 vs 25 fps guide</a> explains how to check it. For a fixed offset, use the <a href="/shift-subtitle-timing/">shift subtitle timing</a> tool. The <a href="/guides/subtitles-out-of-sync/">out of sync guide</a> helps you tell the two problems apart before you change anything.</p>
 
     <h2>Check the whole file in one go</h2>
-    <p>Fixing one line at a time is slow, so check the whole file first. Load it into <a href="/subtitle-reading-speed/">the reading speed checker</a>, pick the limit you want, and read the list of lines that are over it. Each entry names the line, so you can go straight to it.</p>
+    <p>Fixing one line at a time is slow, so check the whole file first. Load it into <a href="/subtitle-reading-speed/">the reading speed checker</a>, pick the limit you want, and read the count of lines over it and the list of the slowest ones. Each entry shows the time and the text, so you can find it in the editor.</p>
     <p>After the lines are fixed, use <a href="/fix-subtitle-timing/">fix subtitle timing</a> to close any overlaps that the extensions created. Then download the file. Keep the original too, so you can compare the two if a line looks wrong.</p>
 
     <p>See also: <a href="/guides/srt-vtt-ass/">SRT, VTT and ASS: what is the difference?</a> covers what each format keeps when you edit a file.</p>

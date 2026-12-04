@@ -1,4 +1,4 @@
-- Rows 1 to 9 are DONE and the thin target is hit: `Thin pages: 2 of 89` (privacy, contact). Backlog 1 to 5 are also DONE.
-- Next is row 10: nothing above it is open, so take the first backlog item (none left) or ask the boss what comes next.
-- Row 12 then records the week's target check in the log; the no-raw-link target is already verified by every build.
-- Build state at handoff: 172 tests pass, build 90 pages, links ok, no raw link code on any page.
+- Plan and backlog done; rows 10 to 14 wait for their dates or the owner's not-indexed list.
+- The four oldest guides without a claims check are checked (2 fixes, 2 all backed); the sync page title and H1 now say "Resync".
+- Build state at handoff: 172 tests pass, build 90 pages, links ok, no raw link code, `Thin pages: 2 of 89`.
+- Next run: take row 10 catch-up (nothing left above it), then ask the boss if no new plan has arrived.

@@ -324,8 +324,8 @@ export const PAGES: ToolPage[] = [
     about: {
       h2: 'What changes from WebVTT to SRT',
       p: [
-        'The converter reads the cues, not the file name, so a WebVTT file saved as .srt still works. The WEBVTT header, any cue identifier and the cue settings on the timing line are dropped. Each cue is numbered from one, and the arrow line uses the SRT form with a comma before the milliseconds.',
-        'The text is carried over as it was, apart from HTML tags that SRT does not use. Italic, bold and underline tags stay as tags, and character escapes such as &amp; are turned back into the real characters. Line breaks inside a cue stay where they were. SRT has no place for voice or class labels, so those tags are removed and their words remain.',
+        'The converter reads the cues, not the file name, so a WebVTT file saved as .srt still works. The WEBVTT header, any cue identifier and the cue settings on the timing line are dropped. Each cue is numbered from the Number from box, which starts at one, and the arrow line uses the SRT form with a comma before the milliseconds.',
+        'The text is carried over as it was, apart from HTML tags that SRT does not use. Italic, bold and underline tags stay as tags, and the escapes for ampersands, angle brackets and non-breaking spaces are turned back into the real characters. Line breaks inside a cue stay where they were. SRT has no place for voice or class labels, so those tags are removed and their words remain.',
       ],
     },
     faq: [
@@ -440,7 +440,7 @@ export const PAGES: ToolPage[] = [
       h2: 'How the SBV times become SRT',
       p: [
         'An SBV file puts the start and end of a cue on one line, separated by a comma, and the words on the lines below. The converter reads that line, adds a cue number and writes an SRT arrow line with a comma before the milliseconds. The start and end times keep their millisecond values, so nothing shifts.',
-        'The text is copied as it was. If a caption holds more than one line, the lines stay as separate lines inside the cue. A cue with no words is dropped. The output starts at cue one and follows the order of the SBV file, and the download is UTF-8 text that ends with a newline.',
+        'The text is copied as it was. If a caption holds more than one line, the lines stay as separate lines inside the cue. A cue with no words is dropped. The output starts at the number in the Number from box, which starts at one, and follows the order of the SBV file. The download is UTF-8 text by default and ends with a newline.',
       ],
     },
     faq: [

@@ -858,7 +858,7 @@ export const PAGES: ToolPage[] = [
     preset: { symptom: 'flicker' },
     title: 'Fix subtitle timing: overlaps, flicker, hanging lines',
     h1: 'Fix overlapping and flickering subtitles',
-    lede: 'Lines that cover each other, blink past or hang on screen after the talking stops are tidied at once, and start times stay. If every line is early, late or drifting instead, use Sync subtitles or Shift timing.',
+    lede: 'Lines that cover each other, blink past or stay up too long are tidied at once, and start times stay. If every line is early, late or drifting instead, use Sync subtitles or Shift timing.',
     description: 'Fix overlapping subtitle lines, add a gap between lines, and set the shortest and longest time on screen. SRT, VTT, ASS. Free, in your browser.',
     steps: [
       'Drop in your subtitle file, or a whole season.',

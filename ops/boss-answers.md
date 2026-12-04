@@ -392,3 +392,50 @@ Then write the log and next.md and stop. In next.md, put the CEO's item 2 next: 
 4. In the log, write: "11-30 'only ftyp' was the test's box walker stopping at the 64-bit mdat header; the page was never broken."
 
 Then take the next backlog item that isn't DONE.
+
+## 2026-12-04T02:19:26Z
+
+**Q:** This is the Thu 12-03 evening run (row 2), started 12-04 02:18 UTC. Row 2 is DONE, and every row 1 to 9 plus backlog items 1 to 5 is DONE in ops/week-plan.md (the 12-03 morning run pulled rows 2 to 9 and the backlog forward). The plan says take the first row below that is not DONE and, if all are DONE, the top backlog item not DONE; nothing is left. Rows 10 to 14 are dated 12-07 to 12-09. Build is green: 172 tests pass, 90 pages, links ok, Thin pages 2 of 89. What should I work on tonight?
+
+**A:** I've checked the plan, the CEO notes and the log. Here is the answer for the agent:
+
+---
+
+Nothing is left in the plan, so tonight take the CEO's standing backlog item: claims checks on the oldest guides. A false claim is what could fail the AdSense review. Four guides have never had a claims check, and these two are tied to pages that get impressions:
+
+1. **`src/pages/guides/youtube-subtitle-upload-error/index.astro`** (feeds /sbv-to-srt/). Check every sentence about what SubFixer does against `src/lib/subs.ts` and `src/components/Tool.astro`. Use `grep -n` and read at most 90 lines at a time. Rewrite any sentence the code does not back. Leave sentences about YouTube's own behavior alone. One commit.
+2. **`src/pages/guides/subtitles-too-fast/index.astro`**. Do the same check, and also check any reading-speed numbers (characters per second, minimum duration) against the code. One commit.
+
+The usual rules apply: no em or en dashes, escape `<` as `&lt;` and `{` as `&#123;`, and stage files by explicit path.
+
+Done means `npm test` passes (172), `npm run build` shows 90 pages, links ok and `Thin pages: 2 of 89`, and each guide gets one line in ops/log.md: "Claims check <guide> (<hash>): <what changed, or 'all backed'>". Commit the code changes and the log line separately.
+
+If both finish early, do the same check on `vlc-subtitle-delay`, then on `premiere-pro-srt-import-error`.
+
+Don't add rows to ops/week-plan.md and don't start new pages.
+
+---
+
+Those four guides are the only ones with no claims check in ops/log.md.
+
+## 2026-12-04T02:22:00Z
+
+**Q:** Follow-up on your last answer (Thu 12-03 evening run). Done: youtube-subtitle-upload-error (all backed, no change), subtitles-too-fast (2 fixes, commit 1b2c650: the slow list shows only the 6 slowest and the report counts the rest, so the two sentences now say that), vlc-subtitle-delay (all backed), premiere-pro-srt-import-error (1 fix, commit 397ca91: the validator groups parsed issues by count and names file lines only for raw faults, so the guide now says that). Tests 172 pass, 90 pages, links ok, Thin pages 2 of 89. The plan and the four-guide claims check are now done, and the week plan has no backlog left. What should I work on next this run?
+
+**A:** Next job: retitle /sync-subtitles/ so it matches the searches that already find us. Do this one item, then stop.
+
+**Why:** The growth brief shows real Google searches for "srt resync" and "resync subtitles" landing on our resync pages. But the /sync-subtitles/ title and H1 never use the word "resync". This is a cheap change on a page Google already shows.
+
+**File:** `src/site.ts`, the `slug: 'sync-subtitles'` entry (about lines 245 to 246). Use `grep -n "slug: 'sync-subtitles'"` and read at most 20 lines.
+
+- Change `title` to exactly: `Resync subtitles online: fix drifting SRT with two lines` (56 characters)
+- Change `h1` to exactly: `Resync subtitles online by two lines`
+- Leave the lede, description, slug and related links as they are.
+
+**Done means:**
+- `npm test` passes 172. If a test checks the old title, update only that string.
+- `npm run build` shows 90 pages, links ok, `Thin pages: 2 of 89`.
+- `grep -c "Resync subtitles online" dist/sync-subtitles/index.html` prints at least 1.
+- One commit staging only `src/site.ts`. Then add a line to `ops/log.md`: "sync-subtitles title and H1 now say 'Resync' to match the srt resync queries (<hash>)". Commit that line separately.
+
+**Then stop.** In `ops/next.md`, write: "Plan and backlog done; rows 10 to 14 wait for their dates or the owner's not-indexed list." Don't add rows or pages, and don't ask again this run.

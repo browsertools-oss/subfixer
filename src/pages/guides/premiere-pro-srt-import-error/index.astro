@@ -13,7 +13,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
 
     <h2>Check the real format first</h2>
     <p>Open the file in a plain text editor such as Notepad or TextEdit. A real SRT file starts with a number, then a time line with an arrow in it, then the text. If the first line says <code>WEBVTT</code> or <code>[Script Info]</code>, the file is a VTT or ASS file with an .srt name. Renaming does not change what is inside. Convert it with the <a href="/vtt-to-srt/">VTT to SRT</a> tool or the <a href="/ass-to-srt/">ASS to SRT</a> tool instead.</p>
-    <p>Then run the file through the <a href="/srt-validator/">SRT validator</a>. It lists each problem with the line it sits on. Work through the list from the top, and check it again after each fix, because a change at one line can make the next line look wrong.</p>
+    <p>Then run the file through the <a href="/srt-validator/">SRT validator</a>. It names the file line for a broken number or timestamp, and counts the other problems it finds. Work through the list from the top, and check it again after each fix, because a change at one line can make the next line look wrong.</p>
 
     <h2>The common causes</h2>
     <p>Work down this list. Each cause takes a minute to check in the validator or in a text editor.</p>

@@ -945,23 +945,23 @@ export const PAGES: ToolPage[] = [
     title: 'Remove duplicate subtitles from SRT files online',
     h1: 'Remove duplicate subtitles',
     lede: 'A duplicate is the same line, ignoring formatting, that comes within half a second of the one before or appears again while an earlier copy is still on screen, and the copies become one line that runs for the time of both.',
-    description: 'Remove duplicate and doubled lines from SRT, VTT and ASS subtitles. Merges repeats into one line and renumbers the file. Free, in your browser.',
+    description: 'Remove duplicate and doubled lines from SRT, VTT and ASS subtitles. Merges repeats into one line and renumbers SRT and VTT output. Free, in your browser.',
     steps: [
       'Drop in your subtitle file.',
-      '"The same line repeated" is ticked. Tick other clean-up options if you want them too.',
+      '"The same line repeated back to back" is ticked. Tick other clean-up options if you want them too.',
       'Check the removed lines in the table, then download.',
     ],
     about: {
       h2: 'What the duplicate clean-up changes',
       p: [
-        'The words are compared with formatting tags removed, so an italic line and the same line plain are a match. Besides the copy that comes straight after, the check also catches a repeat that appears while one of the seven lines before it, with the same words, is still on screen. The first copy stays and takes the later end time, so the text does not vanish early, and the later copy is removed.',
+        'The words are compared with formatting tags removed, so an italic line and the same line plain are a match. Besides the copy that comes straight after, the check also catches a repeat that appears while a copy up to eight lines back, with the same words, is still on screen. The first copy stays and takes the later end time, so the text does not vanish early, and the later copy is removed.',
         'Every other line keeps its words and its times, and ASS or SSA styling is not touched. The result shows in the table as you go, so you can check what was removed before you download.',
         'If the problem is overlapping lines rather than repeats, or lines that stay up too briefly, <a href="/fix-subtitle-timing/">fix subtitle timing</a> sets a gap and a shortest time instead of deleting anything.',
       ],
     },
     faq: [
-      { q: 'Which lines count as duplicates?', a: 'Lines with the same words, ignoring formatting, that follow each other within half a second, or that are both on screen at the same time.' },
-      { q: 'Is the file renumbered?', a: 'Yes. Lines are put in time order and numbered again from 1, or from any number you pick next to Save as.' },
+      { q: 'Which lines count as duplicates?', a: 'Lines with the same words, ignoring formatting, that follow each other within half a second, or that are both on screen at the same time and no more than eight lines apart.' },
+      { q: 'Is the file renumbered?', a: 'Yes. Lines are put in time order and numbered again from 1. For SRT output, the Number from box lets you start at another number.' },
       PRIVACY_FAQ,
     ],
     example: {

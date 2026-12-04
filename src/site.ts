@@ -1570,7 +1570,7 @@ export const PAGES: ToolPage[] = [
       { q: 'Is my file uploaded?', a: 'No. The pictures are read on this device. The only download is the reader itself and its language data, from a public code library.' },
       { q: 'How long does the OCR take?', a: 'It processes one picture per line. A feature-length film with hundreds of lines can take a minute or more on a slower device. The first run also downloads the text reader and language data, which is the few MB you see when you start.' },
       { q: 'Can I use the .sup file directly in VLC?', a: 'VLC can play .sup files embedded in the video or as a sidecar, but you cannot edit them. This tool converts them to SRT so you can fix the text.' },
-      { q: 'Can I save it as VTT or ASS instead?', a: 'Yes. After the text is read, pick WebVTT or ASS under Save as before you download.' },
+      { q: 'Can I save it as VTT or ASS instead?', a: 'Yes. After the text is read, pick WebVTT or ASS in the Format list above the Download button.' },
     ],
     guide: 'sup-to-srt-guide',
   },

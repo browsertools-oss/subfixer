@@ -262,7 +262,7 @@ export const PAGES: ToolPage[] = [
       h2: 'When two lines beat a simple shift',
       p: [
         'A shift moves every line by the same amount, so it fixes subtitles that are early or late by a fixed time. When the gap grows as the film goes on, one number cannot fix it. That happens when the subtitles were timed for a different frame rate, or when the two copies of the film are different cuts.',
-        'With two lines, the tool works out both the offset and the stretch and applies them to every line. The two lines you type are pinned exactly, and the lines between them are moved by the same scale, so the middle of the film lines up as well. Pick one line near the start and one near the end, because points far apart give the most exact stretch. If the subtitles are fine and then jump at one scene, use <a href="/shift-subtitles-from-a-line/">Shift from a line</a> instead.',
+        'With two lines, the tool works out both the offset and the stretch and applies them to every line. The two lines you type are pinned exactly, and the lines between them move by the same scale, so a frame-rate difference lines up across the whole film. A re-cut film can still be off between the two points, because scenes can be added or dropped unevenly. Pick one line near the start and one near the end, because points far apart give the most exact stretch. If the subtitles are fine and then jump at one scene, use <a href="/shift-subtitles-from-a-line/">Shift from a line</a> instead.',
       ],
     },
     faq: [

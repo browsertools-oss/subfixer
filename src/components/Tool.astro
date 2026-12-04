@@ -1366,7 +1366,7 @@ const ART: Record<string, string> = {
     const counts = new Map<string, number>();
     for (const i of issues) counts.set(i.text, (counts.get(i.text) ?? 0) + 1);
     for (const [t, k] of counts) items.push(`${esc(t)}: ${n(k, 'line')}`);
-    if (!/^utf-?8$/i.test(f.encoding) && d.format !== 'stl' && d.format !== 'sup') items.push(`The file is ${esc(f.encoding)}, not UTF-8. Downloads are saved as UTF-8.`);
+    if (!/^utf-?8$/i.test(f.encoding) && d.format !== 'stl' && d.format !== 'sup') items.push(`The file is ${esc(f.encoding)}, not UTF-8. Downloads use UTF-8 unless you choose another encoding.`);
     $('checks').innerHTML = items.length
       ? `<p class="checks-head">${n(items.length, 'thing', 'things')} to look at</p><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul>`
       : '<p class="checks-head">No problems found.</p>';

@@ -529,14 +529,14 @@ export const PAGES: ToolPage[] = [
       'Free online SRT and VTT editor. Edit subtitle text and timestamps, add or delete lines, and see overlaps and empty lines flagged. Nothing is uploaded.',
     steps: [
       'Drop in your .srt, .vtt or .ass file.',
-      'Edit any line. Times take the same form as the file, like 00:01:02,500.',
-      'Download. Lines are renumbered and saved as UTF-8.',
+      'Edit any line. Times are shown and typed as 00:01:02,500, whatever format the file came from.',
+      'Download. Lines are renumbered, and the file is saved as UTF-8 unless you pick another encoding under Fix characters.',
     ],
     about: {
       h2: 'What the editor checks as you type',
       p: [
         'The editor looks at every line and reports six kinds of problem: no text, an end time equal to the start, an end before the start, a line on screen for under half a second, a line that overlaps the next one, and a line that starts before the one above it. The count appears above the list, and "Only lines with problems" hides the clean ones.',
-        'For an SRT file that has not been edited yet, the tool also checks the raw text for timestamp lines it could not read and reports the file line number. If the file is not UTF-8, it says so, because downloads are saved as UTF-8. The checks run on the current text, so a corrected line stops being flagged.',
+        'For an SRT file that has not been edited yet, the tool also checks the raw text for timestamp lines it could not read and reports the file line number. If the file is not UTF-8, the checker names its encoding. The Save as menu under Fix characters sets what the download uses, and UTF-8 is the default. The checks run on the current text, so a corrected line stops being flagged.',
       ],
     },
     faq: [

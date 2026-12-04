@@ -63,7 +63,7 @@ Targets:
 |---|---|---|---|
 | 1 | Thu 12-03 morning | 12-03 14:17 | (a) First, the open qa issue: S2, qa 49 copy fixes, comment on qa 49 (the _redirects point needs no change: build and link check pass, foreman checked 12-03). (b) S1: about links render as links, build fails on raw link code (foreman 12-03: `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 1 now). Two commits. DONE a425c4a 60074e2 |
 | 2 | Thu 12-03 evening | 12-04 02:17 | S3: HOME_TOP swap, fix-subtitle-timing lede and related, srt-editor H1. One commit. DONE cfd6b9e |
-| 3 | Fri 12-04 morning | 12-04 14:17 | S4: sup-to-srt lede, description, two FAQs, MKV FAQ, related, about block. Target "convert sup to srt online". One commit. DONE e876ff1 |
+| 3 | Fri 12-04 morning | 12-04 14:17 | FIRST, open qa 52 (foreman 12-04; S4 itself is DONE e876ff1, only these copy fixes remain): (a) src/site.ts line 1548 (`grep -n "No daily limit, no sign-up" src/site.ts`): lede last sentence becomes "The tool needs no sign-up, has no daily limit, and does not upload your file." (b) src/pages/guides/sup-to-srt-guide/index.astro line 18: replace `No installs, no daily limit, and nothing is uploaded.` with "The tool needs no install, has no daily limit, and does not upload your file." (c) src/components/ToolPage.astro line 60: add a one-line comment above it saying about text is trusted HTML, so write `&lt;` and `&amp;` for literal characters (use an Astro `{/* */}` comment). Do NOT change HOME_TOP: foreman checked, all five dropped pages are still linked from 56 pages each. Build, `npm test`, one commit, comment the hash on qa 52. |
 | 4 | Fri 12-04 evening | 12-05 02:17 | S5: sup-to-srt guide, four-step path, SRT back into MKV, italics, dateModified. One commit. DONE 9648840 |
 | 5 | Sat 12-05 morning | 12-05 14:17 | S6: remove-duplicate-subtitles, change-subtitle-frame-rate, shift-subtitles-from-a-line. Done = all three off the thin list. DONE 2971597 (thin 14 to 11) |
 | 6 | Sat 12-05 evening | 12-06 02:17 | S6: renumber-srt, srt-validator, preview-subtitles-with-video. DONE f8cfd5b (thin 11 to 8) |
@@ -101,4 +101,5 @@ Targets:
 - Every claim about SubFixer checked in code. No em or en dashes, no "seamless", "effortless", "powerful". Titles at most 60 characters, descriptions 120 to 155. In .astro text escape `<` as `&lt;` and `{` as `&#123;`.
 - No new dependencies. Don't edit ops/metrics.csv, ops/costs.json, ops/roadmap.md, .github/.
 - An Edit to src/site.ts that fails twice: `git checkout -- src/site.ts`, note it in the row, take the next row.
+- Write full sentences in page copy. No clipped tagline lines such as "No installs, no daily limit." (qa 52, repeated from earlier copy).
 - Ask the boss only when blocked, at most twice a run, never for more work while the backlog has items.

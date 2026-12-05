@@ -18,7 +18,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Other codes the validator shows are order (a line starts before the one above it), negative (ends before it starts), and empty (no text). Those are not overlap or flash problems, but the timing fixer sorts the lines when it runs.</p>
 
     <h2>A before and after</h2>
-    <p>Here is a short file with each kind of problem. The timing fixer runs with overlaps fixed, a gap of 83 ms, and a minimum duration of 1 second (the defaults on the tool).</p>
+    <p>Here is a short file with each kind of problem. The timing fixer runs with its defaults: Fix lines that overlap ticked, a gap of 2 frames (83 ms), a shortest time of 1 s, a longest time of 7 s, and the reading speed option ticked at 17 characters a second. Every line here is short enough to read in its time, so the reading speed option changes nothing in this example; the output is the same with it ticked or not.</p>
     <p><strong>Before:</strong></p>
     <pre><code>1
 00:00:01,000 --&gt; 00:00:01,000
@@ -70,7 +70,7 @@ Normal line
 
     <h2>When the fix changes a line you did not want changed</h2>
     <p>A short line that is meant to be short, such as a quick "No" in a fast scene, will be lengthened. If that happens, set the minimum duration to No minimum and run the tool again, or open the file in <a href="/srt-editor/">the SRT editor</a> and set the time by hand.</p>
-    <p>An overlap that is deliberate, such as two speakers talking at once, will be split with a gap. If you want the overlap, uncheck the overlap option and the lines will keep their times.</p>
+    <p>An overlap that is deliberate, such as two speakers talking at once, will be split with a gap. If you want the overlap, untick Fix lines that overlap and the lines will keep their times.</p>
 
     <h2>Check the whole file first</h2>
     <p>Before you fix anything, run the validator. If it shows many overlaps or short lines, the whole file may have a systematic problem, such as a frame rate difference. The guide on <a href="/guides/23976-vs-25-fps-subtitles/">23.976 vs 25 fps subtitles</a> covers that case. If the validator shows only a few problems, the timing fixer will clean them in one step.</p>

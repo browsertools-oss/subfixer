@@ -9,7 +9,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p class="lede">When one subtitle line stays on screen after the next one has started, the two overlap and you see both at once. When a line is on screen for less than half a second, it flashes by before you can read it. Both are timing problems, and both are checked by the validator. This guide shows what the validator reports and how the timing fixer changes the file.</p>
 
     <h2>What the validator reports</h2>
-    <p>Open <a href="/srt-validator/">the SRT validator</a> and drop in the file. Each problem gets a code and a short description. The ones that make lines overlap or flash are these.</p>
+    <p>Open <a href="/srt-validator/">the SRT validator</a> and drop in the file. It names each kind of problem and counts the lines that have it. The ones that make lines overlap or flash are these.</p>
     <ul>
       <li>Zero length: the line starts and ends at the same moment, so it never appears.</li>
       <li>Short: the line is on screen for less than half a second.</li>
@@ -18,7 +18,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Other codes the validator shows are order (a line starts before the one above it), negative (ends before it starts), and empty (no text). Those are not overlap or flash problems, but the timing fixer sorts the lines when it runs.</p>
 
     <h2>A before and after</h2>
-    <p>Here is a short file with each kind of problem. The timing fixer runs with overlaps fixed, a 200 ms gap, and a minimum duration of 700 ms (the defaults on the tool).</p>
+    <p>Here is a short file with each kind of problem. The timing fixer runs with overlaps fixed, a gap of 83 ms, and a minimum duration of 1 second (the defaults on the tool).</p>
     <p><strong>Before:</strong></p>
     <pre><code>1
 00:00:01,000 --&gt; 00:00:01,000
@@ -38,22 +38,22 @@ Normal line
 </code></pre>
     <p><strong>After:</strong></p>
     <pre><code>1
-00:00:01,000 --&gt; 00:00:01,700
+00:00:01,000 --&gt; 00:00:01,917
 Zero length
 
 2
-00:00:02,000 --&gt; 00:00:02,700
+00:00:02,000 --&gt; 00:00:02,917
 Too short
 
 3
-00:00:03,000 --&gt; 00:00:04,300
+00:00:03,000 --&gt; 00:00:04,417
 Overlaps the next one
 
 4
 00:00:04,500 --&gt; 00:00:06,000
 Normal line
 </code></pre>
-    <p>The zero-length line is extended to 700 ms. The short line is extended to 700 ms. The overlapping line ends 200 ms before the next one starts, so there is a small gap. The normal line is unchanged. The lines are sorted in time order and renumbered.</p>
+    <p>The zero-length line is extended toward 1 second, but it stops 83 ms before the next line starts, so it lasts 917 ms. The short line is extended the same way. The overlapping line ends 83 ms before the next one starts, so there is a small gap. The normal line is unchanged. The lines are sorted in time order and renumbered.</p>
 
     <h2>How the timing fixer works</h2>
     <p>The <a href="/fix-subtitle-timing/">fix subtitle timing</a> tool applies three rules, in this order.</p>
@@ -62,14 +62,14 @@ Normal line
       <li>If a line would overlap the next one, it is cut off so it ends at the next line's start minus the gap.</li>
       <li>If a gap between two lines is smaller than the gap setting, the earlier line is extended to leave exactly that gap.</li>
     </ol>
-    <p>The defaults on the page are a 200 ms gap and a 700 ms minimum duration. You can change both. The reading speed limit is off by default; when it is on, lines that are read too fast are given more time, up to the next line or the maximum duration if one is set.</p>
+    <p>The defaults on the page are an 83 ms gap, a 1 second minimum and a 7 second maximum. You can change all three. The reading speed option is on by default at 17 characters a second; a line read faster than that gets more time, up to the next line or the maximum duration.</p>
 
     <h2>Use the tool on the file</h2>
-    <p>Open <a href="/fix-subtitle-timing/">the timing fixer</a> and drop in the file. The three options for overlaps, minimum duration and gap are already ticked. Check the preview, looking at a line that was short and a line that overlapped. Then download the file.</p>
+    <p>Open <a href="/fix-subtitle-timing/">the timing fixer</a> and drop in the file. The overlap fix and the reading speed option are ticked already, and the gap, minimum and maximum duration selects start at their defaults. Check the preview, looking at a line that was short and a line that overlapped. Then download the file.</p>
     <p>The file is read and fixed in your browser. Nothing is uploaded.</p>
 
     <h2>When the fix changes a line you did not want changed</h2>
-    <p>A short line that is meant to be short, such as a quick "No" in a fast scene, will be lengthened. If that happens, uncheck the minimum duration option and run the tool again, or open the file in <a href="/srt-editor/">the SRT editor</a> and set the time by hand.</p>
+    <p>A short line that is meant to be short, such as a quick "No" in a fast scene, will be lengthened. If that happens, set the minimum duration to No minimum and run the tool again, or open the file in <a href="/srt-editor/">the SRT editor</a> and set the time by hand.</p>
     <p>An overlap that is deliberate, such as two speakers talking at once, will be split with a gap. If you want the overlap, uncheck the overlap option and the lines will keep their times.</p>
 
     <h2>Check the whole file first</h2>

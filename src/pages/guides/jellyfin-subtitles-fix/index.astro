@@ -9,7 +9,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p class="lede">Most Jellyfin subtitle problems come from one of three things: the file's encoding, the file's name, or its timing. Each has its own fix. This guide goes through them in that order.</p>
 
     <h2>Wrong letters: fix the encoding</h2>
-    <p>If accents show up as strange pairs of letters, or the words look almost right but wrong, the external .srt is probably saved in an old encoding such as Windows-1252, Windows-1250, Windows-1251 or ISO-8859-2. Jellyfin expects UTF-8, and a file in another encoding shows the wrong characters. The usual fix, from the Jellyfin forums, is to open the file and save it as UTF-8.</p>
+    <p>If accents show up as strange pairs of letters, or the words look almost right but wrong, the external .srt is probably saved in an old encoding such as Windows-1252, Windows-1250, Windows-1251 or ISO-8859-2. Jellyfin expects UTF-8, and a file in another encoding shows the wrong characters. The usual fix, from the Jellyfin forums, is to open the file and save it as UTF-8. Some apps read an old encoding correctly and others misread the same file, so a file that looks right in one player can show wrong letters in another; a UTF-8 copy reads the same everywhere.</p>
     <p>Boxes or question marks can mean something else. The font may not have those letters, so the file is fine and the player's font is the problem. The <a href="/guides/subtitles-weird-characters/">weird characters guide</a> covers how to tell the two apart. To convert a file to UTF-8, use the <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool, which saves the result as UTF-8 by default.</p>
 
     <h2>Missing subtitles: check the file name</h2>

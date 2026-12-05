@@ -9,9 +9,9 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p class="lede">Some releases come in two parts, each with its own subtitle file. You want one subtitle file that covers the whole film, with CD2's lines shifted to start where CD1 ends.</p>
 
     <h2>How the merge works</h2>
-    <p>On <a href="/merge-subtitles/">Merge subtitles</a>, pick "Parts one after another, like CD1 and CD2" under the merge mode. Drop in the files in the order they play: CD1 first, then CD2. The tool reads the first timestamp of each file after the first one. If a part starts near zero, it assumes that part was timed from its own beginning and shifts it to follow the previous part. If the first timestamp is already past the end of the previous part, the tool leaves it alone, because the timing already accounts for the join.</p>
-    <p>Each part gets its own offset box in the preview. The offset column shows how many seconds will be added to every line in that part. You can change any offset by hand if the automatic choice does not match your video. The preview updates immediately, so you can watch the first line of CD2 move as you type.</p>
-    <p>The merged file keeps the cue numbers in sequence from 1 to the end. It is saved as UTF-8, which Plex, Emby, Jellyfin and all modern players read reliably.</p>
+    <p>On <a href="/merge-subtitles/">Merge subtitles</a>, pick "Parts one after another, like CD1 and CD2" under the merge mode. Drop in the files in the order they play: CD1 first, then CD2. The tool reads the first timestamp of each file after the first one. If a part starts before the previous part ends, it assumes that part was timed from its own beginning and shifts it to follow the previous part. If the first timestamp is already past the end of the previous part, the tool leaves it alone, because the timing already accounts for the join.</p>
+    <p>Each part gets its own start time box in the preview. The box shows the time where that part will start, and every line in the part moves so the first one lands there. You can change it by hand if the automatic choice does not match your video. The preview updates immediately, so you can watch the first line of CD2 move as you type.</p>
+    <p>The merged file keeps the cue numbers in sequence from 1 to the end. It is saved as UTF-8 by default, which Plex, Emby, Jellyfin and all modern players read reliably.</p>
 
     <h2>Before you merge</h2>
     <p>Check that both files are for the same video release. A file made for a different cut of CD2 will never line up, no matter what offset you use. The file names usually name the release and the source group; they should match. If the names differ, look for a subtitle file that names the exact release you have.</p>
@@ -21,14 +21,14 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Open <a href="/merge-subtitles/">Merge subtitles</a> and choose the Parts one after another mode.</p>
     <ol>
       <li>Drop in the CD1 subtitle file, then the CD2 file. You can also click Add files to add more parts if the film is split into three or more pieces.</li>
-      <li>Review the preview. The offset column shows what will be added to each part in seconds.</li>
-      <li>If an offset is wrong, type the correct number of seconds in the box for that part. The preview updates as you type.</li>
+      <li>Review the preview. The box beside each part shows the time where that part will start.</li>
+      <li>If a start time is wrong, type the correct time in the box for that part, or a number of seconds. The preview updates as you type.</li>
       <li>Download the merged .srt file. The file is ready to use with any player or media server.</li>
     </ol>
     <p>If you need WebVTT for a web player, the <a href="/srt-to-vtt/">SRT to VTT</a> page converts the merged file in one step.</p>
 
     <p>Before you use the merged file, check the join in two places. Play the start of CD2 and see whether its first line matches the first spoken line in that part of the film. Then play the end of CD2 and check the last line against the final scene. If both agree, the join is right. If the start is right and the end is late, the timing drifts, and the next section covers that.</p>
-    <p>The <a href="/srt-validator/">SRT validator</a> is a quick last check. It flags overlapping lines and numbers out of sequence, and the "Clean up" button fixes the overlaps in one go. Nothing in your file changes until you press it, so you can read the list first.</p>
+    <p>The <a href="/srt-validator/">SRT validator</a> is a quick last check. It flags overlapping lines and numbers out of sequence. To fix the overlaps, open the "Clean up" tab, where "Fix overlapping lines" is already ticked, and check the preview before you download.</p>
 
     <h2>If the timing still drifts</h2>
     <p>Sometimes the two parts were made against videos with slightly different frame rates. After merging, play the film and watch for a growing gap. Then pick the fix that matches the pattern:</p>

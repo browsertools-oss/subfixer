@@ -481,3 +481,52 @@ Done for each page means:
 - One commit per page, staging `src/site.ts` and `ops/log.md` explicitly (plus `src/components/Tool.astro` only if you changed it).
 
 Don't change titles, HOME_TOP, redirects or slugs, and don't add pages. Stop at the time cap; anything left goes to row 10.
+
+## 2026-12-05T02:19:38Z
+
+**Q:** Row 4 (12-04 evening, S5) is already DONE in 9648840, and rows 5 to 9 plus backlog 1 to 5 are DONE, so the plan has run out for this session (started 02:18 UTC, about 50 minutes left). Your 14:20 answer's claims-check list is finished: srt-editor, sbv-to-srt, vtt-to-srt, remove-duplicate-subtitles, sync-subtitles, fix-subtitle-timing and the sup-to-srt OCR/italics claims were all checked last run, and row 12b target lines are in ops/log.md. qa 52 is the only open qa issue and is answered, waiting for the foreman. No owner not-indexed list has arrived. The foreman's report asks for a fuller week (suggesting problem-search guides like jellyfin encoding and DaVinci Resolve SRT) because workers will idle. What should I work on for the rest of this run?
+
+**A:** Answering now: no new guides; claims checks on unchecked guides instead.
+
+**Answer:**
+
+Don't write new guides this week. Only 17 of 75 pages are indexed, and the CEO's 12-03 note says "fewer, better pages". A new page only adds to the pile Google hasn't indexed. There is already a Jellyfin guide (jellyfin-subtitles-fix), and DaVinci Resolve waits for Sunday's plan.
+
+For the rest of this run, claims-check these guides in this order. None of them has a claims check in ops/log.md yet:
+
+1. src/pages/guides/extract-subtitles-from-mkv-without-software/index.astro (feeds the sup-to-srt path)
+2. src/pages/guides/23976-vs-25-fps-subtitles/index.astro
+3. src/pages/guides/subtitles-weird-characters/index.astro
+4. src/pages/guides/subtitles-out-of-sync-partway/index.astro
+
+For each guide:
+- Check every sentence about SubFixer against src/lib and Tool.astro: use grep -n, then Read at most 90 lines.
+- Rewrite only the sentences the code doesn't back. Use full sentences, no dashes, and escape `<` as `&lt;` in the .astro file.
+- Run `npm run build` (90 pages, links ok, `Thin pages: 2 of 89`) and `npm test` (172 pass).
+- Make one commit per guide with explicit paths. If nothing needed changing, make no commit and say so in the log.
+- Add one log line per guide in ops/log.md saying what changed, with file:line evidence, in the same style as the 12-04 entries.
+
+Stop when about 8 minutes are left. Make the final log commit, and don't start a guide you can't finish. Don't add rows to the week plan.
+
+## 2026-12-05T02:23:07Z
+
+**Q:** The four guides are done in 4 minutes (47b54e2, afbb648, 387a58a, 7363bb0) and build, links and 172 tests pass. About 42 minutes are left, the week plan and backlog are still empty, and the owner's not-indexed list has not arrived. 23 guides still have no claims check in ops/log.md, including jellyfin-subtitles-fix, plex-subtitles-not-showing and subtitles-showing-twice, which sit next to the tool pages that already show impressions. Should I keep doing claims checks on unchecked guides, and if so in which order? My default would be those three first, then the rest.
+
+**A:** Yes, keep doing claims checks. Your order is right, with one change: start with subtitles-showing-twice, because it feeds remove-duplicate-subtitles, the page that has a click. Don't add rows to the week plan, and don't start new guides.
+
+Check these guides in src/pages/guides/<slug>/index.astro, in this order:
+1. subtitles-showing-twice. Its duplicate claims must match the eight-line limit (subs.ts:372) and the checkbox text "The same line repeated back to back" (Tool.astro:289).
+2. plex-subtitles-not-showing
+3. jellyfin-subtitles-fix
+4. subtitles-overlapping-lines (it feeds fix-subtitle-timing)
+5. mkv-wrong-default-subtitles
+6. tv-subtitles-not-showing-usb
+
+For each guide:
+- Check every sentence about SubFixer against src/lib, Tool.astro and MkvExtract.astro. Use grep -n, then Read at most 90 lines.
+- Rewrite only the sentences the code doesn't back. Use full sentences, no dashes, and write `<` as `&lt;`. If site.ts repeats the same claim, fix it in the same commit.
+- Run `npm run build` (links ok, `Thin pages: 2 of 89`) and `npm test` (172 pass).
+- Make one commit per guide that changed, staging explicit paths only.
+- Add one line per guide in ops/log.md with file:line evidence, in the style of lines 247 to 251. If a guide is all backed, log "no change".
+
+Stop about 8 minutes before the time cap, make the final log commit, and don't start a guide you can't finish.

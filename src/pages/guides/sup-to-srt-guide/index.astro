@@ -41,7 +41,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
 
     <h2>Fixing the mistakes OCR makes</h2>
     <p>Two habits make this quick. First, read the output with fresh eyes in Check and edit, top to bottom. OCR damage is sparse, so a fast skim catches most of it.</p>
-    <p>Second, if the same error shows up over and over, fix it once for the whole file with <a href="/find-and-replace-subtitles/">Find and replace</a> instead of one line at a time. A common case is the pronoun "I" coming out as a lowercase "l". Set Find to "l" and Replace with to "I". Keep Whole words only ticked, which it is by default, so the swap only touches a standalone letter and leaves words like "loving" alone. Turn on Match case so that only the lowercase l changes. For anything rarer, replace the misread word pair directly, for example "rn" mistaken for "m" in a name that repeats.</p>
+    <p>Second, if the same error shows up over and over, fix it once for the whole file with <a href="/find-and-replace-subtitles/">Find and replace</a> instead of one line at a time. A common case is the pronoun "I" coming out as a lowercase "l". Set Find to "l" and Replace with to "I". Keep Whole words only ticked, which it is by default, so the swap only touches a standalone letter and leaves words like "loving" alone. Turn on Match case so that only the lowercase l changes. For anything rarer, untick Whole words only and replace the misread pair directly, for example "rn" mistaken for "m" in a name that repeats.</p>
     <p>If the track is in a language with accented characters and those come out wrong, the track may be in a different language than you picked. Re-run with the right one selected rather than patching hundreds of letters by hand.</p>
     <p>Italics do not survive OCR, because the reader sees letters and not their slant, so every line comes out plain. If a few lines should be italic, type &lt;i&gt; before each line and &lt;/i&gt; after it in Check and edit. The SRT keeps what you type.</p>
 
@@ -56,7 +56,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
       <li>Run <code>mkvmerge -i movie.mkv</code> to list the tracks. Each line gets an ID number, and subtitle tracks are listed as subtitles. Note the ID of the PGS track you want.</li>
       <li>Run <code>mkvextract tracks movie.mkv 3:subs.sup</code>, using your track's ID in place of 3. This writes the track to subs.sup.</li>
     </ol>
-    <p>That .sup file is what you drop into the converter. If the MKV also carries an SRT or ASS track, grab that instead and skip OCR entirely; text tracks are always worth preferring. Text subtitle tracks are saved as SRT or ASS by the same <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a>, in your browser.</p>
+    <p>That .sup file is what you drop into the converter. If the MKV also carries an SRT or ASS track, grab that instead and skip OCR entirely; text tracks are always worth preferring. Text subtitle tracks are saved as SRT, WebVTT or ASS by the same <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a>, in your browser.</p>
 
     <h2>Putting the SRT back into the MKV</h2>
     <p>If you want the text as a track inside the film, open <a href="/add-subtitles-to-mkv/">add subtitles to MKV</a> and pick the MKV, then the SRT you just saved. The tool copies the video and audio as they are, adds the SRT as a track with a language and name, and lets you pick which track turns on by default. Nothing is re-encoded.</p>

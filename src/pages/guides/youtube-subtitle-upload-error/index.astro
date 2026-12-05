@@ -19,13 +19,14 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>A VTT or ASS file renamed to .srt is the most common case in the reports. The contents are still in the old format, so the file breaks at its first line. Renaming it again does not help. Convert it with the <a href="/vtt-to-srt/">VTT to SRT</a> tool for a VTT file, or the <a href="/ass-to-srt/">ASS to SRT</a> tool for an ASS file. The download is a real SRT file with comma times and numbers in order.</p>
 
     <h2>Times, blank lines and numbers</h2>
-    <p>When the format is right, the file usually fails on its times or its layout. Check these three things first:</p>
+    <p>When the format is right, the file usually fails on its times or its layout. Check these four things first:</p>
     <ul>
       <li><strong>Dots instead of commas.</strong> SRT times look like 00:00:05,000. A time written as 00:00:05.000 is a common fault in files from other tools. The <a href="/srt-validator/">SRT validator</a> marks those lines as not in standard SRT form.</li>
+      <li><strong>Text before the first line.</strong> The file should start with the number 1. A blank line that holds a space, or stray text above the first cue, can stop an upload. The <a href="/srt-validator/">SRT validator</a> reports "Text before the first subtitle" with the line it is on.</li>
       <li><strong>No blank line between captions.</strong> Each caption block ends with an empty line. Without it, the next number runs into the text above it. Scroll through the file and check that every block has its own gap.</li>
       <li><strong>Numbers that skip.</strong> The numbers should run 1, 2, 3 with no gaps. A skipped number can make a file look broken even when its times are fine.</li>
     </ul>
-    <p>The validator lists dotted times and skipped numbers with their line numbers. Fix the list from the top and check it again, since one fix can move the problem to the next line. Saving the file from SubFixer writes comma times, numbers in order and Windows line endings, so a re-save covers the line-ending fault as well.</p>
+    <p>The validator lists dotted times and skipped numbers with their line numbers. Fix the list from the top and check it again, since one fix can move the problem to the next line. Saving the file from SubFixer writes comma times, numbers in order and Windows line endings, and starts at the first cue, so a re-save covers those faults as well.</p>
 
     <h2>SBV: YouTube's own format</h2>
     <p>YouTube has its own simple format, SBV. It has no numbers. Each caption starts with one line that holds the start and end time, separated by a comma, such as <code>0:00:01.000,0:00:04.000</code>. The caption text comes on the lines below.</p>

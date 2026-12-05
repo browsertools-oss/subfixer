@@ -27,7 +27,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <h2>Show the hidden extension</h2>
     <p>This is one of the most common causes on Windows. A subtitle can really be named <code>Movie.srt.txt</code>. Windows hides the <code>.txt</code> by default, so the file appears as <code>Movie.srt</code> in Explorer, and the TV sees a text file it will not load.</p>
     <p>To check, open File Explorer and turn on "File name extensions" in the View menu. Each file then shows its full name. If the subtitle ends in <code>.txt</code>, rename it to remove that part.</p>
-    <p>If a file that is named correctly still fails, check its content with <a href="/srt-validator/">the SRT validator</a>. A file with the right name can still hold another format inside.</p>
+    <p>If a file that is named correctly still fails, load it in <a href="/srt-validator/">the SRT validator</a>. The file details show the format it found, so a WebVTT or ASS file with an .srt name is easy to spot.</p>
 
     <h2>Turn subtitles on in the TV's playback options</h2>
     <p>Subtitles can stay off until you pick them for a video. While the video plays, open the playback options. Each brand names this menu a little differently, so look for the one that lists audio and subtitles. Choose the subtitle file from the list.</p>
@@ -48,11 +48,11 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Test the stick first. If the subtitles work from USB, the files are fine, and the network path is the limit.</p>
 
     <h2>Subtitles still inside an MKV</h2>
-    <p>If the video is an MKV and its subtitles are a track inside the file, there is no separate subtitle file for the TV to find. Save the track with <a href="/extract-subtitles-from-mkv/">the MKV subtitle extractor</a>. The extractor shows which tracks the file has and saves a text track as SRT or ASS in your browser, so the movie is not uploaded. Then put the saved file next to the video under the same base name.</p>
-    <p>If the MKV has only picture tracks, the extractor cannot save them as text. The guide on <a href="/guides/extract-subtitles-from-mkv-without-software/">extracting subtitles from an MKV</a> covers the desktop route for picture tracks.</p>
+    <p>If the video is an MKV and its subtitles are a track inside the file, there is no separate subtitle file for the TV to find. Save the track with <a href="/extract-subtitles-from-mkv/">the MKV subtitle extractor</a>. The extractor shows which tracks the file has and saves a text track as SRT, WebVTT or ASS in your browser, so the movie is not uploaded. Then put the saved file next to the video under the same base name.</p>
+    <p>If the MKV has only picture tracks, the extractor cannot save them as text. The guide on <a href="/guides/extract-subtitles-from-mkv-without-software/">extracting subtitles from an MKV</a> covers which picture tracks can be saved and which need MKVToolNix.</p>
 
     <h2>A quick test before you blame the TV</h2>
-    <p>Copy the same two files to a laptop and play them in a desktop player. If the subtitles show there, the files are usually fine, and the problem is how the TV reads the stick. If they do not show on the laptop either, the file has a problem, and <a href="/srt-validator/">the validator</a> will point to it.</p>
+    <p>Copy the same two files to a laptop and play them in a desktop player. If the subtitles show there, the files are usually fine, and the problem is how the TV reads the stick. If they do not show on the laptop either, the file has a problem. <a href="/srt-validator/">The validator</a> shows the format it found and lists the broken lines.</p>
     <p>Keep one known-good file on the stick. When a new film fails, the good file shows whether the TV is still reading external subtitles at all.</p>
 
     <h2>Short checklist</h2>

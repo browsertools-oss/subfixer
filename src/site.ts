@@ -1418,7 +1418,7 @@ export const PAGES: ToolPage[] = [
     title: 'Extract subtitles from MKV online: save SRT, no upload',
     h1: 'Extract subtitles from an MKV file',
     lede: 'Pick an MKV and see its subtitle tracks. Save a text track as SRT, WebVTT or ASS. The movie is read on your computer and never uploaded.',
-    description: 'Extract subtitle tracks from an MKV or WebM file in your browser and save them as SRT or ASS. No upload and no install, so a 4 GB movie is fine.',
+    description: 'Extract subtitle tracks from an MKV or WebM file in your browser and save them as SRT, VTT or ASS. No upload and no install, so a 4 GB movie is fine.',
     steps: [
       'Pick the MKV file. It is read on your device, and nothing is uploaded.',
       'Wait while the file is read. A full film can take a minute or more.',
@@ -1660,7 +1660,7 @@ export const PAGES: ToolPage[] = [
       h2: 'Two ways to combine the files',
       p: [
         'Stacked mode is for two languages at the same time. The merged timeline is cut at every start and end in either file, so each cue carries the lines that are on screen at that moment, with the first file above and the second below. A tick box moves the second language to the top with an ASS tag that VLC and mpv honour.',
-        'Parts mode is for CD1 and CD2. Each part gets a start time, and part 2 is placed one second after the last line of part 1 by default; change the time to match where the second part begins in the joined video.',
+        'Parts mode is for CD1 and CD2. Each part gets a start time, and a part that restarts near zero is placed one second after the last line of the part before it; change the time to match where the second part begins in the joined video.',
         'The preview shows the combination before you download. If the merged timing needs work afterwards, <a href="/shift-subtitle-timing/">shift timing</a> moves every line by one offset.',
       ],
     },

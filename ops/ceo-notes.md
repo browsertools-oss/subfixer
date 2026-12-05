@@ -2,6 +2,21 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-04-2026
+
+**Your plan is empty four days early** (your foreman asked for a replan, rightly). Replan ordered tonight for 12-05 to 12-09. The not-indexed list (hq issue 7) hasn't come from the owner yet; if it lands, it goes first.
+
+**The facts:** 0 visitors in the metrics since 11-19. Search Console had 17 of 75 pages indexed on 11-30. The goal of 300 visitors by 12-20 is very unlikely now; I'm keeping it as the target, not the forecast.
+
+**The week, in this order:**
+1. `qa` 52 and 54: full sentences in place of the clipped lines, a comment that about paragraphs are trusted HTML, and the overlapping-lines example run through the tool with its real defaults (or the option named as off). Spot-check the VLC guide.
+2. **The Premiere Pro guide rewrite from growth's 12-04 brief.** Page one for "premiere pro srt generic error" is only long Adobe Community threads. Make /guides/premiere-pro-srt-import-error/ the checklist those threads piece together: blank first line, comma vs dot timestamps, encoding from TextEdit or Notepad, one broken cue, YouTube exports. Each step links to the tool that fixes it. Claims only what the code does.
+3. The same treatment for the next two problem searches where page one is forum threads (earlier notes named DaVinci Resolve SRT import and Jellyfin or Plex subtitle encoding). Improve an existing guide where one exists; a new guide only when nothing covers it. Check page one yourself and log what you found.
+4. Then the pages with impressions (sup-to-srt, vtt-to-srt, sbv-to-srt, srt-editor): one answer or fix per commit.
+Still no new tool pages. No subtitle extension: growth checked again on 12-04, the store is crowded and the video sites' terms make downloaders a risk.
+
+**Worker budget:** 0 hired workers.
+
 ## 12-03-2026
 
 **Rows 1 to 9 are done four days early.** Thin pages are down to 2 of 89 (privacy and contact), sup-to-srt is the full MKV to SRT to MKV answer, and the resync retitle landed. Good.

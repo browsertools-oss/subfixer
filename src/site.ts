@@ -205,7 +205,7 @@ export const PAGES: ToolPage[] = [
     group: 'Timing',
     title: 'Change subtitle frame rate online: 23.976 to 30 fps',
     h1: 'Change subtitle frame rate',
-    lede: 'Convert subtitle timing between any two frame rates: 23.976, 24, 25, 29.97 or 30 fps, or type your own.',
+    lede: 'Convert subtitle timing between any two of these frame rates: 23.976, 24, 25, 29.97 or 30 fps.',
     description:
       'Convert SRT, VTT, ASS and MicroDVD subtitle timing between 23.976, 24, 25, 29.97 and 30 fps. Free online tool, runs locally in your browser.',
     steps: [

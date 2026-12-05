@@ -22,7 +22,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
 
     <h2>The fix</h2>
     <p>If your subtitles were made for 25 fps and your video is 23.976, open <a href="/convert-25-fps-to-23976/">Convert 25 to 23.976 fps</a> and drop the file in. It is preset to multiply every time by 25 ÷ 23.976, so a line at 40:00 moves to about 41:42. Download, play the video, and if the first line is still slightly off, nudge it with <a href="/shift-subtitle-timing/">Shift timing</a>.</p>
-    <p>If the pair is different, for example 24 to 23.976 or 29.97 to 25, use <a href="/change-subtitle-frame-rate/">Change subtitle frame rate</a> instead. It converts between any two frame rates: 23.976, 24, 25, 29.97 or 30, or your own numbers. The same multiplication happens either way; only the ratio changes.</p>
+    <p>If the pair is different, for example 24 to 23.976 or 29.97 to 25, use <a href="/change-subtitle-frame-rate/">Change subtitle frame rate</a> instead. It converts between any two of the rates in its list: 23.976, 24, 25, 29.97 or 30. The same multiplication happens either way; only the ratio changes.</p>
     <p>If you cannot work out either frame rate, <a href="/sync-subtitles/">sync two points</a> is the fallback. Give the real spoken time of one line near the start and one near the end, and every line in between is stretched to match. It fixes an offset and a drift in one step, at the cost of needing two lines you can hear clearly.</p>
 
     <h2>MicroDVD .sub files store frames, not times</h2>

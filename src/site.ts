@@ -232,7 +232,7 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: 'Does this work for frame-based .sub (MicroDVD) files?',
-        a: 'Yes. The frames are read at the frame rate you pick and the lines are re-timed at the new rate. Pick SRT under "Save as" if you also want real timestamps.',
+        a: 'Yes. The frames are read at the frame rate you pick and the lines are re-timed at the new rate. Pick SRT in the Format list if you also want real timestamps.',
       },
       PRIVACY_FAQ,
     ],
@@ -709,7 +709,7 @@ export const PAGES: ToolPage[] = [
     h1: 'Convert SRT to plain text',
     lede: 'Get the words out of a subtitle file as a plain transcript, one line per subtitle. Keep the times if you want them.',
     description: 'Convert SRT subtitles to a TXT transcript with or without timestamps. Tags and numbering are removed. Free, and the file stays on your computer.',
-    steps: ['Drop in your .srt file.', 'Choose "Plain text" or "Text with times" under Save as.', 'Download the .txt file.'],
+    steps: ['Drop in your .srt file.', 'Choose "Plain text" or "Text with times" in the Format list.', 'Download the .txt file.'],
     example: {
       before: '1\n00:00:01,000 --> 00:00:02,500\nHello there\n\n2\n00:00:04,000 --> 00:00:06,000\nWhat time is it?\n',
       after: 'Hello there\nWhat time is it?\n',
@@ -736,7 +736,7 @@ export const PAGES: ToolPage[] = [
     h1: 'Convert VTT to plain text',
     lede: 'Turn WebVTT captions, like the ones saved from a web player or a lecture recording, into readable text.',
     description: 'Convert WebVTT (.vtt) captions to a plain text transcript, with or without timestamps. Free, and it runs in your browser.',
-    steps: ['Drop in your .vtt file.', 'Choose "Plain text" or "Text with times" under Save as.', 'Download the .txt file.'],
+    steps: ['Drop in your .vtt file.', 'Choose "Plain text" or "Text with times" in the Format list.', 'Download the .txt file.'],
     example: {
       before: 'WEBVTT\n\n1\n00:00:01.000 --> 00:00:02.500\n<v Speaker>Hello there</v>\n\n2\n00:00:04.000 --> 00:00:06.000\n<c.yellow>What time is it?</c>\n',
       after: 'Hello there\nWhat time is it?',
@@ -763,7 +763,7 @@ export const PAGES: ToolPage[] = [
     h1: 'Convert subtitles to Word',
     lede: 'Make a Word document from a subtitle file, as running text or as a table with the start and end time of each line. Useful for translation, review and scripts.',
     description: 'Convert SRT, VTT or ASS subtitles to a Word .docx file, as text or as a table with timestamps. Free, made in your browser.',
-    steps: ['Drop in your subtitle file.', 'Choose "Word, as text" or "Word, as a table" under Save as.', 'Download the .docx file.'],
+    steps: ['Drop in your subtitle file.', 'Choose "Word, as text" or "Word, as a table" in the Format list.', 'Download the .docx file.'],
     about: {
       h2: 'What the Word document contains',
       p: [
@@ -1057,7 +1057,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'My .sub file came with an .idx file.', a: 'That is a VobSub file: pictures of text taken from a DVD, not text. It needs OCR, which is a different job from this converter.' },
       { q: 'The SRT is in sync at the start and drifts later.', a: 'The frame rate was wrong. Pick a different one at the top of the tool and download again, or use "Change frame rate" afterwards.' },
-      { q: 'Can I go the other way, SRT to MicroDVD?', a: 'Yes. Choose MicroDVD (.sub) under "Save as" and pick the frame rate of the video it will play with.' },
+      { q: 'Can I go the other way, SRT to MicroDVD?', a: 'Yes. Choose MicroDVD (.sub) in the Format list and pick the frame rate of the video it will play with.' },
       PRIVACY_FAQ,
     ],
     example: {
@@ -1256,7 +1256,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'The file is in Korean and the letters look broken.', a: 'Many older SAMI files are saved in EUC-KR. Open "Fix characters" and pick the version that reads correctly before you download.' },
-      { q: 'Can I make a SAMI file?', a: 'Yes. Choose SAMI (.smi) under "Save as". It is written as one English track, which Windows Media Player and most TVs read.' },
+      { q: 'Can I make a SAMI file?', a: 'Yes. Choose SAMI (.smi) in the Format list. It is written as one English track, which Windows Media Player and most TVs read.' },
       PRIVACY_FAQ,
     ],
   },

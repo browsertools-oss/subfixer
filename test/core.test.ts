@@ -809,3 +809,24 @@ test('guide sample: a cue repeated back to back is merged into one', () => {
   const after = build(captions, 'srt').replace(/\r/g, '').trim();
   assert.equal(after, '1\n00:00:01,000 --> 00:00:03,000\nWe leave now.\n\n2\n00:00:04,000 --> 00:00:06,000\nWhere are the keys?');
 });
+
+test('srt: a short time fraction is padded, not read as a smaller number', () => {
+  const { captions } = parse('1\n00:00:01,5 --> 00:00:02.25\nHi\n', 23.976, { name: 'a.srt' });
+  assert.equal(captions[0].start, 1500);
+  assert.equal(captions[0].end, 2250);
+  assert.ok(build(captions, 'srt').includes('00:00:01,500 --> 00:00:02,250'));
+});
+
+test('srt: a line with only a space before the first cue is dropped', () => {
+  const { captions } = parse(' \n1\n00:00:01,000 --> 00:00:02,000\nHi\n', 23.976, { name: 'b.srt' });
+  assert.equal(captions.length, 1);
+});
+
+test('srt: stray text before the first cue does not drop it', () => {
+  const { captions } = parse('x\n1\n00:00:01,000 --> 00:00:02,000\nHi\n\n2\n00:00:03,000 --> 00:00:04,000\nYo\n', 23.976, { name: 'c.srt' });
+  assert.equal(captions.length, 2);
+});
+
+test('checkSrtRaw: text before the first cue is reported', () => {
+  assert.deepEqual(checkSrtRaw('x\n1\n00:00:01,000 --> 00:00:02,000\nHi\n'), [{ line: 1, text: 'Text before the first subtitle: x' }]);
+});

@@ -129,6 +129,16 @@ const done = (doc: Doc): Doc => {
   return doc;
 };
 
+// Start of the first SRT cue: a number on its own line, then a timestamp.
+const FIRST_CUE = /^\d+[ \t]*\r?\n[ \t]*\d{1,2}:\d{1,2}:\d{1,2}/m;
+
+/** SRT text the reader can take: short fractions such as ,5 padded to ,500, and anything before the first cue dropped. */
+function tidySrt(t: string): string {
+  const s = t.replace(/(\d{1,2}:\d{1,2}:\d{1,2}[.,])(\d{1,2})(?!\d)/g, (_m, a, f) => a + f.padEnd(3, '0'));
+  const i = s.search(FIRST_CUE);
+  return i > 0 ? s.slice(i) : s;
+}
+
 export function parse(raw: string, fps = 23.976, o: ParseOptions = {}): Doc {
   const text = raw.replace(/^\uFEFF/, '');
   const name = (o.name ?? '').toLowerCase();
@@ -152,7 +162,7 @@ export function parse(raw: string, fps = 23.976, o: ParseOptions = {}): Doc {
     }
     throw new Error("This doesn't look like a subtitle file we can read.");
   }
-  const parsed: any[] = subsrt.parse(text, { format, fps } as any);
+  const parsed: any[] = subsrt.parse(format === 'srt' ? tidySrt(text) : text, { format, fps } as any);
   const captions = parsed
     .filter((c) => c.type === 'caption' || (c.start !== undefined && c.end !== undefined))
     .map((c) => ({ start: Math.round(c.start), end: Math.round(c.end), text: cleanText(c, format) }))
@@ -440,11 +450,16 @@ export function checkSrtRaw(raw: string): { line: number; text: string }[] {
   const lines = raw.replace(/^﻿/, '').split(/\r?\n/);
   const strict = /^\d{2,}:\d{2}:\d{2},\d{3} --> \d{2,}:\d{2}:\d{2},\d{3}(?:\s.*)?$/;
   const loose = /\d+:\d+:\d+[,.:]\d+\s*-+>\s*\d+:\d+:\d+[,.:]\d+/;
+  const firstCue = lines.findIndex((l, i) => /^\d+$/.test(l.trim()) && /^\s*\d{1,2}:\d{1,2}:\d{1,2}/.test(lines[i + 1] ?? ''));
+  for (let i = 0; i < firstCue; i++) {
+    const l = lines[i].trim();
+    if (l) out.push({ line: i + 1, text: `Text before the first subtitle: ${l.slice(0, 40)}` });
+  }
   let expect = 1;
-  for (let i = 0; i < lines.length; i++) {
+  for (let i = Math.max(0, firstCue); i < lines.length; i++) {
     const l = lines[i].trim();
     if (!l) continue;
-    const isBlockStart = i === 0 || !lines[i - 1].trim();
+    const isBlockStart = i === Math.max(0, firstCue) || !lines[i - 1].trim();
     if (!isBlockStart) continue;
     if (/^\d+$/.test(l)) {
       const n = +l;

@@ -1,88 +1,108 @@
-# Week specs: 12-03-2026 to 12-09-2026
+# Week specs: 12-05-2026 to 12-11-2026
 
-Written by the boss on 12-02-2026. The rows in ops/week-plan.md point here. Never Read this file whole: `grep -n "^## S" ops/week-specs.md`, then Read only your section (at most 60 lines with offset and limit). Every fact below was checked in the code on 12-02-2026; line numbers can drift, so grep for the text first.
+Written by the boss on 12-04-2026. The rows in ops/week-plan.md point here. Never Read this file whole: `grep -n "^## S" ops/week-specs.md`, then Read only your section (at most 70 lines with offset and limit). Every fact below was checked by running the code on 12-04-2026; line numbers can drift, so grep for the text first.
 
-## S1 Raw link text on pages (row 1)
+## S1 Two reader bugs that break Premiere and Resolve imports (row 1)
 
-The bug: `src/components/ToolPage.astro` line 60 prints about paragraphs with `{t}`, which escapes HTML. So the about text on /sync-subtitles/ and /convert-25-fps-to-23976/ shows a literal `<a href="/shift-subtitles-from-a-line/">` to visitors. Check: `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 1 today.
-1. In ToolPage.astro change `{page.about.p.map((t) => <p>{t}</p>)}` to `{page.about.p.map((t) => <p set:html={t} />)}`.
-2. In src/site.ts, the vtt-to-ass about text (`grep -n "turns into {" src/site.ts`) has a literal `<i>` meant as text. Change `<i> turns into` to `&lt;i&gt; turns into`.
-3. In scripts/check-links.mjs, inside the `for (const file ...)` loop, after `const html = ...`, add:
-   `if (/&lt;a href/.test(html)) rawLinks.push("/" + path.relative(root, file).split(path.sep).join("/"));`
-   Declare `const rawLinks = [];` before the loop. Before the `if (broken.size)` block add:
-   `if (rawLinks.length) { console.log("Raw link markup shown as text on: " + rawLinks.join(", ")); process.exit(1); }`
-4. Done = `npm run build` passes and prints `links ok`, `grep -c "&lt;a href" dist/sync-subtitles/index.html` prints 0, `grep -c 'href="/shift-subtitles-from-a-line/"' dist/sync-subtitles/index.html` prints at least 1, `npm test` passes. One commit: ToolPage.astro, src/site.ts, scripts/check-links.mjs.
+What I found by running `parse()` on 12-04:
+- `00:00:01,5 --> 00:00:02.25` is read as 1.005 s and 2.025 s. It should be 1.5 s and 2.25 s. The cause is subsrt-ts (node_modules/subsrt-ts/dist/format/srt.js line 18): it reads the digits after the comma as milliseconds without padding them.
+- A line with only a space, or stray text such as `x`, before the first `1` makes the reader drop the first subtitle without a word. With one subtitle in the file the tool says "No subtitle lines were found". `checkSrtRaw` says nothing about it.
+- A dot with three digits (`00:00:03.000`) is read correctly and the download writes `00:00:03,000`. Plain blank lines before the first `1` are fine.
 
-From now on an about paragraph may hold a plain `<a href="/slug/">text</a>` link. FAQ answers still print as plain text: never put HTML in a `faq` answer.
+Fix, all in src/lib/subs.ts:
+1. Above `export function parse(`, add:
+```ts
+// Start of the first SRT cue: a number on its own line, then a timestamp.
+const FIRST_CUE = /^\d+[ \t]*\r?\n[ \t]*\d{1,2}:\d{1,2}:\d{1,2}/m;
 
-## S2 qa 49 and qa 45 (row 1)
+/** SRT text the reader can take: short fractions such as ,5 padded to ,500, and anything before the first cue dropped. */
+function tidySrt(t: string): string {
+  const s = t.replace(/(\d{1,2}:\d{1,2}:\d{1,2}[.,])(\d{1,2})(?!\d)/g, (_m, a, f) => a + f.padEnd(3, '0'));
+  const i = s.search(FIRST_CUE);
+  return i > 0 ? s.slice(i) : s;
+}
+```
+2. In `parse()`, change `const parsed: any[] = subsrt.parse(text, { format, fps } as any);` to
+   `const parsed: any[] = subsrt.parse(format === 'srt' ? tidySrt(text) : text, { format, fps } as any);`
+   Leave `raw: text` in the returned Doc unchanged.
+3. In `checkSrtRaw`, after `const lines = ...split(...)`, add a report for text before the first cue, and start the loop at that cue:
+```ts
+  const firstCue = lines.findIndex((l, i) => /^\d+$/.test(l.trim()) && /^\s*\d{1,2}:\d{1,2}:\d{1,2}/.test(lines[i + 1] ?? ''));
+  for (let i = 0; i < firstCue; i++) {
+    const l = lines[i].trim();
+    if (l) out.push({ line: i + 1, text: `Text before the first subtitle: ${l.slice(0, 40)}` });
+  }
+```
+   and change the loop start from `let i = 0` to `let i = Math.max(0, firstCue)`. Inside the loop, `isBlockStart` must be true at `i === Math.max(0, firstCue)`: change `i === 0 ||` to `i === Math.max(0, firstCue) ||`.
+4. Four tests at the end of test/core.test.ts, same style as the file (`test(...)`, `assert`):
+   - `parse('1\n00:00:01,5 --> 00:00:02.25\nHi\n', 23.976, { name: 'a.srt' })`: captions[0].start is 1500, end is 2250, and `build(captions, 'srt')` contains `00:00:01,500 --> 00:00:02,250`.
+   - `parse(' \n1\n00:00:01,000 --> 00:00:02,000\nHi\n', 23.976, { name: 'b.srt' })` has 1 caption.
+   - `parse('x\n1\n00:00:01,000 --> 00:00:02,000\nHi\n\n2\n00:00:03,000 --> 00:00:04,000\nYo\n', 23.976, { name: 'c.srt' })` has 2 captions.
+   - `checkSrtRaw('x\n1\n00:00:01,000 --> 00:00:02,000\nHi\n')` deep-equals `[{ line: 1, text: 'Text before the first subtitle: x' }]`.
+5. Done = `npm test` passes with 4 more tests than before (162 to 166 here, 172 to 176 with Chrome and ffmpeg), `npm run build` prints `links ok` and `Thin pages: 2 of 89`. One commit: src/lib/subs.ts, test/core.test.ts. If an older test fails, read it: if it expected the old 5 ms reading, the old test was wrong; fix it and say so in the log.
 
-1. microdvd-sub-to-srt about text (`grep -n "If the end frame is empty" src/site.ts`). The code (src/lib/formats.ts line 43) sets the end to the start when the end frame is empty. Replace that sentence with: `A line with an empty end frame, like {1025}{}, gets the same end time as its start, so it would not show. Fix overlapping and flickering subtitles can give such lines a shortest time on screen.`
-2. srt-to-word about text (`grep -n "Running text puts each cue" src/site.ts`): replace the last two sentences (from "Running text puts" to the end of that string) with `Pick running text for translation or review, and the table when you need the times beside each line.`
-3. srt-to-excel about text (`grep -n "The file is written in the browser as an .xlsx" src/site.ts`): delete the two sentences "The file is written in the browser as an .xlsx workbook, so nothing is uploaded." and "The sheet name and the column order are fixed, so an export from one file opens the same way as an export from another."
-4. Build. If srt-to-word or srt-to-excel is back on the `Thin pages:` list, add one true sentence to it from the writer code (src/lib/export.ts), for example what the file name of the download is.
-5. Comment on qa 49: `gh issue comment 49 --body "<hashes>. About: the Chrome claim is backed by test/browser.test.ts (openPage on /mkv-to-mp4/, /extract-subtitles-from-mkv/, /extract-subtitles-from-mp4/, /add-subtitles-to-mkv/, /remove-subtitles-from-mkv/, /srt-to-vtt/), kept. Padded about blocks trimmed. MicroDVD end-frame sentence reworded to match formats.ts. Link check: every npm run build runs scripts/check-links.mjs on the full dist (links ok: 90 pages checked)."`
-6. qa 45 already has its answer (decode check in test/ffmpeg.test.ts). The foreman closes 45 and 49; workers only comment.
+## S2 qa 54: the overlap guide example and the VLC guide (row 2)
 
-## S3 Home list and the timing pages (row 2)
+I ran the example in src/pages/guides/subtitles-overlapping-lines/index.astro through `fixTiming` with the tool's real defaults (gap 83, shortest 1000, longest 7000, reading speed 17) and again with reading speed off. Both give exactly the After block on the page (01,917 / 02,917 / 04,417 / 06,000). So the example is right; the page only has to say so.
+1. Line 21 (`grep -n "the defaults on the tool" ...`): replace the sentence with: `Here is a short file with each kind of problem. The timing fixer runs with its defaults: Fix lines that overlap ticked, a gap of 2 frames (83 ms), a shortest time of 1 s, a longest time of 7 s, and the reading speed option ticked at 17 characters a second. Every line here is short enough to read in its time, so the reading speed option changes nothing in this example; the output is the same with it ticked or not.`
+2. Line 73 (`grep -n "uncheck the overlap option"`): change `uncheck the overlap option` to `untick Fix lines that overlap`.
+3. src/pages/guides/vlc-subtitles-not-showing/index.astro: read it in two parts of at most 90 lines. Fix only clipped lines (full sentences), dashes, and sentences about SubFixer the code does not back (check with grep in src/components/Tool.astro and src/lib/subs.ts). If nothing is wrong, change nothing and say so in the qa comment.
+4. Build, test, one commit, then `gh issue comment 54 --body "..."` with the hash and one line per point.
 
-1. src/site.ts line 67, replace the `HOME_TOP` array with exactly:
-   `['/sup-to-srt/', '/sync-subtitles/', '/fix-subtitle-timing/', '/vtt-to-srt/', '/sbv-to-srt/', '/srt-editor/', '/remove-duplicate-subtitles/', '/mkv-to-mp4/', '/extract-subtitles-from-mkv/', '/guides/plex-subtitles-out-of-sync/']`
-   These are the pages Google already shows (growth brief 12-02). Done = `grep -c 'href="/sup-to-srt/"' dist/index.html` at least 1, build passes.
-2. No 301 between /sync-subtitles/ and /fix-subtitle-timing/: they are different tools (two-point resync versus overlaps and flicker). Instead, fix-subtitle-timing gets impressions for "srt resync", so send those visitors on. Add to its entry (`grep -n "slug: 'fix-subtitle-timing'" src/site.ts`) the field `related: ['/sync-subtitles/', '/shift-subtitle-timing/', '/guides/subtitles-out-of-sync/'],` and change its lede to:
-   `Lines that cover each other, blink past or hang on screen after the talking stops are tidied at once, and start times stay. If every line is early, late or drifting instead, use Sync subtitles or Shift timing.`
-3. srt-editor entry: change `h1: 'Edit subtitle lines'` to `h1: 'SRT editor: edit subtitle lines online'`. The phrase "srt editor" has impressions.
-One commit for 1 to 3.
+## S3 Premiere Pro guide: the checklist (row 3)
 
-## S4 SUP to SRT page, the flagship (row 3)
+Target searches: "premiere pro srt generic error", "srt won't import premiere", "premiere srt header error". Page one (checked 12-04) is only Adobe Community threads, 2022 to the 25.6 beta (10-2025). No tool or clear guide ranks. File: src/pages/guides/premiere-pro-srt-import-error/index.astro (about 1,000 words now). S1 must be DONE first.
+1. Title (both the `title` const and the GUIDES line in src/site.ts, `grep -n "premiere-pro-srt-import-error', topic" src/site.ts`): `Premiere Pro SRT generic error or header error: the fix` (55 characters). Slug stays. New description, 120 to 155 characters: `Premiere Pro says the importer reported a generic error for your SRT? It is almost always the file. Five checks, each with a free fix in your browser.`
+2. Lede, first sentence: `Premiere Pro says "The importer reported a generic error", or an error about the header, when you import your SRT? It is almost always the file, not Premiere.` Then one sentence that the checklist below goes from most to least common.
+3. Replace "The common causes" with `<h2>The five causes, in order</h2>` and an `<ol>`, one item per cause, each with a bold first sentence, then what to check, then the fix with a link:
+   1. Something before the first "1": a blank line with a space in it, or stray text. Premiere wants the file to start with the number 1. The <a href="/srt-validator/">SRT checker</a> now reports "Text before the first subtitle" with the line. The fix: open the file in the <a href="/srt-editor/">SRT editor</a> and download it; the copy starts at "1" (S1 test 2 and 3).
+   2. Timestamps with a dot instead of a comma, or short ones such as 00:00:05,5. The checker reports "Timestamp is not in standard SRT form" with the line. Downloading a copy from any SubFixer tool writes every time in the full form 00:00:05,500 (S1 test 1).
+   3. The wrong encoding, or not plain text. Notepad's ANSI and other old code pages break accents; TextEdit on a Mac saves rich text unless you choose Format, Make Plain Text before saving. Fix: re-save the SRT as UTF-8 with <a href="/fix-subtitle-encoding/">the encoding fixer</a> (UTF-8 is its default).
+   4. The import stops partway. The cue after the last one that imported is broken: a missing number, a timestamp Premiere can not read, or two cues with no blank line between. The checker lists those lines with their line numbers. Fix them in the SRT editor. Say plainly: a cue whose time SubFixer can not read is left out of the downloaded copy, so check the list first and fix those lines by hand.
+   5. Captions exported from YouTube. A .sbv file is not SRT: convert it with <a href="/sbv-to-srt/">SBV to SRT</a>. A YouTube .vtt goes through <a href="/vtt-to-srt/">VTT to SRT</a>. Either way the copy uses the standard SRT form.
+4. Keep the sections on timing after import, frame rate and reading speed (they are backed). Cut "Check the real format first" if it only repeats point 5; merge anything new from it into the list.
+5. One short section for what is not the file: clear the media cache and import again; if the same file imported in an older Premiere, it may be a version bug (a bug report against the 25.6 beta in October 2025 says SRTs that imported in 25.5 failed in the beta). No more than three sentences.
+6. Add `dateModified: '2026-12-06'` to the jsonld. No FAQ about BOM (we do not know). Never name another subtitle tool.
+7. Done = build passes, `links ok`, the page is over 1,000 words, `grep -c "generic error" dist/guides/premiere-pro-srt-import-error/index.html` is at least 3, test passes. One commit.
 
-Facts from the code (src/lib/ocr.ts, sup.ts, Tool.astro), checked 12-02:
-- OCR is tesseract.js, loaded only when a .sup arrives, engine and language data from a public CDN. 24 languages (OCR_LANGS). The pictures never leave the page.
-- Nothing counts uses and there is no account, so "no daily limit, no sign-up" is true. Size: Tool.astro line 712 caps a .sup at 100 MB (other subtitle files at 20 MB), and up to 100 files at once.
-- Italics: the reader outputs plain letters only. No `<i>` tags come out. The editor in Check and edit is a plain textarea, and SRT output keeps the text as typed, so a person can type `<i>` and `</i>` around a line by hand.
-- The reader turns a lone `|` into the letter I by itself (ocr.ts `tidy`).
-- The MKV page saves a PGS track as .sup (/extract-subtitles-from-mkv/); /add-subtitles-to-mkv/ puts an SRT back as a soft track without re-encoding.
-Edit the `sup-to-srt` entry (`grep -n "slug: 'sup-to-srt'" src/site.ts`, then Read 30 lines):
-1. `lede`: `A .sup file stores each line as a picture. The tool reads the words with OCR in your browser and gives you an SRT you can edit. No daily limit, no sign-up, and nothing is uploaded.`
-2. `description`: `Convert Blu-ray PGS .sup subtitles to SRT online with OCR in your browser. No daily limit, no sign-up, 24 languages, and nothing is uploaded.` (check 120 to 155 characters).
-3. Add FAQ `{ q: 'Is there a daily limit or a file size limit?', a: 'There is no daily limit and no account. One .sup can be up to 100 MB, which is more than a film\'s subtitle track usually needs. A full film takes a minute or more because every line is a picture to read.' }`
-4. Add FAQ `{ q: 'Are italics kept?', a: 'No. The reader sees letters, not their slant, so every line comes out as plain text. If a few lines should be italic, type <i> before them and </i> after them in Check and edit; the SRT keeps what you type.' }` (FAQ text is plain, so `<i>` shows as typed, which is what we want here.)
-5. Change the FAQ "How do I get the .sup file out of an MKV?" answer to: `Drop the MKV on the MKV subtitle extractor on this site and press Save as .sup next to the PGS track. After you have the SRT, add subtitles to MKV puts it back into the film as a track you can turn on and off, without re-encoding. All three steps run in your browser. For DVD (VobSub) tracks you still need the free MKVToolNix.`
-6. Add `related: ['/extract-subtitles-from-mkv/', '/add-subtitles-to-mkv/', '/guides/sup-to-srt-guide/'],`
-7. Add an `about` block (links allowed after S1):
-   h2 `From MKV to SRT and back, in the browser`
-   p1 `Most .sup files start inside an MKV rip. Open the film in the <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a> and save the PGS track as .sup. Drop that file here, wait while each line is read, and check the words.`
-   p2 `When the SRT looks right, <a href="/add-subtitles-to-mkv/">add the SRT back to the MKV</a> as a soft track. The video and audio are copied as they are, so nothing is re-encoded, and TVs and phones that skip picture subtitles can show the text.`
-   p3 `What to check before you save: l, I and 1 mixed up, rn read as m, and accented letters that came out wrong because the track language was not picked. A lone | is already turned into I. Lines that were italic on the disc come out plain.`
-Done = build passes, sup-to-srt is not on the thin list, `grep -c "No daily limit" dist/sup-to-srt/index.html` at least 1, `grep -c 'href="/add-subtitles-to-mkv/"' dist/sup-to-srt/index.html` at least 1, no dashes. One commit.
+## S4 New guide: DaVinci Resolve SRT import (row 4)
 
-## S5 SUP guide (row 4)
+Target searches: "davinci resolve srt import not working", "davinci resolve subtitles offset", "davinci resolve srt one hour". Page one (checked 12-04) is all Blackmagic forum threads plus one transcription vendor's blog. Nothing on SubFixer covers Resolve, so this is the one new page this week (CEO: new guide only when nothing covers it).
+1. New file src/pages/guides/davinci-resolve-srt-import/index.astro. Copy the frame (imports, `title`, `jsonld`, `<Base ...>`, `<article class="guide">`) from the Premiere guide. Title: `DaVinci Resolve SRT import problems and how to fix them` (55 characters). Description (120 to 155): `SRT subtitles missing, an hour off, drifting or showing codes in DaVinci Resolve? What causes each problem and how to fix the file free in your browser.` datePublished 2026-12-07.
+2. Add to GUIDES in src/site.ts right after the Premiere line: `{ slug: 'davinci-resolve-srt-import', topic: 'editing', title: 'DaVinci Resolve SRT import problems and how to fix them' },` and a SUMMARIES line in src/pages/guides/index.astro: `'davinci-resolve-srt-import': 'Subtitles that will not import into DaVinci Resolve, land an hour off, drift, or show codes like {\\an8}: the cause and the fix for each.',` (check how the existing `\\an8` summary escapes it and copy that).
+3. Sections (each 2 to 4 short paragraphs, full sentences):
+   - Lede: Resolve imports SRT onto a subtitle track, but the five problems below come up again and again in its forum. Most are in the file.
+   - "Nothing imports, or lines are missing": the same file faults as Premiere. Link the Premiere guide's checklist (`/guides/premiere-pro-srt-import-error/`), the SRT checker and the SRT editor. Mention dots for commas and text before the first subtitle, and that a SubFixer copy writes the standard form.
+   - "The subtitles are an hour off": Resolve timelines start at 01:00:00:00 by default, while most SRT files start at 00:00:00. Forum users report subtitles landing an hour away from the picture. Two fixes: set the timeline's starting timecode to 00:00:00:00 in Resolve, or shift the SRT by one hour with <a href="/shift-subtitle-timing/">the shift tool</a> (type 3600 or 1:00:00 in "By how many seconds", choose "Too early" so the lines move later). The reverse also happens: an SRT exported from a timeline that starts at one hour plays an hour late in VLC or on YouTube; shift it with "Too late" and 3600.
+   - "A fixed delay of a few seconds": shift the whole file (same tool), or in Resolve move the whole subtitle track.
+   - "The subtitles drift further off as the video plays": a frame rate mismatch (23.976, 24 and 25 fps). Link <a href="/change-subtitle-frame-rate/">change the frame rate</a> and the 23.976 vs 25 fps guide.
+   - "Codes like {\an8} or &lt;font&gt; show as text": Resolve shows position and colour codes as words. Link /remove-tags-from-subtitles/ (check the tool: `stripTags` in subs.ts removes angle-bracket tags and curly codes; say it also removes italic tags). Write `{` as `&#123;` and `<` as `&lt;` in the .astro text.
+   - "Accents show as strange letters": re-save as UTF-8 with the encoding fixer, link /guides/subtitles-weird-characters/.
+   - "A quick check after import": play the first minute and the last few minutes.
+4. Hedge Resolve behaviour as "forum users report" or "by default"; claim nothing about Resolve menus you can not be sure of beyond "the timeline settings". Every SubFixer claim checked in code. At least 800 words.
+5. Link it from the Premiere guide's "See also" paragraph and from src/pages/guides/srt-vtt-ass/index.astro line 40, next to the Premiere guide link.
+6. Done = build passes, page count 91, `links ok`, the new URL is in dist/sitemap-0.xml (or whatever sitemap file the build writes), not on the thin list. One commit.
 
-File: src/pages/guides/sup-to-srt-guide/index.astro (Read in parts). Add, without removing anything true:
-1. Right after the lede paragraph, an h2 `The whole path in four steps` and an ol: (1) Save the PGS track from the MKV as .sup with the MKV subtitle extractor (link /extract-subtitles-from-mkv/). (2) Read it into text with SUP to SRT (link /sup-to-srt/). (3) Check the words in Check and edit. (4) Put the SRT back into the MKV with add subtitles to MKV (link /add-subtitles-to-mkv/), or keep it next to the video with the same file name. One closing sentence: no installs, no daily limit, nothing uploaded.
-2. Before "Which file is yours", an h2 `Putting the SRT back into the MKV`: two short paragraphs. Facts: /add-subtitles-to-mkv/ copies video and audio as they are, adds the SRT as a track with a language and name, and the default track can be picked (check the words on that page's entry in src/site.ts before writing). If the player wants MP4, link /mkv-to-mp4/ ("convert the MKV to MP4 without re-encoding"), which keeps text tracks.
-3. In "Fixing the mistakes OCR makes", add one paragraph on italics: the reader gives plain text; type `&lt;i&gt;` and `&lt;/i&gt;` by hand in Check and edit for the few lines that need them.
-4. Add `dateModified: '2026-12-04'` to the jsonld object.
-Done = build passes (links ok), the three links present (`grep -c 'href="/add-subtitles-to-mkv/"'` on dist/guides/sup-to-srt-guide/index.html at least 1), no dashes, escapes right. One commit.
+## S5 Plex shows the wrong letters (row 5)
 
-## S6 Thin text (rows 5 to 8)
+Target searches: "plex subtitles weird characters", "plex subtitles wrong encoding". Page one (checked 12-04) is only forums.plex.tv threads. Plex's advice in its forum is to save text subtitles as UTF-8. Two 2025 threads report that the new Plex Android app shows Windows-1252 (ANSI) subtitles wrong while Plex Web and the old app show them right; re-saving as UTF-8 fixes it in every app.
+1. src/pages/guides/plex-subtitles-not-showing/index.astro: section 4 (`grep -n "not UTF-8" ...`). Add a new `<h2>Plex shows Ã© or ? instead of letters</h2>` right after it, 120 to 180 words: what the symptom means, the Android app report (say "users reported in 2025"), the fix (encoding fixer, UTF-8 is its default), and a link to /guides/subtitles-weird-characters/. Do not change the page title. Add `dateModified`.
+2. src/site.ts fix-subtitle-encoding entry (`grep -n "slug: 'fix-subtitle-encoding'"`): one new FAQ: q `Plex shows the subtitles right in the browser but wrong on Android. Why?` a: plain text, 2 or 3 sentences: some player apps read an old code page file as UTF-8, others guess; a UTF-8 copy reads the same everywhere. FAQ answers are plain text, no HTML.
+3. Done = build, links ok, tests pass. One commit.
 
-For each page: add an `about` field to its PAGES entry: an `h2` that names the job and two or three paragraphs, 130 to 200 words in all, so the page leaves the `Thin pages:` list printed by `npm run build`.
-- Write what someone who searched the page's phrase needs and the page doesn't say yet: when the problem happens, what the tool changes and what it leaves alone, what to do next. One `<a href="/slug/">` link to the closest other page is welcome (it must exist in PAGES or GUIDES).
-- Every sentence about what SubFixer does must be backed by code you read this run (`grep -rn "<mode or function>" src/lib`) or by an FAQ on the same page. When unsure, leave the sentence out. Don't repeat the page's FAQ answers.
-- No "seamless", "effortless", "powerful", no em or en dashes.
-- Pages with impressions come first (row 5). Code hints: remove-duplicate-subtitles and subtitle-cleaner and remove-hearing-impaired-subtitles: src/lib/tidy.ts; change-subtitle-frame-rate: grep `fps` in src/lib/subs.ts and Tool.astro; shift-subtitles-from-a-line: grep `fromLine\|from a line` in src/components/Tool.astro; renumber-srt and srt-validator: grep `renumber\|validate\|checkSrtRaw` in src/lib; preview-subtitles-with-video: grep `preview` in Tool.astro; srt-to-dfxp: grep `buildTtml\|dfxp` in src/lib; txt-to-srt: parseTxt; subtitle-reading-speed: grep `cps` in Tool.astro and src/lib; merge-subtitles: grep `merge` in src/lib.
-- After the batch: `npm run build`; each page you did must be gone from the thin list. One commit per batch. Log `Thin pages: N of M` before and after.
-- shift-subtitles-from-a-line: make its first about sentence say how it differs from /shift-subtitle-timing/ (only lines from the one you pick onward move), so the two pages stop competing.
-- /privacy/ and /contact/ stay on the list; they are not tool pages. 2 of 89 left is the finish.
+## S6 One new answer on each page with impressions (rows 6 and 7)
 
-## S7 SBV and VTT pages (row 9)
+Facts I checked on 12-04 by running the code:
+- VTT to SRT: settings after the times such as `align:start position:10%` are dropped; `<i>`, `<b>`, `<u>` are kept; other tags such as `<c.yellow>` are removed and their words kept (subs.ts cleanText, `grep -n "format === 'vtt') t = t.replace"`); short times like `00:01.000` are read as 1 s.
+- SRT editor download: after S1, the copy starts at "1", uses commas and three-digit milliseconds and numbers 1, 2, 3. A cue whose time can not be read at all is left out (subsrt skips it).
+Row 6:
+1. srt-editor entry (`grep -n "slug: 'srt-editor'" src/site.ts`): new FAQ q `Premiere Pro or DaVinci Resolve rejected my SRT. Will a copy from here import?` a: `Often, yes. The copy you download starts with line 1, writes every time in the standard 00:00:01,500 form with a comma, and numbers the lines in order. A line whose time can not be read at all is left out, so run the file through the SRT checker first and fix the lines it names.`
+2. srt-validator entry: if its about text or FAQ lists what it reports, add "text before the first subtitle" to that list (one clause). If there is no such list, skip.
+Row 7:
+3. vtt-to-srt entry: new FAQ q `What happens to positions and colour tags from the VTT?` a: from the facts above, 2 or 3 sentences.
+4. sbv-to-srt entry: new FAQ q `Can I upload the SRT back to YouTube?` a: `Yes. YouTube Studio accepts SRT files in the Subtitles section with the upload file option, with timing. SRT also opens in video editors and players that do not read SBV.`
+One commit per row. Done = build, links ok, tests pass.
 
-1. sbv-to-srt: add FAQ `{ q: 'Why does YouTube give me an .sbv file?', a: 'SBV is the caption format YouTube made for its own uploads. YouTube Studio offers SBV, SRT and VTT when you download captions for your own video, so you can pick SRT there. If you already have the .sbv, convert it here.' }` This matches the guide youtube-subtitle-upload-error line 32; recheck it before you commit.
-2. sbv-to-srt description: `Convert YouTube Studio SBV captions to SRT for VLC, Plex, TVs and video editors. Free, no sign-up, and the file stays in your browser.` (check 120 to 155 characters; adjust wording, not facts).
-3. vtt-to-srt: add `related: ['/srt-to-vtt/', '/fix-subtitle-encoding/', '/guides/srt-vtt-ass/']` if it has no `related` yet.
-One commit.
+## S7 Owner's not-indexed list (rows 9 and 10, only if it arrives)
 
-## S8 Owner's not-indexed list (rows 13, 14)
-
-`grep -n "Crawled" ops/ceo-notes.md ops/growth-brief.md`. If the CEO or growth has pasted the list of "Crawled, currently not indexed" URLs, work through it in that order, three pages a run: if a page is a converter for a rare format pair, ask the boss with `node scripts/ask-boss.mjs` before merging it (merges need a 301 in public/_redirects for both slash forms, the entry removed from PAGES, and every link to it changed); otherwise apply S6 and add one `<a>` link from a related page's about text to it. If no list exists, take the backlog in ops/week-plan.md.
+Check `gh issue list --repo browsertools-oss/hq --state all --search "indexed" --limit 5` and ops/ceo-notes.md for the URL list. If it is there: for each listed URL that is a guide or tool page, check its word count in the build output and whether another page answers the same search. Merge a near duplicate with a 301 in `public/_redirects` (one merge per commit, links ok), or give it one real answer. At most five pages per run. Log each URL and what you did. If the list is not there, take the backlog.

@@ -1,5 +1,5 @@
-- Week plan rows 10 to 14 are still empty and rows 1 to 9 are DONE; the owner's not-indexed list has not arrived.
-- Every one of the 33 guides now has a claims check, plus the flagship MKV and SUP tool entries. This run made 23 commits fixing sentences the code did not back (wrong defaults, wrong UI labels, validator behaviour, the cleaner's timing options).
-- Build state at handoff: 172 tests pass, 90 pages, links ok, 0 pages with raw link code, `Thin pages: 2 of 89`.
-- qa 52 is answered with 04ba01d and waits for the foreman to close it.
-- Next run: check the remaining tool-page copy (find-and-replace, SRT validator, Word, CSV and Excel exports) if the owner's list is still absent; use that list for S8 if it comes.
+- Row 1 (Sat 12-05 morning) is S1 in ops/week-specs.md: two reader bugs in src/lib/subs.ts (short time fractions read as milliseconds, text before the first cue drops that cue). The exact code and four tests are in the spec; the boss ran the patch against the current tests on 12-04 and they pass.
+- Start with `gh issue list --label qa --state open`: qa 52 is answered (04ba01d) and waits for the foreman; qa 54 is row 2 (S2), do it after S1 if time is left.
+- Done for row 1 = `npm test` 166 pass here (176 with Chrome and ffmpeg), `npm run build` links ok and `Thin pages: 2 of 89`. One commit with src/lib/subs.ts and test/core.test.ts, then mark row 1 DONE with the hash.
+- Row 3 (Premiere guide) needs row 1 DONE first, because its first two steps promise what the S1 fix does.
+- When every row up to today and the backlog are DONE, stop with one log line. Do not invent edits.

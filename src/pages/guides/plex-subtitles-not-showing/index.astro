@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 const title = "Plex not finding your SRT? Fix the name and the file";
-const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-11-21', author: { '@type': 'Organization', name: 'SubFixer' } }];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-11-21', dateModified: '2026-12-05', author: { '@type': 'Organization', name: 'SubFixer' } }];
 ---
 <Base title={`${title} | SubFixer`} description="Plex skips your external subtitle file? The name must match the video, Local Media Assets must be on, and the file must be real SRT in UTF-8." path="/guides/plex-subtitles-not-showing/" jsonld={jsonld} ogType="article">
   <article class="guide">
@@ -38,6 +38,10 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Open the file in a plain text editor. If the first line says <code>WEBVTT</code> or <code>[Script Info]</code>, the file is VTT or ASS with an .srt name. Convert it with the <a href="/vtt-to-srt/">VTT to SRT</a> tool or the <a href="/ass-to-srt/">ASS to SRT</a> tool.</p>
     <p>If the file is SRT but accents show as <code>Ã©</code> or other wrong letters, the encoding is not UTF-8. The <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool reads the file in its original encoding and saves it as UTF-8 by default. Plex expects UTF-8, and a file in another encoding can fail to load or show wrong letters.</p>
     <p>Run the file through the <a href="/srt-validator/">SRT validator</a> before you change any Plex setting. It flags a missing or unreadable timestamp, times written with dots instead of commas, and line numbers that are missing or out of order, and it gives the file line for each one.</p>
+
+    <h2>Plex shows Ã© or ? instead of letters</h2>
+    <p>When Plex shows <code>Ã©</code> where <code>é</code> should be, or turns accented letters into question marks, the file is saved in an old code page rather than UTF-8. The bytes are fine; Plex reads them as if they were UTF-8, so each accented character comes out as two wrong ones. Users reported in 2025 that the Plex Android app showed Windows-1252 subtitles this way while Plex Web and the older app showed them right. The same file failed in one app and worked in another, which points at the app's guess rather than at the file.</p>
+    <p>The fix is to save a UTF-8 copy. Open the <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool, pick the reading that shows the correct accents, and download; UTF-8 is its default, so the copy reads the same in every Plex app. The <a href="/guides/subtitles-weird-characters/">wrong characters guide</a> covers files where the letters are still wrong after that, and the cases where the font is the cause.</p>
 
     <h2>5. Some player apps may drop external SRT in Direct Play</h2>
     <p>Some users report that certain player apps drop external SRT tracks when the video plays in Direct Play, with reports on the Apple TV and Fire TV apps. To check, force a transcode by changing the quality setting on the player. If the track appears when the video is transcoded, the file and the name are probably right. Test the same file on another app to see whether it shows there.</p>

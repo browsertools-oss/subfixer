@@ -388,6 +388,7 @@ export const PAGES: ToolPage[] = [
       { q: 'What if none of the readings looks right?', a: 'Try the language choice first, since it narrows the readings. If none of them reads correctly, the weird characters guide explains what to check next.' },
       { q: 'My TV only shows subtitles saved as ANSI. Can I do that here?', a: 'Yes. In the encoding panel, open the Save as list and pick the ANSI encoding your TV needs. ANSI means the old code page for your language; Windows-1252 is the one for Western Europe.' },
       { q: 'What happens to letters ANSI can not store?', a: 'They become ? in the saved file, and the tool tells you how many were lost. The preview shows the result before you download.' },
+      { q: 'Plex shows the subtitles right in the browser but wrong on Android. Why?', a: 'Some player apps read an old code page file as UTF-8, and others guess the encoding. A UTF-8 copy reads the same in every app, so save one with this tool and put that file next to the video.' },
       PRIVACY_FAQ,
     ],
     guide: 'subtitles-weird-characters',

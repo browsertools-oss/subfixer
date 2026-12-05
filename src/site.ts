@@ -332,6 +332,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Does the converter keep the times?', a: 'The times stay the same, and only the dot before the milliseconds becomes a comma. The guide on VLC not showing subtitles uses this converter when a file with an .srt name is really WebVTT.' },
       { q: 'What if a file with an .srt name starts with WEBVTT?', a: 'The converter reads the content, not the name, so a file with an .srt name converts the same way. The guide on Plex not finding your SRT explains how to check which format a file really is.' },
+      { q: 'What happens to positions and colour tags from the VTT?', a: 'The cue settings after the times, such as align:start or position:10%, are dropped, and so is every tag except italic, bold and underline; the words inside the dropped tags stay. Italic, bold and underline tags are kept. Short times such as 00:01.000 are read as one second.' },
       PRIVACY_FAQ,
     ],
   },
@@ -449,6 +450,7 @@ export const PAGES: ToolPage[] = [
       { q: 'Why does YouTube give me an .sbv file?', a: 'SBV is the caption format YouTube made for its own uploads. YouTube Studio offers SBV, SRT and VTT when you download captions for your own video, so you can pick SRT there. If you already have the .sbv, convert it here.' },
       { q: 'Where do I get an SBV file from YouTube?', a: 'In YouTube Studio, open Subtitles and pick the video. On the language row, open the options menu (three dots) and choose Download. YouTube offers .sbv, .srt and .vtt. This works for videos on a channel you can sign into.' },
       { q: 'How is SBV different from SRT?', a: 'SBV puts the start and end time on one line separated by a comma and has no line numbers. SRT numbers each line and uses an arrow between the times. The text is the same.' },
+      { q: 'Can I upload the SRT back to YouTube?', a: 'Yes. YouTube Studio accepts SRT files in the Subtitles section with the upload file option, with timing. SRT also opens in video editors and players that do not read SBV.' },
       PRIVACY_FAQ,
     ],
   },

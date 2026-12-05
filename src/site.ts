@@ -982,7 +982,7 @@ export const PAGES: ToolPage[] = [
     description: 'Renumber SRT subtitles online. Sorts lines by time, numbers them in order from any starting number and drops empty lines. Free, in your browser.',
     steps: [
       'Drop in your .srt file.',
-      'Change the starting number next to Save as if you need one other than 1.',
+      'Change the Number from box next to the Format list if you need a starting number other than 1.',
       'Download the renumbered file.',
     ],
     about: {

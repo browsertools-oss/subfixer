@@ -82,8 +82,8 @@ Targets:
 
 1. src/pages/guides/jellyfin-subtitles-fix/index.astro, "Wrong letters" section: add one sentence that some apps show an ANSI file right and others wrong, so UTF-8 is the safe copy, and link /guides/subtitles-weird-characters/ if not linked. One commit. DONE 7d73669
 2. src/pages/guides/subtitles-weird-characters/index.astro: one paragraph near "Fix the file in your browser" for Plex, Jellyfin and video editors, linking the Plex guide, the Premiere guide and the new Resolve guide. One commit. DONE aa2cc6f
-3. Tool entries not yet claims-checked: find-and-replace, srt-to-word, srt-to-csv, srt-to-excel (grep the slug in src/site.ts, check against Tool.astro and src/lib/export.ts). Rewrite only sentences the code does not back. One commit per entry that changed; log every claim with file:line.
-4. src/site.ts change-subtitle-frame-rate entry: if no FAQ links the idea to video editors, add q `My subtitles drift in Premiere or DaVinci Resolve. Is it the frame rate?` with a plain answer (gradual drift that grows is a frame rate mismatch; a fixed gap is a shift). One commit.
+3. Tool entries not yet claims-checked: find-and-replace, srt-to-word, srt-to-csv, srt-to-excel (grep the slug in src/site.ts, check against Tool.astro and src/lib/export.ts). Rewrite only sentences the code does not back. One commit per entry that changed; log every claim with file:line. DONE 7fb1a0a
+4. src/site.ts change-subtitle-frame-rate entry: if no FAQ links the idea to video editors, add q `My subtitles drift in Premiere or DaVinci Resolve. Is it the frame rate?` with a plain answer (gradual drift that grows is a frame rate mismatch; a fixed gap is a shift). One commit. DONE 2aa4d39
 
 ## Cut, and why
 

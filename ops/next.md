@@ -1,5 +1,4 @@
-- Backlog 3 is DONE: find-and-replace, srt-to-word, srt-to-csv and srt-to-excel are all backed with no change, with the claims and file:line in the 12-05 log entry.
-- Backlog 4: add the Premiere and Resolve drift FAQ to the change-subtitle-frame-rate entry if no FAQ already links drift to a frame rate mismatch.
-- Rows 9 and 10 wait for the owner's not-indexed list (S7). If it arrives, use it; otherwise take the next backlog item.
-- Row 11 on 12-10 morning is the week target check: test count, `grep -c "generic error"` on the Premiere page, page count, and the five new answers.
-- Everything through row 8 plus backlog 1 and 2 is DONE and on main (not pushed yet). 176 tests pass, 91 pages, links ok, thin pages 2 of 90.
+- Rows 9 and 10 need the owner's not-indexed list (S7). If it has not arrived, there is nothing left in the plan to do before row 11.
+- Row 11 on 12-10 morning: one line per week target with the number, then the next backlog item.
+- Everything through row 8 and backlog 1 to 4 is DONE on main, not pushed yet. 176 tests pass, 91 pages, links ok, thin pages 2 of 90.
+- All four week targets are already met: 4 new tests, Premiere checklist, Resolve guide at 91 pages, and the five new answers on Plex, encoding, srt-editor, vtt-to-srt and sbv-to-srt.

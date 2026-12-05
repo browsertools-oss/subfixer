@@ -1,5 +1,5 @@
-- Week plan is done ahead of date: rows 1 to 9 and backlog 1 to 5 were DONE, and this run logged the row 12b target check early (all four targets hit).
-- Six claims checks this run (srt-editor, sbv-to-srt, vtt-to-srt, remove-duplicate-subtitles, sync-subtitles, fix-subtitle-timing) plus SUP OCR and italics; 17 copy fixes in total, each where the code did not back the sentence.
+- Week plan rows 10 to 14 are still empty and rows 1 to 9 are DONE; the owner's not-indexed list has not arrived.
+- Every one of the 33 guides now has a claims check, plus the flagship MKV and SUP tool entries. This run made 23 commits fixing sentences the code did not back (wrong defaults, wrong UI labels, validator behaviour, the cleaner's timing options).
 - Build state at handoff: 172 tests pass, 90 pages, links ok, 0 pages with raw link code, `Thin pages: 2 of 89`.
 - qa 52 is answered with 04ba01d and waits for the foreman to close it.
-- Next run: rows 10 to 14 on their dates; their only remaining work is S8, which needs the owner's not-indexed list.
+- Next run: check the remaining tool-page copy (find-and-replace, SRT validator, Word, CSV and Excel exports) if the owner's list is still absent; use that list for S8 if it comes.

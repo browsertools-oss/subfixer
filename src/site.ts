@@ -38,7 +38,7 @@ export const GUIDES = [
   { slug: '23976-vs-25-fps-subtitles', topic: 'file', title: '23.976 vs 25 fps: why subtitles drift, and the fix' },
   { slug: 'vlc-subtitle-delay', topic: 'players', title: 'VLC subtitle delay: save the fix into the file' },
   { slug: 'dual-language-subtitles', topic: 'file', title: 'How to show two subtitle languages at once' },
-  { slug: 'premiere-pro-srt-import-error', topic: 'editing', title: "Premiere Pro won't import your SRT? How to fix it" },
+  { slug: 'premiere-pro-srt-import-error', topic: 'editing', title: 'Premiere Pro SRT generic error or header error: the fix' },
   { slug: 'youtube-subtitle-upload-error', topic: 'editing', title: "YouTube won't accept your subtitle file: the fixes" },
   { slug: 'jellyfin-subtitles-fix', topic: 'players', title: 'Jellyfin subtitles: wrong letters, missing or out of sync' },
   { slug: 'subtitles-too-fast', topic: 'file', title: 'Subtitles too fast to read? Check the reading speed' },

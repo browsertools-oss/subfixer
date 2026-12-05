@@ -65,12 +65,12 @@ Targets:
 |---|---|---|---|
 | 1 | Sat 12-05 morning | 12-05 14:17 | FIRST (open qa 54, foreman): do S2 from row 2 now (overlap guide sentence, "untick Fix lines that overlap", VLC spot check), one commit, comment on qa 54, mark row 2 DONE. THEN S1: pad short time fractions and drop text before the first cue in src/lib/subs.ts; checker reports it; 4 tests in test/core.test.ts. Done = 166 pass here (176 with Chrome), build links ok. One commit. DONE 36a5b76 |
 | 2 | Sat 12-05 evening | 12-06 02:17 | S2: qa 54 (moved into row 1 by the foreman; if row 1 shows it DONE, take row 3 early). Overlap guide sentence names all defaults and says reading speed changes nothing here; "untick Fix lines that overlap"; VLC guide spot check. One commit, comment on qa 54. DONE f24c685 |
-| 3 | Sun 12-06 morning | 12-06 14:17 | S3: Premiere guide rewrite, phrase "premiere pro srt generic error". New title, lede, five-cause list with tool links, short not-the-file section, dateModified. Needs row 1 DONE. Done = "generic error" 3+ times in the built page, links ok. |
-| 4 | Sun 12-06 evening | 12-07 02:17 | S4: new guide /guides/davinci-resolve-srt-import/, phrase "davinci resolve srt import". GUIDES and SUMMARIES lines, links from the Premiere and SRT VTT ASS guides. Done = 91 pages, in the sitemap, not thin. |
+| 3 | Sun 12-06 morning | 12-06 14:17 | S3: Premiere guide rewrite, phrase "premiere pro srt generic error". New title, lede, five-cause list with tool links, short not-the-file section, dateModified. Needs row 1 DONE. Done = "generic error" 3+ times in the built page, links ok. DONE 2642f98 |
+| 4 | Sun 12-06 evening | 12-07 02:17 | S4: new guide /guides/davinci-resolve-srt-import/, phrase "davinci resolve srt import". GUIDES and SUMMARIES lines, links from the Premiere and SRT VTT ASS guides. Done = 91 pages, in the sitemap, not thin. DONE a86568e |
 | 5 | Mon 12-07 morning | 12-07 14:17 | S5: Plex guide gets "Plex shows Ã© or ? instead of letters" section; fix-subtitle-encoding gets the Plex Android FAQ. One commit. |
-| 6 | Mon 12-07 evening | 12-08 02:17 | S6 row 6: srt-editor FAQ on Premiere and Resolve imports; srt-validator mentions text before the first subtitle if it lists what it reports. One commit. |
-| 7 | Tue 12-08 morning | 12-08 14:17 | S6 row 7: vtt-to-srt FAQ on positions and colour tags; sbv-to-srt FAQ on uploading SRT back to YouTube. One commit. |
-| 8 | Tue 12-08 evening | 12-09 02:17 | src/pages/guides/youtube-subtitle-upload-error/index.astro: where it covers dots for commas or text before the first line, say a SubFixer copy fixes both (row 1 facts) and link /srt-validator/. If it covers neither, add one sentence on dots for commas. One commit. |
+| 6 | Mon 12-07 evening | 12-08 02:17 | S6 row 6: srt-editor FAQ on Premiere and Resolve imports; srt-validator mentions text before the first subtitle if it lists what it reports. One commit. DONE ff19cb4 |
+| 7 | Tue 12-08 morning | 12-08 14:17 | S6 row 7: vtt-to-srt FAQ on positions and colour tags; sbv-to-srt FAQ on uploading SRT back to YouTube. One commit. DONE e386bf9 |
+| 8 | Tue 12-08 evening | 12-09 02:17 | src/pages/guides/youtube-subtitle-upload-error/index.astro: where it covers dots for commas or text before the first line, say a SubFixer copy fixes both (row 1 facts) and link /srt-validator/. If it covers neither, add one sentence on dots for commas. One commit. DONE 14d7a2a |
 | 9 | Wed 12-09 morning | 12-09 14:17 | S7 if the owner's not-indexed list has arrived, else backlog 1. |
 | 10 | Wed 12-09 evening | 12-10 02:17 | S7, else the next backlog item. |
 | 11 | Thu 12-10 morning | 12-10 14:17 | In ops/log.md one line per target, hit or not, with the number: test count, `grep -c "generic error" dist/guides/premiere-pro-srt-import-error/index.html`, page count, the five new answers (grep each question in src/site.ts). Then the next backlog item. |
@@ -80,8 +80,8 @@ Targets:
 
 ## Backlog (in order)
 
-1. src/pages/guides/jellyfin-subtitles-fix/index.astro, "Wrong letters" section: add one sentence that some apps show an ANSI file right and others wrong, so UTF-8 is the safe copy, and link /guides/subtitles-weird-characters/ if not linked. One commit.
-2. src/pages/guides/subtitles-weird-characters/index.astro: one paragraph near "Fix the file in your browser" for Plex, Jellyfin and video editors, linking the Plex guide, the Premiere guide and the new Resolve guide. One commit.
+1. src/pages/guides/jellyfin-subtitles-fix/index.astro, "Wrong letters" section: add one sentence that some apps show an ANSI file right and others wrong, so UTF-8 is the safe copy, and link /guides/subtitles-weird-characters/ if not linked. One commit. DONE 7d73669
+2. src/pages/guides/subtitles-weird-characters/index.astro: one paragraph near "Fix the file in your browser" for Plex, Jellyfin and video editors, linking the Plex guide, the Premiere guide and the new Resolve guide. One commit. DONE aa2cc6f
 3. Tool entries not yet claims-checked: find-and-replace, srt-to-word, srt-to-csv, srt-to-excel (grep the slug in src/site.ts, check against Tool.astro and src/lib/export.ts). Rewrite only sentences the code does not back. One commit per entry that changed; log every claim with file:line.
 4. src/site.ts change-subtitle-frame-rate entry: if no FAQ links the idea to video editors, add q `My subtitles drift in Premiere or DaVinci Resolve. Is it the frame rate?` with a plain answer (gradual drift that grows is a frame rate mismatch; a fixed gap is a shift). One commit.
 

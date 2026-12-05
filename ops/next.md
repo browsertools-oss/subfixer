@@ -1,5 +1,5 @@
-- Row 1 (Sat 12-05 morning) is S1 in ops/week-specs.md: two reader bugs in src/lib/subs.ts (short time fractions read as milliseconds, text before the first cue drops that cue). The exact code and four tests are in the spec; the boss ran the patch against the current tests on 12-04 and they pass.
-- Start with `gh issue list --label qa --state open`: qa 52 is answered (04ba01d) and waits for the foreman; qa 54 is row 2 (S2), do it after S1 if time is left.
-- Done for row 1 = `npm test` 166 pass here (176 with Chrome and ffmpeg), `npm run build` links ok and `Thin pages: 2 of 89`. One commit with src/lib/subs.ts and test/core.test.ts, then mark row 1 DONE with the hash.
-- Row 3 (Premiere guide) needs row 1 DONE first, because its first two steps promise what the S1 fix does.
-- When every row up to today and the backlog are DONE, stop with one log line. Do not invent edits.
+- Backlog 3 is half checked: find-and-replace and srt-to-word are backed with no change. Check srt-to-csv and srt-to-excel against export.ts and Tool.astro, one commit per entry that changes.
+- Then backlog 4: add the Premiere and Resolve drift FAQ to the change-subtitle-frame-rate entry if no FAQ already links drift to a frame rate mismatch.
+- Rows 9 and 10 wait for the owner's not-indexed list (S7). If it arrives, use it; otherwise take the next backlog item.
+- Row 11 on 12-10 morning is the week target check: test count, `grep -c "generic error"` on the Premiere page, page count, and the five new answers.
+- Everything through row 8 plus backlog 1 and 2 is DONE and on main (not pushed yet). 176 tests pass, 91 pages, links ok, thin pages 2 of 90.

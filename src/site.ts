@@ -375,7 +375,7 @@ export const PAGES: ToolPage[] = [
     steps: [
       'Drop in the file. The encoding is detected automatically.',
       'Under "Fix characters" you see the same lines read several ways. Pick the one that reads correctly, or choose the language to narrow the list.',
-      'Download. The fixed file is UTF-8.',
+      'Download. The file is saved as UTF-8 unless you pick an ANSI encoding under Fix characters.',
     ],
     example: {
       before: '1\n00:00:01,000 --> 00:00:02,500\nCafÃ© owner\n\n2\n00:00:04,000 --> 00:00:06,000\nGrÃ¨tchen spricht Deutsch\n',
@@ -383,7 +383,7 @@ export const PAGES: ToolPage[] = [
       note: 'UTF-8 was read as Windows-1252 and saved again, so "UTF-8, repaired" is the option to pick. Each garbled run is rewritten on its own; the times and the rest of each line stay as they are.',
     },
     faq: [
-      { q: 'Is the fixed file always UTF-8?', a: 'Whichever encoding you start from, the download is saved as UTF-8, which current players expect. The Jellyfin guide and the weird characters guide both rely on this step.' },
+      { q: 'Is the fixed file always UTF-8?', a: 'No. The download is UTF-8 by default, which current players expect. If an older device needs ANSI, pick it in the Save as list under Fix characters.' },
       { q: 'What if none of the readings looks right?', a: 'Try the language choice first, since it narrows the readings. If none of them reads correctly, the weird characters guide explains what to check next.' },
       { q: 'My TV only shows subtitles saved as ANSI. Can I do that here?', a: 'Yes. In the encoding panel, open the Save as list and pick the ANSI encoding your TV needs. ANSI means the old code page for your language; Windows-1252 is the one for Western Europe.' },
       { q: 'What happens to letters ANSI can not store?', a: 'They become ? in the saved file, and the tool tells you how many were lost. The preview shows the result before you download.' },

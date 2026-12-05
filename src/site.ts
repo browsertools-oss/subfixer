@@ -587,7 +587,7 @@ export const PAGES: ToolPage[] = [
     group: 'Text',
     title: 'Subtitle cleaner: remove SDH tags, names and music',
     h1: 'Clean up subtitles',
-    lede: 'Remove sound descriptions, speaker names, music lines, formatting tags and repeated lines. Choose each one separately. The timing stays as it is.',
+    lede: 'Remove sound descriptions, speaker names, music lines, formatting tags and repeated lines. Choose each one separately. The overlap and minimum length options also tidy the timing, and you can untick them.',
     description:
       'Clean SRT, VTT and ASS subtitles: remove [sound] tags, speaker names, ♪ music lines, <i> and font tags and repeated lines. Free, runs in your browser.',
     steps: [
@@ -604,14 +604,14 @@ export const PAGES: ToolPage[] = [
       h2: 'How the clean-up options work',
       p: [
         'Each tick box is independent: sound descriptions in brackets, speaker names in capitals, music lines, formatting tags and repeated lines. Untick any you want to keep, and the preview updates as you change them.',
-        'Removing a bracketed description can leave a cue with no words, so those cues are dropped. When repeated lines are merged, the kept line takes the later end time, so the text stays up for both. Everything else keeps its text and times.',
+        'Removing a bracketed description can leave a cue with no words, so those cues are dropped. When repeated lines are merged, the kept line takes the later end time, so the text stays up for both. With the overlap and minimum length options unticked, everything else keeps its text and times.',
         'If you only need the SDH parts gone, <a href="/remove-hearing-impaired-subtitles/">remove hearing-impaired text</a> does that with one set of options. To fix overlaps or short lines instead, use <a href="/fix-subtitle-timing/">fix subtitle timing</a>.',
       ],
     },
     faq: [
       {
         q: 'Will it change the timing?',
-        a: 'Only if you tick the overlap or minimum length options. Lines left with no text are deleted, and the rest keep their times.',
+        a: 'The overlap and minimum length options change end times, and both start ticked, so untick them to keep every time as it is. Lines left with no text are deleted either way.',
       },
       {
         q: 'What does "repeated lines" do?',

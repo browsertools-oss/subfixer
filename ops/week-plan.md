@@ -63,8 +63,8 @@ Targets:
 
 | Row | Run (Pacific) | Starts (UTC) | Items |
 |---|---|---|---|
-| 1 | Sat 12-05 morning | 12-05 14:17 | S1: pad short time fractions and drop text before the first cue in src/lib/subs.ts; checker reports it; 4 tests in test/core.test.ts. Done = 166 pass here (176 with Chrome), build links ok. One commit. |
-| 2 | Sat 12-05 evening | 12-06 02:17 | S2: qa 54. Overlap guide sentence names all defaults and says reading speed changes nothing here; "untick Fix lines that overlap"; VLC guide spot check. One commit, comment on qa 54. |
+| 1 | Sat 12-05 morning | 12-05 14:17 | FIRST (open qa 54, foreman): do S2 from row 2 now (overlap guide sentence, "untick Fix lines that overlap", VLC spot check), one commit, comment on qa 54, mark row 2 DONE. THEN S1: pad short time fractions and drop text before the first cue in src/lib/subs.ts; checker reports it; 4 tests in test/core.test.ts. Done = 166 pass here (176 with Chrome), build links ok. One commit. |
+| 2 | Sat 12-05 evening | 12-06 02:17 | S2: qa 54 (moved into row 1 by the foreman; if row 1 shows it DONE, take row 3 early). Overlap guide sentence names all defaults and says reading speed changes nothing here; "untick Fix lines that overlap"; VLC guide spot check. One commit, comment on qa 54. |
 | 3 | Sun 12-06 morning | 12-06 14:17 | S3: Premiere guide rewrite, phrase "premiere pro srt generic error". New title, lede, five-cause list with tool links, short not-the-file section, dateModified. Needs row 1 DONE. Done = "generic error" 3+ times in the built page, links ok. |
 | 4 | Sun 12-06 evening | 12-07 02:17 | S4: new guide /guides/davinci-resolve-srt-import/, phrase "davinci resolve srt import". GUIDES and SUMMARIES lines, links from the Premiere and SRT VTT ASS guides. Done = 91 pages, in the sitemap, not thin. |
 | 5 | Mon 12-07 morning | 12-07 14:17 | S5: Plex guide gets "Plex shows Ã© or ? instead of letters" section; fix-subtitle-encoding gets the Plex Android FAQ. One commit. |

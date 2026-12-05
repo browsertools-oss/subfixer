@@ -20,7 +20,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Run <a href="/srt-validator/">the SRT validator</a> on the file first. It checks the numbering, the times and the overlaps, so a repeated block often shows up as an overlap. Then fix the repeats in one step.</p>
 
     <h2>How the repeat is removed</h2>
-    <p>The remove duplicates option looks for a cue that repeats the one before it. When two cues have the same words and the second one starts no more than half a second after the first one ends, the two are joined into one cue. The end time becomes the later of the two, so the line stays on screen for the full time.</p>
+    <p>The option marked "The same line repeated back to back" looks for a cue that repeats the one before it. When two cues have the same words and the second one starts no more than half a second after the first one ends, the two are joined into one cue. The end time becomes the later of the two, so the line stays on screen for the full time.</p>
     <p>Here is a small example. The first two cues are the same line, and the third is different. Cue 2 is merged into cue 1.</p>
     <p><strong>Before:</strong></p>
     <pre><code>1
@@ -47,8 +47,8 @@ Where are the keys?
     <p>The line now appears once, for the same time it had before. Only the extra block was removed.</p>
 
     <h2>Fix it with the cleaner</h2>
-    <p>Open <a href="/remove-duplicate-subtitles/">the remove duplicate subtitles tool</a> and drop in the file. Check the preview. Look at a line that repeated and a line near it that did not, to make sure the tool did not join two lines that are meant to be separate. Then download the result and play it.</p>
-    <p>The tool only joins a cue with the one before it, or a repeat that is still on screen a few cues back. If a repeat sits far from the original, the tool will leave it in place. Those are rare, and they are easy to find with the validator.</p>
+    <p>Open <a href="/remove-duplicate-subtitles/">the remove duplicate subtitles tool</a> and drop in the file. Check the preview, which shows the first 60 lines. Look at a line that repeated and a line near it that did not, to make sure the tool did not join two lines that are meant to be separate. Then download the result and play it.</p>
+    <p>The tool only joins a cue with the one before it, or a repeat within the eight cues before it that is still on screen. If a repeat sits further back than that, the tool will leave it in place. Those are rare, and they are easy to find with the validator.</p>
 
     <h2>Check that the lines are not meant to repeat</h2>
     <p>Some films repeat a line on purpose. A character says "No" three times in a row, and the subtitle has three blocks with the same word. The cleaner would join two of those only if the times are close together. Check the scene before you accept the change. If the repeats are real, the file does not need a fix.</p>
@@ -56,7 +56,7 @@ Where are the keys?
 
     <h2>When it is not a repeat at all</h2>
     <p>Two lines on screen at once can also be a timing problem. If one cue ends later than the next one starts, both show together, and that looks like a doubled line when the two texts are close. Use <a href="/fix-subtitle-timing/">the timing fixer</a> to remove overlaps, or check the file with the validator to see how many overlaps it has.</p>
-    <p>A line that stays on screen after the speaker has stopped can also look like a repeat. That is a timing problem, not a duplicate block, so the timing fixer is the tool for it.</p>
+    <p>A line that stays on screen too long can also look like a repeat. That is a timing problem, not a duplicate block, so the timing fixer is the tool for it.</p>
 
     <h2>A quick way to tell the causes apart</h2>
     <ul>

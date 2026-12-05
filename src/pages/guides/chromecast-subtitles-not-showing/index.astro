@@ -22,7 +22,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Renamed files are common, and our tools handle them. The tools read the content of a file, not its name, so a VTT or ASS file with an .srt name still opens in the <a href="/srt-to-vtt/">SRT to VTT converter</a>. The converter detects the real format and writes a clean WebVTT file.</p>
 
     <h2>Step 2: Convert the file to WebVTT</h2>
-    <p>Open the <a href="/srt-to-vtt/">SRT to VTT converter</a>, drop in the file, and download the result. The output is already set to WebVTT, so there is no format to choose. Two changes matter for the device:</p>
+    <p>Open the <a href="/srt-to-vtt/">SRT to VTT converter</a>, drop in the file, and download the result. The output is already set to WebVTT. Two changes matter for the device:</p>
     <ul>
       <li>The first line of the file becomes <code>WEBVTT</code>, followed by a blank line.</li>
       <li>The times use dots instead of commas, so <code>00:00:01,000</code> becomes <code>00:00:01.000</code>.</li>
@@ -54,11 +54,11 @@ What time is it?</code></pre>
 
     <h2>Step 3: Keep accented letters intact</h2>
     <p>Accented letters and non-Latin scripts can go wrong during a cast. Users often report that letters outside plain English vanished until the file was saved as UTF-8. A common cause is an SRT saved in an old Windows encoding, so the letters are read wrong before the device ever sees them.</p>
-    <p>Our downloads are saved as UTF-8. The converter builds the file from a text string in your browser, and browsers save those strings as UTF-8. The letters in the .vtt file are the same letters you see in the converted text.</p>
-    <p>If the letters in your original file are already wrong, fix them first with the <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool. It reads a file in a chosen or guessed encoding and saves it as UTF-8. Then convert the fixed file to WebVTT, so the device gets clean text from the start.</p>
+    <p>Our downloads are saved as UTF-8 by default. The converter builds the file from a text string in your browser, so the letters in the .vtt file are the same letters you see in the converted text.</p>
+    <p>If the letters in your original file are already wrong, fix them first with the <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool. It reads a file in a chosen or guessed encoding and saves it as UTF-8 by default. Then convert the fixed file to WebVTT, so the device gets clean text from the start.</p>
 
     <h2>Check the file before you convert it</h2>
-    <p>Run the SRT through the <a href="/srt-validator/">SRT validator</a> before you convert it. The validator flags overlapping lines and numbers that are out of order, among other problems. Each problem is listed with the line it sits on, so you can fix it in the original file. Fixing those first makes it easier to tell which step caused a problem later.</p>
+    <p>Run the SRT through the <a href="/srt-validator/">SRT validator</a> before you convert it. It flags overlapping lines and numbers that are out of order, among other problems. It names the file line for a broken number or timestamp and counts the other problems, so you can fix them in the original file. Fixing those first makes it easier to tell which step caused a problem later.</p>
 
     <h2>When the file comes from a web address</h2>
     <p>Some apps do not send the subtitle file from your device. They give the Chromecast a web address, and the device fetches the file from there. The Google Cast documentation says that subtitle files need to be served with CORS headers in that case. CORS is a setting on the web server that tells browsers and devices which other sites may fetch a file.</p>

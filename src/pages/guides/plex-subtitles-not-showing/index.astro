@@ -36,8 +36,8 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
 
     <h2>4. The file might not be real SRT, or it is not UTF-8</h2>
     <p>Open the file in a plain text editor. If the first line says <code>WEBVTT</code> or <code>[Script Info]</code>, the file is VTT or ASS with an .srt name. Convert it with the <a href="/vtt-to-srt/">VTT to SRT</a> tool or the <a href="/ass-to-srt/">ASS to SRT</a> tool.</p>
-    <p>If the file is SRT but accents show as <code>Ã©</code> or other wrong letters, the encoding is not UTF-8. The <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool reads the file in its original encoding and saves it as UTF-8. Plex expects UTF-8, and a file in another encoding can fail to load or show wrong letters.</p>
-    <p>Run the file through the <a href="/srt-validator/">SRT validator</a> before you change any Plex setting. It flags blank lines in the wrong place and times written with dots instead of commas, and it gives the line for each one.</p>
+    <p>If the file is SRT but accents show as <code>Ã©</code> or other wrong letters, the encoding is not UTF-8. The <a href="/fix-subtitle-encoding/">fix subtitle encoding</a> tool reads the file in its original encoding and saves it as UTF-8 by default. Plex expects UTF-8, and a file in another encoding can fail to load or show wrong letters.</p>
+    <p>Run the file through the <a href="/srt-validator/">SRT validator</a> before you change any Plex setting. It flags a missing or unreadable timestamp, times written with dots instead of commas, and line numbers that are missing or out of order, and it gives the file line for each one.</p>
 
     <h2>5. Some player apps may drop external SRT in Direct Play</h2>
     <p>Some users report that certain player apps drop external SRT tracks when the video plays in Direct Play, with reports on the Apple TV and Fire TV apps. To check, force a transcode by changing the quality setting on the player. If the track appears when the video is transcoded, the file and the name are probably right. Test the same file on another app to see whether it shows there.</p>

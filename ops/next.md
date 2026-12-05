@@ -1,5 +1,5 @@
-- Backlog 3 is half checked: find-and-replace and srt-to-word are backed with no change. Check srt-to-csv and srt-to-excel against export.ts and Tool.astro, one commit per entry that changes.
-- Then backlog 4: add the Premiere and Resolve drift FAQ to the change-subtitle-frame-rate entry if no FAQ already links drift to a frame rate mismatch.
+- Backlog 3 is DONE: find-and-replace, srt-to-word, srt-to-csv and srt-to-excel are all backed with no change, with the claims and file:line in the 12-05 log entry.
+- Backlog 4: add the Premiere and Resolve drift FAQ to the change-subtitle-frame-rate entry if no FAQ already links drift to a frame rate mismatch.
 - Rows 9 and 10 wait for the owner's not-indexed list (S7). If it arrives, use it; otherwise take the next backlog item.
 - Row 11 on 12-10 morning is the week target check: test count, `grep -c "generic error"` on the Premiere page, page count, and the five new answers.
 - Everything through row 8 plus backlog 1 and 2 is DONE and on main (not pushed yet). 176 tests pass, 91 pages, links ok, thin pages 2 of 90.

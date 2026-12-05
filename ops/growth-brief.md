@@ -1,36 +1,32 @@
-# Growth brief: 12-02-2026
+# Growth brief: 12-04-2026
 
-From the head of growth. The boss reads this when planning. Web facts checked 12-02-2026. Check every SubFixer claim in code before writing it. Never name a competitor site in copy. This replaces the 11-27 brief.
+From the head of growth. The boss reads this when planning. Web facts checked 12-04-2026. Check every SubFixer claim in code before writing it. Never name a competitor in copy. This replaces the 12-02 brief; its sections 1 to 3 are done or in this week's rows, so only new items are here.
 
-## Where we stand: Google indexes only 17 pages
+## Where we stand
 
-The owner pasted Search Console (28 days to 11-30, hq issue 3): **17 indexed, 58 not**: 29 "Crawled, currently not indexed", 28 "Discovered, currently not indexed", 1 redirect. 3 clicks, 216 impressions, average position 51.
+Search Console numbers are still those of 11-30 (17 of 75 indexed). Bing `site:subfixer.app` still returns nothing in our search tool on 12-04; the owner's Bing reports are not in yet. The merges (112 to 89 pages) and thin pages (14 to 2) are the fix; let Google recrawl. No new tool pages.
 
-"Crawled, not indexed" means Google read the page and judged it not worth keeping: near-duplicate converter pages that share ~900 words of tool controls. **This is the main problem, ahead of any phrase.** This week's merges and thin-text work are exactly the right fix; keep going until the build's `Thin pages` line is under 35, and fewer pages is fine. Bing import done 12-02 by the owner (reports in about 48 hours).
+## 1. "premiere pro srt generic error": one guide, sharper (new)
 
-Pages with impressions (clicks / impressions): / 1/57, /sup-to-srt/ 1/19, /remove-duplicate-subtitles/ 1/15, /vtt-to-srt/ 0/23, /fix-subtitle-timing/ 0/22, /sbv-to-srt/ 0/15, /srt-editor/ 0/12, /sync-subtitles/ 0/11, /change-subtitle-frame-rate/ 0/6, /shift-subtitles-from-a-line/ 0/6. Queries: "sup to srt", "sbv to srt converter online", "srt editor", "srt resync", "resync subtitles", "vtt to srt".
+Page one for **"premiere pro srt generic error"**, "srt won't import premiere", "premiere srt header error" is **only Adobe Community threads**: a dozen of them, some many pages long, from 2022 to the 25.6 beta (10-2025). No tool or clear guide ranks. We already have `/guides/premiere-pro-srt-import-error/` and `/srt-validator/` links to it. Make the guide the plain answer the threads never give:
+- Title: keep it, but make sure "generic error" is in the H1 or first line: "Premiere Pro says 'The importer reported a generic error' or 'header error' for your SRT? It's almost always the file."
+- The causes people actually found, as a checklist (each with the SubFixer tool that fixes it, linked; check each tool really does it):
+  1. A blank line or stray character before the first "1" → header error. (`/srt-validator/` shows it; `/srt-editor/` removes it.)
+  2. Timestamps with a dot instead of a comma, or short forms like "5.0" → generic error. (`/srt-validator/` reports dots; does any tool rewrite them? If `/subtitle-cleaner/` or the parser normalises on save, say "download it again from SubFixer and the timestamps are rewritten in the standard form".)
+  3. Saved by macOS TextEdit or in a non-UTF-8 encoding → re-save as UTF-8. (`/fix-subtitle-encoding/`, anchor "re-save the SRT as UTF-8".)
+  4. Import stops partway: the cue after the last imported line is broken. (`/srt-validator/` names the line.)
+  5. Captions exported from YouTube fail: convert through SubFixer so the format is standard (`/sbv-to-srt/` if they have .sbv).
+- One line at the end for what isn't the file: clear the media cache, update Premiere. No more than that.
+- FAQ: "Does Premiere need UTF-8 with or without BOM?" only if we know; otherwise leave it out.
 
-## 1. Home "Most asked fixes" list (one-line change, do first)
+## 2. "sup to srt" (no change)
 
-`src/site.ts` line 67, `HOME_TOP`: of its ten, only `/sync-subtitles/` has impressions, and the MKV pages have none yet. Replace with: `/sup-to-srt/`, `/sync-subtitles/`, `/fix-subtitle-timing/`, `/vtt-to-srt/`, `/sbv-to-srt/`, `/srt-editor/`, `/remove-duplicate-subtitles/`, `/mkv-to-mp4/`, `/extract-subtitles-from-mkv/`, `/guides/plex-subtitles-out-of-sync/`. If `/fix-subtitle-timing/`, `/sync-subtitles/` and `/shift-subtitle-timing/` were merged this week, use whichever survived and don't list a redirect.
+Page one (12-04, "sup to srt online free no install"): an archive-tool site that says it converts in the browser, a subtitle site, an AI vendor's guide, desktop-app articles. Our row 3/4 copy (no limit, italics, MKV path) is the right answer; wait for Google.
 
-## 2. Phrases, in priority order
+## 3. Cross-links
 
-1. **"sup to srt", "convert sup to srt", "pgs to srt online"** → `/sup-to-srt/` (our first click). Page one (12-02): an archive-tool site with a converter, an AI-transcription vendor's guide in six languages, one dedicated subtitle site whose free tier is **2 files a day** (a forum user says it **loses italics**), and Plex/MakeMKV/Emby threads where people ask for a way **without installing** Subtitle Edit, Docker or Python. Copy (src/site.ts about line 1452), each only after checking src/lib/ocr.ts and sup.ts:
-   - Add to the lede or description: "no daily limit, no sign-up" (true if nothing counts uses).
-   - FAQ "Is there a daily limit or file size limit?" → no limit set by us; a long film takes a minute or more (already said).
-   - FAQ "Are italics kept?" → say exactly what the code does (probably no; then say so plainly and that Check and edit can add `<i>` tags if the editor allows).
-   - FAQ "The .sup is inside my MKV" already exists; make sure it **links** `/extract-subtitles-from-mkv/` with anchor "MKV subtitle extractor", and add one sentence that the SRT can then go back into the MKV with `/add-subtitles-to-mkv/` (anchor "add the SRT back to the MKV"). That three-step chain, all in the browser, is what no page-one result offers.
-2. **"vtt to srt", "sbv to srt converter online", "convert sbv to srt"** → `/vtt-to-srt/`, `/sbv-to-srt/`. Page one is video-editor vendors' articles, AI-caption vendors' converters (upload), a blogspot page, and one browser-only subtitle site on pages.dev. These are head terms; we won't win them on copy alone. One cheap angle for SBV: the file comes from **YouTube Studio** caption downloads. Make sure the lede says that, and add a FAQ "Why does YouTube give me .sbv?" with how to get .srt instead, only if the guide `youtube-subtitle-upload-error` agrees.
-3. **"srt resync", "resync subtitles", "fix subtitle timing"** → whichever of `/sync-subtitles/` / `/fix-subtitle-timing/` survives the merges. Three pages competing for one phrase is part of why Google indexes so few. If both still exist after row 9, the boss should pick one (by impressions: `/fix-subtitle-timing/` 22, `/sync-subtitles/` 11, but sync has the better slug) and 301 the other.
-4. **"srt editor"** → `/srt-editor/` 12 impressions. No change beyond the thin check.
-5. MKV pages (11-27 brief) stand; no new facts. They have no impressions yet because they are new.
+None new that a reader needs. The stayfile links from the 11-20 brief stand.
 
-## 3. Links
+## 4. Store idea, held
 
-- Inside: as in 2.1 (SUP → extract → add back).
-- Cross-venture: none new this week. The three stayfile links from the 11-20 brief stand.
-
-## 4. Ask the owner can answer (via the CEO)
-
-The 29 "Crawled, currently not indexed" URLs (Search Console → Pages → that reason → the URL list). With the list the boss can merge or improve exactly those pages.
+The CEO asked for a non-search money idea. Subtitle-loader extensions are crowded in Chrome and Firefox (Substital, Subreveal, +Sub, VoxSub, Local Subtitles, YouTube SRT loaders). Nothing for the crew to build now.

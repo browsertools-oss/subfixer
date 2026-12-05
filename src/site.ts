@@ -550,6 +550,10 @@ export const PAGES: ToolPage[] = [
         q: 'Do my edits carry over if I then shift or convert?',
         a: 'Yes. Edits change the loaded file, so any fix you pick afterwards starts from your edited version.',
       },
+      {
+        q: 'Premiere Pro or DaVinci Resolve rejected my SRT. Will a copy from here import?',
+        a: 'Often, yes. The copy you download starts with line 1, writes every time in the standard 00:00:01,500 form with a comma, and numbers the lines in order. A line whose time can not be read at all is left out, so run the file through the SRT checker first and fix the lines it names.',
+      },
       PRIVACY_FAQ,
     ],
   },
@@ -565,13 +569,13 @@ export const PAGES: ToolPage[] = [
       'Check SRT subtitles for bad timestamps, numbering mistakes, overlaps, zero-length and empty lines. Fix them in the built-in editor. Free and private.',
     steps: [
       'Drop in your subtitle file. The check runs as soon as it loads.',
-      'Read the list of problems. Each one names the line it is on.',
+      'Read the list of problems. It counts each kind, and a broken number or timestamp names its file line.',
       'Fix lines in the editor below the list, or use "Clean up" to fix overlaps in one go, then download.',
     ],
     about: {
       h2: 'What the check looks at',
       p: [
-        'The check reads the file as text before anything is fixed, so it can name problems a normal player hides. It reports numbering that skips or repeats, timestamps that use dots or drop the line number, and blocks with no readable timing line.',
+        'The check reads the file as text before anything is fixed, so it can name problems a normal player hides. It reports numbering that skips or repeats, timestamps that use dots or drop the line number, blocks with no readable timing line, and text before the first subtitle.',
         'On the parsed cues it reports empty text, an end before the start, a zero length line, a line under half a second, lines that overlap and cues out of order.',
         'Nothing is rewritten while you read the list. Edits happen in the editor, and Clean up fixes overlaps in one pass; the file you download is the one you fixed. For a file a video editor rejects, the <a href="/guides/premiere-pro-srt-import-error/">Premiere import guide</a> covers the checks that app makes.',
       ],

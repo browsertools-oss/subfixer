@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+const title = 'DaVinci Resolve SRT import problems and how to fix them';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-12-07', author: { '@type': 'Organization', name: 'SubFixer' } }];
+---
+<Base title={`${title} | SubFixer`} description="SRT subtitles missing, an hour off, drifting or showing codes in DaVinci Resolve? What causes each problem and how to fix the file free in your browser." path="/guides/davinci-resolve-srt-import/" jsonld={jsonld} ogType="article">
+  <article class="guide">
+    <h1>{title}</h1>
+    <p class="lede">DaVinci Resolve imports an SRT onto a subtitle track, but the same problems come up again and again in its forum. Most of them are in the file, not in Resolve. Each section below names the cause and the fix you can do in the browser.</p>
+
+    <h2>Nothing imports, or lines are missing</h2>
+    <p>If Resolve shows no subtitles at all, or stops partway, the file has the same faults that stop an import in other editors: text before the first cue number, a time written with a dot instead of a comma, a short fraction such as 00:00:05,5, a missing cue number, or a file that is really VTT or ASS with an .srt name. The <a href="/srt-validator/">SRT checker</a> names the file line for a broken number or timestamp and counts the other problems it finds.</p>
+    <p>The <a href="/guides/premiere-pro-srt-import-error/">Premiere Pro import guide</a> walks through those causes in order, and the fixes apply to Resolve too. The short version: run the checker, fix the lines it names in the <a href="/srt-editor/">SRT editor</a>, and download a fresh copy. A SubFixer copy writes every time in the standard form 00:00:05,500 and starts at the cue number 1.</p>
+    <p>If the file is a VTT or an ASS with the wrong name, renaming does not change what is inside. Convert it with <a href="/vtt-to-srt/">VTT to SRT</a> or <a href="/ass-to-srt/">ASS to SRT</a> first.</p>
+
+    <h2>The subtitles are an hour off</h2>
+    <p>Resolve timelines start at 01:00:00:00 by default, while most SRT files start their times at 00:00:00. Forum users report subtitles landing an hour away from the picture for this reason. The times in the file are not wrong; the timeline and the file count from different starting points.</p>
+    <p>There are two fixes. In Resolve, set the timeline's starting timecode to 00:00:00:00 in the timeline settings, then import the file again. Or leave the timeline as it is and move the file instead: open the <a href="/shift-subtitle-timing/">shift subtitle timing</a> tool, type 3600 in "By how many seconds" (or 1:00:00), choose "Too early", and download the copy so that every line moves one hour later.</p>
+    <p>The reverse happens too. An SRT exported from a timeline that starts at one hour keeps that offset, so it plays an hour late in VLC or on YouTube. Shift that file with "Too late" and 3600 to move every line one hour earlier.</p>
+
+    <h2>A fixed delay of a few seconds</h2>
+    <p>If every line is early or late by the same small amount, the file is offset from the video. Shift the whole file with the same tool: choose "Too late" if the lines appear after the speech, or "Too early" if they appear before it, and type the gap you measured. In Resolve you can also move the whole subtitle track on the timeline by the same amount.</p>
+    <p>Find the gap from one line you can see clearly. Note the time it should appear at and the time it does, and type the difference. A line that should show at 00:01:20 but shows at 00:01:24 means the file is 4 seconds late, and the tool needs 4 with "Too late".</p>
+
+    <h2>The subtitles drift further off as the video plays</h2>
+    <p>A gap that starts small and grows over the file is usually a frame rate mismatch: the subtitles were timed for 23.976, 24 or 25 fps and the video runs at another rate. A 25 fps subtitle file on a 23.976 fps video runs early by about 2.5 seconds a minute, which is over four minutes across a feature film.</p>
+    <p>The <a href="/change-subtitle-frame-rate/">change the frame rate</a> tool takes the file's rate and the video's rate from two lists and rescales every time. The <a href="/guides/23976-vs-25-fps-subtitles/">23.976 vs 25 fps guide</a> shows how to tell a frame rate mismatch from a plain shift and how to fix each one.</p>
+
+    <h2>Codes like &#123;\an8&#125; or &lt;font&gt; show as text</h2>
+    <p>Resolve reads the words in a subtitle file, but it does not read every style code that another tool wrote into the text. Codes such as &#123;\an8&#125; for position, or font and colour tags, can appear on screen as typed characters. Forum users report this when a file came from a player or a converter that stores styling inside the text.</p>
+    <p>Open the <a href="/subtitle-cleaner/">subtitle cleaner</a>, tick Formatting tags, and untick the other boxes you do not want, because several of them start turned on. The tags option removes curly-brace codes and angle-bracket tags, including the italic and bold tags, and leaves the words and the times as they are. Check the preview, download the copy, and import that.</p>
+
+    <h2>Accents show as strange letters</h2>
+    <p>Accented letters that appear as pairs of odd characters mean the file was saved in an old code page rather than UTF-8. Re-save it with the <a href="/fix-subtitle-encoding/">encoding fixer</a>, which shows the likely readings and saves UTF-8 by default, then import the new copy. The <a href="/guides/subtitles-weird-characters/">wrong characters guide</a> covers the cases where the file is fine and the font or the player is the problem.</p>
+
+    <h2>A quick check after import</h2>
+    <p>Play the first minute and check that the first caption appears as the speaker starts. Then jump to the last few minutes and check again. If both points line up, the file will usually line up in between. If the gap grows from start to end, go back to the frame rate section; if every line is off by the same amount, go back to the fixed delay section.</p>
+
+    <p>See also: <a href="/guides/premiere-pro-srt-import-error/">Premiere Pro SRT import errors</a> covers the file faults that stop an import, and <a href="/guides/srt-vtt-ass/">SRT, VTT and ASS</a> explains which format each editor expects.</p>
+  </article>
+</Base>

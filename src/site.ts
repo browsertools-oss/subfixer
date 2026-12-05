@@ -235,6 +235,10 @@ export const PAGES: ToolPage[] = [
         q: 'Does this work for frame-based .sub (MicroDVD) files?',
         a: 'Yes. The frames are read at the frame rate you pick and the lines are re-timed at the new rate. Pick SRT in the Format list if you also want real timestamps.',
       },
+      {
+        q: 'My subtitles drift in Premiere or DaVinci Resolve. Is it the frame rate?',
+        a: 'If the gap grows as the film plays, it is a frame rate mismatch: the subtitles were timed for one rate and the video runs at another. If every line is off by the same amount from start to finish, it is a shift, and the shift tool is the one to use. Pick the rate the subtitles were made for and the rate of your video here, then compare the first and last minutes after you import the copy.',
+      },
       PRIVACY_FAQ,
     ],
     guide: '23976-vs-25-fps-subtitles',

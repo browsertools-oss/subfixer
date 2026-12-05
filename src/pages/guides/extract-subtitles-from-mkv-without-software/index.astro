@@ -19,7 +19,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
       <li>Text tracks hold plain SRT text, styled ASS or SSA text, or WebVTT. The extractor saves these as text.</li>
       <li>Picture tracks hold one image per subtitle line. They are usually PGS from Blu-ray discs, or VobSub from DVDs.</li>
     </ul>
-    <p>The track list on the extractor page uses plain labels: "Text (SRT)", "Styled text (ASS)", "WebVTT" and "Picture (PGS or VobSub)". If you see a picture track, skip to the section on picture tracks below.</p>
+    <p>The track list on the extractor page uses plain labels: "Text (SRT)", "Styled text (ASS)" and "WebVTT". A Blu-ray picture track shows as "Picture (PGS)" with a Save as .sup button, and a DVD picture track shows as "Picture (VobSub or DVB), not saved here". If you see a picture track, skip to the section on picture tracks below.</p>
 
     <h2>Forced, SDH and default tracks</h2>
     <p>MKV flags some tracks as <strong>default</strong> (the player turns it on automatically), <strong>forced</strong> (only lines for foreign language speech and on-screen signs), or <strong>SDH</strong> (subtitles for the deaf and hard of hearing, with speaker names and sounds like [door slams]). A forced track can look almost empty when you save it because it only holds the non-English lines. The extractor shows "(default)" and "(forced)" next to the track name. Pick the track that matches what you need: default or the language code for a full film, forced only if the film is mostly in one language with occasional foreign speech. For SDH tracks, see <a href="/remove-hearing-impaired-subtitles/">Remove sound notes and speaker names from subtitles</a> to strip the extra lines after you save the track.</p>
@@ -48,7 +48,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     </ul>
 
     <h2>Picture tracks: save as .sup, then read them</h2>
-    <p>PGS tracks are picture subtitles from Blu-ray. The extractor saves them as a .sup file with the Save as .sup button. Open that .sup file in <a href="/sup-to-srt/">SUP to SRT</a>, which reads the words with OCR in your browser. Check the letters afterwards; it can mix up l and I, or rn and m. DVD (VobSub) tracks are still not saved here; use mkvextract from the free MKVToolNix for those, then convert with SUP to SRT.</p>
+    <p>PGS tracks are picture subtitles from Blu-ray. The extractor saves them as a .sup file with the Save as .sup button. Open that .sup file in <a href="/sup-to-srt/">SUP to SRT</a>, which reads the words with OCR in your browser. Check the letters afterwards; it can mix up l and I, or rn and m. DVD (VobSub) tracks are not saved here, and SUP to SRT cannot read a VobSub file. You can pull one out with mkvextract from the free MKVToolNix, but you need a separate OCR tool for the .idx and .sub pair it writes.</p>
     <p>The <a href="/guides/sup-to-srt-guide/">SUP guide</a> goes through the conversion in more detail.</p>
 
     <h2>Got an MP4 instead?</h2>
@@ -62,7 +62,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <ul>
       <li>Saving the wrong track (Commentary, Forced, or the wrong language). Check the track list first.</li>
       <li>Forgetting to name the file with the language code. <code>Movie.eng.srt</code> works; <code>Movie.srt</code> may not.</li>
-      <li>Assuming a picture track is a text track. The extractor shows "Picture (PGS or VobSub)" for those.</li>
+      <li>Assuming a picture track is a text track. The extractor marks those "Picture (PGS)" or "Picture (VobSub or DVB)".</li>
       <li>Not checking timing after you save. A cut or re-encode can shift every line by the same amount.</li>
     </ul>
 

@@ -1,5 +1,5 @@
-- Everything through row 8 and backlog 1 to 4 is DONE on main. Row 5 is marked DONE now; its Plex section and Android FAQ were already in the code from the 12-05 morning run.
-- Rows 9 and 10 need the owner's not-indexed list (S7). Nothing else in the plan can run before row 11 on 12-10 morning.
-- Row 11 on 12-10 morning: one line per week target with the number, then the next backlog item.
-- Final state: 176 tests pass, 91 pages, links ok, thin pages 2 of 90. The 12-05 evening run stopped by the plan's stop rule, with one marker commit.
-- The checkout history is shallow (24c4f5f plus later commits), so plan hashes older than that do not resolve; check page content instead.
+- New plan for 12-06-2026 to 12-13-2026 is in ops/week-plan.md; specs in ops/week-specs.md (grep -n "^## S", Read only your section).
+- First run (Sun 12-06 evening) is row 1, S1: the five qa 57 fixes in the Resolve guide, the Premiere guide and the vtt-to-srt FAQ. One commit, then comment the hash on qa 57.
+- If row 1 is done early, take row 2 (S2): keep the words after a blank line inside a subtitle, with three tests. The exact patch is in the spec; the boss ran it on a copy and all 137 non-browser tests passed.
+- Row 3 (Final Cut Pro guide) needs row 2 DONE first; row 5 needs row 3.
+- Starting state: 176 tests pass, 91 pages, links ok, thin pages 2 of 90. qa 54 is fixed and waits for the foreman; leave it.

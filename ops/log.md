@@ -314,3 +314,9 @@
 - Final state: rows 1 to 8 and backlog 1 to 4 are DONE. Rows 9 and 10 need the owner's not-indexed list (S7); rows 11 to 14 wait for their dates. 176 tests pass, 91 pages, links ok, thin pages 2 of 90.
 - Choice: stopped here instead of inventing edits, per the plan guardrail that an idle run is fine and churn on unindexed pages earns nothing. No new pages, titles, redirects or dependencies.
 - Next: S7 when the owner's list arrives, row 11 target check on 12-10.
+
+12-06-2026 Weekly plan (boss, Opus), 12-06-2026 evening to 12-13-2026 morning, 14 runs, from the CEO's 12-05 direction:
+- Targets: qa 57's five fixes done and commented (12-07); a blank line inside a subtitle no longer drops words, 3 new tests, 179 pass (12-07); Final Cut Pro SRT import guide live, 92 pages (12-08); Jellyfin "in sync in VLC, out of sync in Jellyfin" section and two Final Cut FAQs live (12-09).
+- Top three items: (1) S2, reader bug found by running the code: text after a blank line inside an SRT subtitle is silently dropped and the checker reports nothing; patch tested on a copy outside the repo, 137 of 137 non-browser tests pass; (2) S3, Final Cut Pro guide, page one for "final cut pro srt import error" is only Apple Community threads and Apple's two-line validation note; (3) S4, Jellyfin sync section, page one for "jellyfin subtitles out of sync" is only Jellyfin forum threads.
+- Searches checked and dropped: Windows Media Player SRT (articles rank, player issue), iMovie SRT (no SRT import), CapCut SRT (vendor help ranks).
+- Visitor meter: report.mjs counts Cloudflare Web Analytics visits, but neither subfixer.app nor stayfile.app serves a Cloudflare beacon (live HTML checked 12-06; both load Umami). The 0 visitors since 11-20 is likely a measurement failure. Decision issue 58 opened for the owner. Roadmap unchanged. Money: $14.90 spent on SubFixer, $0 earned, about $7.80 a month going forward.

@@ -590,6 +590,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Does it check the problems the YouTube upload guide lists?', a: 'It flags numbers out of sequence and timestamps that use dots. The YouTube upload guide covers those checks in more detail.' },
       { q: 'Does the tool change my file on its own?', a: 'Nothing changes until you edit a line or press "Clean up", and the file you download is the one you fixed.' },
+      { q: 'Final Cut Pro says invalid characters. What does that mean?', a: 'Final Cut Pro rejects an SRT with two line breaks in a row inside a caption. The checker names that line as a blank line inside a subtitle. A copy you download from the SRT editor joins the words back into one subtitle.' },
       PRIVACY_FAQ,
     ],
   },

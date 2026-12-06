@@ -63,11 +63,11 @@ Targets:
 
 | Row | Run (Pacific) | Starts (UTC) | Items |
 |---|---|---|---|
-| 1 | Sun 12-06 evening | 12-07 02:17 | S1: qa 57. Resolve guide date, menu path and forum link, three wording fixes; VTT FAQ repeated sentence; Premiere header error sentence, drop the 25.6 and beta claims. One commit, comment the hash on qa 57. Done = 176 pass, 91 pages, links ok. |
-| 2 | Mon 12-07 morning | 12-07 14:17 | S2: src/lib/subs.ts joinStrayText in tidySrt and "Blank line inside a subtitle" in checkSrtRaw; 3 tests in test/core.test.ts; one clause in the srt-validator about list. Done = 179 pass, build links ok. One commit. |
-| 3 | Mon 12-07 evening | 12-08 02:17 | S3 (needs row 2): new guide /guides/final-cut-pro-srt-import/, phrase "final cut pro srt import error". GUIDES and SUMMARIES lines, links from the Premiere and Resolve guides. Done = 92 pages, in the sitemap, not thin. One commit. |
-| 4 | Tue 12-08 morning | 12-08 14:17 | S4: Jellyfin guide section "In sync in VLC, out of sync in Jellyfin", phrase "jellyfin subtitles out of sync"; one sentence in the Plex out of sync guide. One commit. |
-| 5 | Tue 12-08 evening | 12-09 02:17 | S5 (needs row 3): FAQ on fix-subtitle-timing for Final Cut overlaps, FAQ on srt-validator for Final Cut invalid characters. One commit each. |
+| 1 | Sun 12-06 evening | 12-07 02:17 | S1: qa 57. Resolve guide date, menu path and forum link, three wording fixes; VTT FAQ repeated sentence; Premiere header error sentence, drop the 25.6 and beta claims. One commit, comment the hash on qa 57. Done = 176 pass, 91 pages, links ok. DONE bf0f746 |
+| 2 | Mon 12-07 morning | 12-07 14:17 | S2: src/lib/subs.ts joinStrayText in tidySrt and "Blank line inside a subtitle" in checkSrtRaw; 3 tests in test/core.test.ts; one clause in the srt-validator about list. Done = 179 pass, build links ok. One commit. DONE 257addd |
+| 3 | Mon 12-07 evening | 12-08 02:17 | S3 (needs row 2): new guide /guides/final-cut-pro-srt-import/, phrase "final cut pro srt import error". GUIDES and SUMMARIES lines, links from the Premiere and Resolve guides. Done = 92 pages, in the sitemap, not thin. One commit. DONE 6f13fcc |
+| 4 | Tue 12-08 morning | 12-08 14:17 | S4: Jellyfin guide section "In sync in VLC, out of sync in Jellyfin", phrase "jellyfin subtitles out of sync"; one sentence in the Plex out of sync guide. One commit. DONE 1abbff5 |
+| 5 | Tue 12-08 evening | 12-09 02:17 | S5 (needs row 3): FAQ on fix-subtitle-timing for Final Cut overlaps, FAQ on srt-validator for Final Cut invalid characters. One commit each. DONE f632b1a |
 | 6 | Wed 12-09 morning | 12-09 14:17 | S6 if the owner's not-indexed list has arrived, else one log line and stop. |
 | 7 | Wed 12-09 evening | 12-10 02:17 | S6, else stop. |
 | 8 | Thu 12-10 morning | 12-10 14:17 | In ops/log.md one line per target, hit or not, with the number: qa 57 comment hash, `npm test` count, page count, `grep -c "Final Cut" src/site.ts`, `grep -c "In sync in VLC" src/pages/guides/jellyfin-subtitles-fix/index.astro`. Then stop. |

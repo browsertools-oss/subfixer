@@ -1,5 +1,5 @@
-- New plan for 12-06-2026 to 12-13-2026 is in ops/week-plan.md; specs in ops/week-specs.md (grep -n "^## S", Read only your section).
-- First run (Sun 12-06 evening) is row 1, S1: the five qa 57 fixes in the Resolve guide, the Premiere guide and the vtt-to-srt FAQ. One commit, then comment the hash on qa 57.
-- If row 1 is done early, take row 2 (S2): keep the words after a blank line inside a subtitle, with three tests. The exact patch is in the spec; the boss ran it on a copy and all 137 non-browser tests passed.
-- Row 3 (Final Cut Pro guide) needs row 2 DONE first; row 5 needs row 3.
-- Starting state: 176 tests pass, 91 pages, links ok, thin pages 2 of 90. qa 54 is fixed and waits for the foreman; leave it.
+- Rows 1 to 5 are DONE. All five week targets are already met: qa 57 commented in bf0f746, 179 tests pass, 92 pages, the Final Cut guide is live, and the Jellyfin sync section is live.
+- Rows 6 and 7 wait for the owner's not-indexed list (hq issue 7). Check it on 12-09; if it has not arrived, log one line and stop.
+- Row 8 on 12-10: record the five target numbers in ops/log.md, then stop.
+- Rows 9 to 14: fix any open qa issues, otherwise stop. No more edits to unindexed pages.
+- Backlog 1 waits on decision issue 58 (owner reply on the visitor meter); check it first each run.

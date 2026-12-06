@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 const title = 'Jellyfin subtitles: wrong letters, missing or out of sync';
-const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-11-21', author: { '@type': 'Organization', name: 'SubFixer' } }];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-11-21', dateModified: '2026-12-06', author: { '@type': 'Organization', name: 'SubFixer' } }];
 ---
 <Base title={`${title} | SubFixer`} description="Jellyfin shows wrong letters, misses a subtitle or runs it out of sync? Save the file as UTF-8, name it to match, then shift the timing." path="/guides/jellyfin-subtitles-fix/" jsonld={jsonld} ogType="article">
   <article class="guide">
@@ -40,6 +40,11 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>The web player has a subtitle offset for text subtitles such as SRT and VTT. The offset is set per client, and it is not saved in the file. Another phone, another TV app or another user on the same server still sees the original timing.</p>
     <p>For a permanent fix, shift the file. Use the <a href="/shift-subtitle-timing/">shift subtitle timing</a> tool to move the whole file by a set amount. If you are not sure whether the gap is a fixed offset or a frame-rate drift, the <a href="/guides/subtitles-out-of-sync/">out of sync guide</a> explains how to tell. Save the corrected file under the same name, put it next to the video, and refresh the item. Every device then plays the corrected timing.</p>
     <p>The same idea applies on Plex, where the offset is also per app. The <a href="/guides/plex-subtitles-out-of-sync/">Plex guide</a> walks through the file-first fix.</p>
+
+    <h2>In sync in VLC, out of sync in Jellyfin</h2>
+    <p>Start with the same file in VLC. If it plays in sync there, the file is fine, and shifting it will not help. The problem is in playback. Users report the drift when the server transcodes the video; a <a href="https://forum.jellyfin.org/t-solved-subtitles-out-of-sync-srt-file-ok-on-plex-vlc">forum thread about an SRT that was fine on Plex and VLC</a> describes the same file running late in Jellyfin. Check the playback info during play to see whether Jellyfin reports Direct Play or transcoding. If it is transcoding, try a client that can play the video directly, or turn on the server option "Always burn in subtitle when transcoding".</p>
+    <p>Others report the subtitles going off only after seeking or resuming playback. If that is when it happens, restart from the beginning and check again. If the subtitle is ASS, an SRT copy made with <a href="/ass-to-srt/">ASS to SRT</a> is read by more clients and may stop the server from transcoding just for the subtitles.</p>
+    <p>If the same file is also off in VLC, the file is the problem. A fixed gap goes to the <a href="/shift-subtitle-timing/">shift tool</a>, and a gap that grows goes to <a href="/change-subtitle-frame-rate/">the frame rate tool</a>.</p>
 
     <h2>Picture subtitles cannot be offset</h2>
     <p>Picture-based subtitles, such as PGS tracks from Blu-ray rips, have no text to move, and the player offset does not apply to them. If a picture track is out of sync, the only way to fix it is to turn it into text first. The <a href="/sup-to-srt/">SUP to SRT</a> tool reads a .sup file and writes an SRT file that you can shift and name like any other. The <a href="/guides/sup-to-srt-guide/">SUP to SRT guide</a> covers how to get the .sup out of an MKV file first. Text subtitle tracks do not need any install: the <a href="/extract-subtitles-from-mkv/">MKV subtitle extractor</a> saves them as SRT, WebVTT or ASS in your browser.</p>

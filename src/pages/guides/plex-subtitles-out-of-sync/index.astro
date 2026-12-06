@@ -25,6 +25,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline
       <li>Right at the start and drifting further off as the video plays: a frame-rate mismatch, usually 25 fps subtitles on 23.976 fps video.</li>
       <li>Fine until one scene, then off by a fixed amount from there on: the two copies of the video were cut differently at that point.</li>
     </ul>
+    <p>If the same file plays in sync in VLC, the file is fine and the problem is in playback; the <a href="/guides/jellyfin-subtitles-fix/">Jellyfin guide</a> covers the same case on a media server.</p>
 
     <h2>Fix the .srt file</h2>
     <p>Open the subtitle file on the <a href="/shift-subtitle-timing/">shift timing</a> page if you have a constant offset. Play the video to the first spoken line, note the time it is said, and compare it with that line's time in the preview. Pick "Too early" or "Too late" to say which way the subtitles need to move, and enter the difference.</p>

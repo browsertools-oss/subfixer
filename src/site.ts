@@ -887,6 +887,7 @@ export const PAGES: ToolPage[] = [
       { q: 'Does it move when lines appear?', a: 'No. Start times stay where they are. Only the end of each line moves, so a line never starts sooner or later than it did.' },
       { q: 'What is a frame gap for?', a: 'When one line ends on the exact frame the next begins, some players blink or merge them. A gap of two frames, about 83 milliseconds, keeps each line clear.' },
       { q: 'Why did a line not get longer?', a: 'It only grows into empty time. If the next line starts right after it, there is no room, and the line keeps its length.' },
+      { q: 'Final Cut Pro says my captions overlap. Will this fix it?', a: 'Yes. With Fix lines that overlap ticked, which is the default, each line ends before the next one starts, with a small gap. Download the copy and import it again; the overlap warnings should be gone.' },
       PRIVACY_FAQ,
     ],
   },

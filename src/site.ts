@@ -336,7 +336,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Does the converter keep the times?', a: 'The times stay the same, and only the dot before the milliseconds becomes a comma. The guide on VLC not showing subtitles uses this converter when a file with an .srt name is really WebVTT.' },
       { q: 'What if a file with an .srt name starts with WEBVTT?', a: 'The converter reads the content, not the name, so a file with an .srt name converts the same way. The guide on Plex not finding your SRT explains how to check which format a file really is.' },
-      { q: 'What happens to positions and colour tags from the VTT?', a: 'The cue settings after the times, such as align:start or position:10%, are dropped, and so is every tag except italic, bold and underline; the words inside the dropped tags stay. Italic, bold and underline tags are kept. Short times such as 00:01.000 are read as one second.' },
+      { q: 'What happens to positions and colour tags from the VTT?', a: 'The cue settings after the times, such as align:start or position:10%, are dropped, and so is every tag except italic, bold and underline; the words inside the dropped tags stay. Short times such as 00:01.000 are read as one second.' },
       PRIVACY_FAQ,
     ],
   },

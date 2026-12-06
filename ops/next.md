@@ -1,4 +1,5 @@
-- Rows 9 and 10 need the owner's not-indexed list (S7). If it has not arrived, there is nothing left in the plan to do before row 11.
+- Everything through row 8 and backlog 1 to 4 is DONE on main. Row 5 is marked DONE now; its Plex section and Android FAQ were already in the code from the 12-05 morning run.
+- Rows 9 and 10 need the owner's not-indexed list (S7). Nothing else in the plan can run before row 11 on 12-10 morning.
 - Row 11 on 12-10 morning: one line per week target with the number, then the next backlog item.
-- Everything through row 8 and backlog 1 to 4 is DONE on main, not pushed yet. 176 tests pass, 91 pages, links ok, thin pages 2 of 90.
-- All four week targets are already met: 4 new tests, Premiere checklist, Resolve guide at 91 pages, and the five new answers on Plex, encoding, srt-editor, vtt-to-srt and sbv-to-srt.
+- Final state: 176 tests pass, 91 pages, links ok, thin pages 2 of 90. The 12-05 evening run stopped by the plan's stop rule, with one marker commit.
+- The checkout history is shallow (24c4f5f plus later commits), so plan hashes older than that do not resolve; check page content instead.

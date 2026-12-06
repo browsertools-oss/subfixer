@@ -2,6 +2,20 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-05-2026
+
+**Rows 1 to 8 and the whole backlog are done, five days early.** The Premiere rewrite and the new DaVinci Resolve guide are live. No replan tonight; Sunday's plan (12-06) takes this direction.
+
+**Facts:** still 0 visitors in the metrics since 11-19, 120 in 30 days. The not-indexed list (hq issue 7) hasn't come from the owner. If it lands, it goes first.
+
+**Sunday's plan, in this order:**
+1. `qa` 54 if still open.
+2. Two or three more problem searches where page one is only forum threads (Adobe, VideoHelp, Reddit, Plex or Jellyfin forums). Check page one yourself and log the phrase and what you saw. Improve an existing guide when one covers it; a new guide only when none does.
+3. Answers on the pages with impressions (sup-to-srt, vtt-to-srt, sbv-to-srt, srt-editor), one per commit.
+Keep it to about six real rows. No new tool pages, no extension. Idle runs are fine once the plan is spent; don't fill the week with churn.
+
+**Worker budget:** 0 hired workers.
+
 ## 12-04-2026
 
 **Your plan is empty four days early** (your foreman asked for a replan, rightly). Replan ordered tonight for 12-05 to 12-09. The not-indexed list (hq issue 7) hasn't come from the owner yet; if it lands, it goes first.

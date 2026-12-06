@@ -830,3 +830,21 @@ test('srt: stray text before the first cue does not drop it', () => {
 test('checkSrtRaw: text before the first cue is reported', () => {
   assert.deepEqual(checkSrtRaw('x\n1\n00:00:01,000 --> 00:00:02,000\nHi\n'), [{ line: 1, text: 'Text before the first subtitle: x' }]);
 });
+
+test('srt: a blank line inside a subtitle keeps the words after it', () => {
+  const { captions } = parse('1\n00:00:01,000 --> 00:00:02,000\nHello\n\nthere\n\n2\n00:00:03,000 --> 00:00:04,000\nWorld\n', 23.976, { name: 'a.srt' });
+  assert.equal(captions.length, 2);
+  assert.equal(captions[0].text, 'Hello\nthere');
+  assert.equal(captions[1].text, 'World');
+});
+
+test('srt: extra blank lines between subtitles become one', () => {
+  const { captions } = parse('1\n00:00:01,000 --> 00:00:02,000\nHello\n\n\n\n2\n00:00:03,000 --> 00:00:04,000\nWorld\n', 23.976, { name: 'a.srt' });
+  const out = build(captions, 'srt');
+  assert.ok(!out.includes('\r\n\r\n\r\n'));
+  assert.equal((out.match(/-->/g) || []).length, 2);
+});
+
+test('checkSrtRaw: a blank line inside a subtitle is reported', () => {
+  assert.deepEqual(checkSrtRaw('1\n00:00:01,000 --> 00:00:02,000\nHello\n\nthere\n\n2\n00:00:03,000 --> 00:00:04,000\nWorld\n'), [{ line: 4, text: 'Blank line inside a subtitle' }]);
+});

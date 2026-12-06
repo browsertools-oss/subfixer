@@ -581,7 +581,7 @@ export const PAGES: ToolPage[] = [
     about: {
       h2: 'What the check looks at',
       p: [
-        'The check reads the file as text before anything is fixed, so it can name problems a normal player hides. It reports numbering that skips or repeats, timestamps that use dots or drop the line number, blocks with no readable timing line, and text before the first subtitle.',
+        'The check reads the file as text before anything is fixed, so it can name problems a normal player hides. It reports numbering that skips or repeats, timestamps that use dots or drop the line number, blocks with no readable timing line, text before the first subtitle, and a blank line inside a subtitle.',
         'On the parsed cues it reports empty text, an end before the start, a zero length line, a line under half a second, lines that overlap and cues out of order.',
         'Nothing is rewritten while you read the list. Edits happen in the editor, and Clean up fixes overlaps in one pass; the file you download is the one you fixed. For a file a video editor rejects, the <a href="/guides/premiere-pro-srt-import-error/">Premiere import guide</a> covers the checks that app makes.',
       ],

@@ -136,7 +136,24 @@ const FIRST_CUE = /^\d+[ \t]*\r?\n[ \t]*\d{1,2}:\d{1,2}:\d{1,2}/m;
 function tidySrt(t: string): string {
   const s = t.replace(/(\d{1,2}:\d{1,2}:\d{1,2}[.,])(\d{1,2})(?!\d)/g, (_m, a, f) => a + f.padEnd(3, '0'));
   const i = s.search(FIRST_CUE);
-  return i > 0 ? s.slice(i) : s;
+  return joinStrayText(i > 0 ? s.slice(i) : s);
+}
+
+const CUE_START = (lines: string[], i: number) => /^\d+$/.test(lines[i].trim()) && /^\s*\d{1,2}:\d{1,2}:\d{1,2}/.test(lines[i + 1] ?? '');
+const TIME_LINE = /\d+:\d+:\d+[,.:]\d+\s*-+>\s*\d+:\d+:\d+[,.:]\d+/;
+
+/** A blank line inside a subtitle ends it early, and the words after it are lost. Join them back to the subtitle above. */
+function joinStrayText(t: string): string {
+  const lines = t.split(/\r?\n/);
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (l.trim() && i > 0 && !lines[i - 1].trim() && !CUE_START(lines, i) && !TIME_LINE.test(l)) {
+      while (out.length && !out[out.length - 1].trim()) out.pop();
+    }
+    out.push(l);
+  }
+  return out.join('\n');
 }
 
 export function parse(raw: string, fps = 23.976, o: ParseOptions = {}): Doc {
@@ -470,6 +487,8 @@ export function checkSrtRaw(raw: string): { line: number; text: string }[] {
     } else if (loose.test(l)) {
       out.push({ line: i + 1, text: 'Line number missing before this timestamp' });
       expect++;
+    } else {
+      out.push({ line: i, text: 'Blank line inside a subtitle' });
     }
   }
   return out;

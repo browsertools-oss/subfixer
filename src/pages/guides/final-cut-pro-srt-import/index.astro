@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+const title = 'Final Cut Pro SRT import errors and how to fix them';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: '2026-12-06', author: { '@type': 'Organization', name: 'SubFixer' } }];
+---
+<Base title={`${title} | SubFixer`} description="Final Cut Pro flags invalid characters or overlaps in your SRT, or imports only part of it? Find the cause in the file and fix it free in your browser." path="/guides/final-cut-pro-srt-import/" jsonld={jsonld} ogType="article">
+  <article class="guide">
+    <h1>{title}</h1>
+    <p class="lede">Final Cut Pro checks every caption in an SRT as it imports the file. A caption that fails a check turns red in the caption lane, and the report can be short. On its own the message rarely says which line to change. Almost every failure starts in the file, and most of them are quick to fix in a browser.</p>
+
+    <h2>How Final Cut Pro checks an SRT</h2>
+    <p>Import the file with File &gt; Import &gt; Captions. Apple's user guide says the file must be a valid CEA-608, iTT or SRT caption file, so an SRT with the wrong contents is checked before it reaches the timeline. Apple's note <a href="https://support.apple.com/en-us/101629">About Final Cut Pro caption validation</a> names two warnings for SRT files: overlap errors and invalid characters.</p>
+    <p>An overlap error means two captions are on screen at the same time. An invalid characters error means the file has something the SRT format does not allow, and the most common cause is a line break in the wrong place. A caption that fails turns red in the caption lane. Open the Captions inspector to see its Validation section, which names the warning for the selected caption.</p>
+
+    <h2>Invalid characters: an extra blank line</h2>
+    <p>Apple's note gives one reason for this warning: SRT captions can't have multiple adjacent line breaks. That means a blank line in the middle of a caption, or two blank lines in a row between captions. A line break typed twice in a text editor is enough, and so is text pasted in from a transcript that already had blank lines. The words after the extra break can be lost when a program reads the file, so the caption that finally imports may be missing text as well as failing the check.</p>
+    <p>Open the file in the <a href="/srt-validator/">SRT checker</a>. It reports a blank line inside a subtitle and gives the line number, and it also reports text before the first subtitle. Then open the file in the <a href="/srt-editor/">SRT editor</a> and download a copy. The editor joins the stray words back to the caption above them and writes one blank line between captions, which is the form Final Cut expects.</p>
+
+    <h2>Overlap errors</h2>
+    <p>An overlap error appears when two captions are on screen at the same time. Sometimes it is one pair in a long file, and sometimes the whole file drifts into the next caption. Final Cut has Edit &gt; Captions &gt; Resolve Overlaps, and it is worth trying on a pair or two that you can see in the timeline.</p>
+    <p>For a whole file, the <a href="/fix-subtitle-timing/">timing fixer</a> is faster. It has "Fix lines that overlap" ticked by default, and the copy it writes ends each line before the next one starts, with a small gap between them. Import that copy and the overlap warnings should be gone. Keep the original file until you have checked the new one.</p>
+
+    <h2>Only part of the file imports</h2>
+    <p>Users report imports that stop partway. One report describes only the first two minutes arriving from a longer file, and another describes about two and a half hours arriving from a four hour file. A partial import is not random. The import stops at the first caption it cannot read, so the captions before it arrive and the rest do not.</p>
+    <p>Open the file in the <a href="/srt-validator/">SRT checker</a> and find the caption after the last one that imported. The checker names a missing number, an unreadable time, a blank line inside a subtitle, and text before the first subtitle, with the file line for each. One user traced a partial import to a caption shorter than 2 milliseconds, which is too short to keep. The timing fixer's "Shortest time on screen" setting lengthens very short lines, including one that has almost no length.</p>
+
+    <h2>Accents show as strange letters</h2>
+    <p>Accented letters that appear as pairs of odd characters were saved in an old code page instead of UTF-8. Re-save the file with the <a href="/fix-subtitle-encoding/">encoding fixer</a>, which shows the likely readings and saves UTF-8 by default, then import the new copy. If the file already looks right in a text editor and the letters are still wrong, the <a href="/guides/subtitles-weird-characters/">wrong characters guide</a> covers the cases where the font or the player is the problem.</p>
+
+    <h2>The captions are early or late</h2>
+    <p>If every caption is early or late by the same amount, the whole file is offset from the video. Use the <a href="/shift-subtitle-timing/">shift tool</a> with the amount you measured. If the gap starts small and grows as the video plays, the file was timed for a different frame rate, and <a href="/change-subtitle-frame-rate/">change the frame rate</a> rescales every time for the video's rate.</p>
+
+    <h2>A quick check after import</h2>
+    <p>After the import, look along the caption lane for red captions, because a clean import has none. Play the first minute and check that the first caption appears as the speaker starts, then jump to the last few minutes and check again. If both points line up, the file will usually line up in between.</p>
+
+    <p>See also: the <a href="/guides/premiere-pro-srt-import-error/">Premiere Pro SRT import guide</a> covers the file faults that stop an import in Premiere, and the <a href="/guides/davinci-resolve-srt-import/">DaVinci Resolve SRT import guide</a> covers the same faults in Resolve plus the one hour timeline offset.</p>
+  </article>
+</Base>

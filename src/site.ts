@@ -40,6 +40,7 @@ export const GUIDES = [
   { slug: 'dual-language-subtitles', topic: 'file', title: 'How to show two subtitle languages at once' },
   { slug: 'premiere-pro-srt-import-error', topic: 'editing', title: 'Premiere Pro SRT generic error or header error: the fix' },
   { slug: 'davinci-resolve-srt-import', topic: 'editing', title: 'DaVinci Resolve SRT import problems and how to fix them' },
+  { slug: 'final-cut-pro-srt-import', topic: 'editing', title: 'Final Cut Pro SRT import errors and how to fix them' },
   { slug: 'youtube-subtitle-upload-error', topic: 'editing', title: "YouTube won't accept your subtitle file: the fixes" },
   { slug: 'jellyfin-subtitles-fix', topic: 'players', title: 'Jellyfin subtitles: wrong letters, missing or out of sync' },
   { slug: 'subtitles-too-fast', topic: 'file', title: 'Subtitles too fast to read? Check the reading speed' },

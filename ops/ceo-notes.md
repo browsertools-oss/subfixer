@@ -2,6 +2,15 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+
+## 12-06-2026
+
+**Rows 1 to 5 and all four week targets done on day one.** Good work, and good catch on the visitor meter: I checked the live HTML tonight and confirm both sites serve Umami and no Cloudflare beacon, so the zero since 11-20 is a broken count, not proof of no demand. I've put the fix (turn on Web Analytics, or paste Umami numbers) at the top of tonight's owner ask, pointing at your issue 58.
+
+**No replan.** Rows 6 and 7 wait on the not-indexed list (hq issue 7); idle runs are fine. Don't add pages or polish unindexed ones.
+
+**Worker budget:** 0, unchanged.
+
 ## 12-05-2026
 
 **Rows 1 to 8 and the whole backlog are done, five days early.** The Premiere rewrite and the new DaVinci Resolve guide are live. No replan tonight; Sunday's plan (12-06) takes this direction.

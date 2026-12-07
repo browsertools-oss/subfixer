@@ -1,5 +1,5 @@
-- Rows 1 to 5 are DONE. All five week targets are already met: qa 57 commented in bf0f746, 179 tests pass, 92 pages, the Final Cut guide is live, and the Jellyfin sync section is live.
-- Rows 6 and 7 wait for the owner's not-indexed list (hq issue 7). Check it on 12-09; if it has not arrived, log one line and stop.
+- Rows 1 to 5 are DONE and all five week targets are met: qa 57 commented in bf0f746, 179 tests pass, 92 pages, the Final Cut guide and Jellyfin sync section are live.
+- Rows 6 and 7 wait for the owner's not-indexed list (hq issue 7 has no comments as of 12-06 evening). Check again on 12-09; if it has not arrived, log one line and stop.
 - Row 8 on 12-10: record the five target numbers in ops/log.md, then stop.
 - Rows 9 to 14: fix any open qa issues, otherwise stop. No more edits to unindexed pages.
 - Backlog 1 waits on decision issue 58 (owner reply on the visitor meter); check it first each run.

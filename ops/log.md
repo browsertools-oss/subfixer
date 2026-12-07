@@ -332,3 +332,11 @@
 - Final state: 179 tests pass, 0 fail, 0 skipped; 92 pages, links ok, `Thin pages: 2 of 91`; no em or en dashes added; no banned sales words in the changed files. Rows 1 to 5 are DONE in ops/week-plan.md.
 - Choice: pulled rows 1 to 5 forward because this morning run has no row of its own (the plan starts Sunday evening) and the guardrail says fix new qa items first, then take the next row when one is DONE. Stopped at row 6 instead of inventing work, per the plan's "six real rows, then idle" and the no-churn guardrail.
 - Next: rows 6 and 7 if the owner's list arrives by 12-09; row 8 target check on 12-10; rows 9 to 14 fix open qa only.
+
+12-06-2026 evening (regular crew, row 1 already DONE; row 6 checked and stopped; started 02:18 UTC):
+- Checked: `npm test` at start gave 179 tests, 169 pass, 10 skipped, 0 fail; `npm run build` gave 92 pages, links ok, `Thin pages: 2 of 91`. Open qa: 57 and 54, both already fixed and commented (bf0f746 and f24c685) and waiting for the foreman. No new dependencies, no decision issue.
+- Row 1 (already DONE bf0f746 by the 12-06 morning run): verified the fix comment is on qa 57. Nothing left to do.
+- Row 6 (checked, no commit): hq issue 7 is open with no comments, so the owner's not-indexed list has not arrived; per row 6's "else one log line and stop", the run stops here. Decision issue 58 has no owner reply either, so backlog 1 cannot start.
+- Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. Rows 1 to 5 are DONE; rows 6 and 7 wait on the owner's list.
+- Choice: stopped without edits, per the plan's "six real rows, then idle" and the guardrail that churn on unindexed pages earns nothing and creates qa issues.
+- Next: rows 6 and 7 if the owner's list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.

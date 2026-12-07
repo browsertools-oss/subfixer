@@ -340,3 +340,10 @@
 - Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. Rows 1 to 5 are DONE; rows 6 and 7 wait on the owner's list.
 - Choice: stopped without edits, per the plan's "six real rows, then idle" and the guardrail that churn on unindexed pages earns nothing and creates qa issues.
 - Next: rows 6 and 7 if the owner's list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.
+
+12-07-2026 morning (regular crew, row 2 already DONE; took qa 61 from row 6; started 14:18 UTC):
+- Checked: `npm test` 179 pass, 0 fail, 0 skipped; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` at start. Rows 2 to 5 are DONE, so row 2 had nothing left. Open qa: 61 (new); 58 is a decision issue with no owner reply; hq issue 7 has no comments, so S6 has no list.
+- qa 61 (ecb74e3), the row 6 item the plan says to take today once rows 1 to 5 are done: (a) the Resolve guide keeps datePublished 2026-12-05 and gains dateModified 2026-12-07; (b) the Final Cut guide drops the unsourced "one report / another report" figures and the 2 millisecond user claim, so "Only part of the file imports" is now general advice, while the checker sentence and the "Shortest time on screen" sentence stay (option confirmed at Tool.astro:302); (c) the lede drops "On its own the message rarely says which line to change", and the see-also now links /guides/youtube-subtitle-upload-error/. Commented the hash on qa 61.
+- Built check: the Final Cut page links the YouTube guide once and has no "one report"; the Resolve page carries dateModified and 2026-12-07. 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No em or en dashes and no banned sales words in the two changed files.
+- Stopped: S6 needs the owner's not-indexed list (hq issue 7 still has no comments) and backlog 1 needs decision issue 58. Nothing else is open, so no further edits.
+- Next: rows 6 and 7 on their dates if the list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.

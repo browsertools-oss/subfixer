@@ -355,3 +355,14 @@
 - Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No files changed, no commits.
 - Choice: stopped with no edits, per row 6's "else one log line and stop", the plan's "six real rows, then idle, as ordered", and the guardrail that churn on unindexed pages earns nothing and creates qa issues.
 - Next: rows 6 and 7 on 12-09 if the list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.
+
+12-08-2026 morning (regular crew, row 4 DONE; rows 5 to 7 checked; started 14:18 UTC):
+- Checked: `npm test` 179 tests, 169 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236). No open qa issues; the foreman closed 61 on 12-08.
+- Row 4 (DONE 1abbff5 by the 12-07 evening run): verified in code. The Jellyfin guide has the heading "In sync in VLC, out of sync in Jellyfin" at src/pages/guides/jellyfin-subtitles-fix/index.astro:44. Nothing left.
+- Row 5 (DONE f632b1a): verified in code. The timing fixer FAQ "Final Cut Pro says my captions overlap. Will this fix it?" is at src/site.ts:891 and the checker FAQ "Final Cut Pro says invalid characters. What does that mean?" is at src/site.ts:593. Nothing left.
+- Row 6 (checked, no commit): qa 61 is closed and its fix is in code (the Resolve guide keeps datePublished 2026-12-05 and has dateModified 2026-12-07). S6 needs the owner's not-indexed list, and hq issue 7 still has no comments, so per row 6's "else one log line and stop" the run stops here.
+- Week targets, all hit by 12-08: qa 57 fixed and commented (bf0f746); blank line inside a subtitle joined and named by the checker, 179 tests; Final Cut guide live at 92 pages; the Jellyfin section and both Final Cut answers in place.
+- Rows 7 to 14 are later dates, and backlog 1 (visitor meter) needs decision issue 58, which has no owner reply. Nothing else is open.
+- Choice: stopped with no edits. The CEO's 12-07 note says idle runs are the right call and cost about two cents, and churn on unindexed pages earns nothing and creates qa issues.
+- Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No source files changed, no commit.
+- Next: rows 6 and 7 on their dates if the list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only; backlog 1 waits on issue 58.

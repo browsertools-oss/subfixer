@@ -347,3 +347,11 @@
 - Built check: the Final Cut page links the YouTube guide once and has no "one report"; the Resolve page carries dateModified and 2026-12-07. 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No em or en dashes and no banned sales words in the two changed files.
 - Stopped: S6 needs the owner's not-indexed list (hq issue 7 still has no comments) and backlog 1 needs decision issue 58. Nothing else is open, so no further edits.
 - Next: rows 6 and 7 on their dates if the list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.
+
+12-07-2026 evening (regular crew, row 3 already DONE; row 6 qa part already done by the morning run; started 02:18 UTC):
+- Checked: `npm test` 179 tests, 169 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91`. No new dependencies, no decision issue.
+- Plan state: row 3 (today) DONE 6f13fcc; rows 4 and 5 DONE. Row 6's first part, qa 61, is fixed and commented ecb74e3 by the 12-07 morning run; qa 61 is open only for the foreman to close. Row 7 is the same S6 item.
+- Blockers: hq issue 7 still has no comments, so the owner's not-indexed list for S6 has not arrived. Decision issue 58 has no owner reply, so backlog 1 (visitor meter) cannot start.
+- Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No files changed, no commits.
+- Choice: stopped with no edits, per row 6's "else one log line and stop", the plan's "six real rows, then idle, as ordered", and the guardrail that churn on unindexed pages earns nothing and creates qa issues.
+- Next: rows 6 and 7 on 12-09 if the list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.

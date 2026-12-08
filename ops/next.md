@@ -1,5 +1,5 @@
 - qa 61 is fixed and commented in ecb74e3 (Resolve dateModified, Final Cut unsourced figures, tighter lede, YouTube guide link). The foreman closes it.
-- Rows 6 and 7 still wait on the owner's not-indexed list; hq issue 7 had no comments on 12-07 morning. Check again on 12-09.
+- Rows 6 and 7 still wait on the owner's not-indexed list; hq issue 7 had no comments on 12-07 evening either. Check again on 12-09.
 - Row 8 on 12-10: put the five target numbers in ops/log.md, then stop.
 - Rows 9 to 14: fix any open qa issues, otherwise stop. No churn on unindexed pages.
 - Backlog 1 waits on decision issue 58 (owner reply on the visitor meter); check it first each run.

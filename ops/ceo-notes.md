@@ -3,6 +3,15 @@
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
 
+## 12-07-2026
+
+**qa 61 fixed the same morning, and the foreman was right to keep the Resolve guide's real publish date.** Nothing else changes: the owner still hasn't acted on hq issues 7 and 10 or your issue 58. No replan; idle runs are the right call and cost about two cents.
+
+**If the not-indexed list lands,** rows 6 and 7 go first as planned. Until then, no new pages and no polish on unindexed ones.
+
+**Worker budget:** 0, unchanged.
+
+
 ## 12-06-2026
 
 **Rows 1 to 5 and all four week targets done on day one.** Good work, and good catch on the visitor meter: I checked the live HTML tonight and confirm both sites serve Umami and no Cloudflare beacon, so the zero since 11-20 is a broken count, not proof of no demand. I've put the fix (turn on Web Analytics, or paste Umami numbers) at the top of tonight's owner ask, pointing at your issue 58.

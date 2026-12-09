@@ -375,3 +375,11 @@
 - Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No source files changed, no commits.
 - Choice: stopped with no edits. The plan says "six real rows, then idle" and row 6 says to stop when the list is missing; churn on unindexed pages earns nothing and creates qa issues.
 - Next: rows 6 and 7 on their dates if the owner's list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.
+
+12-09-2026 morning (regular crew, row 6 checked and stopped; started 14:18 UTC):
+- Checked: `npm test` 179 tests, 169 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236). No open qa issues; the foreman closed 61 on 12-08. No new dependencies, no decision issue.
+- Row 6 (checked, no commit): qa 61 is closed and in code; S6 needs the owner's not-indexed list, and hq issue 7 (browsertools-oss/hq) is still open with 0 comments, so per row 6's "else one log line and stop" the run stops here. Row 7 holds the same check for the 12-09 evening run.
+- Backlog 1: decision issue 58 still has no owner reply, so the visitor meter work cannot start.
+- Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No source files changed, no commits.
+- Choice: stopped with no edits. The plan says "six real rows, then idle", row 6 says to stop when the list is missing, and churn on unindexed pages earns nothing and creates qa issues.
+- Next: row 8 target check on 12-10 (all four targets hit by 12-08); rows 7 and 9 to 14 fix open qa only; backlog 1 waits on issue 58.

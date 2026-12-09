@@ -1,4 +1,4 @@
-- Rows 6 and 7 wait on the owner's not-indexed list. hq issue 7 still had no comments on 12-09; check it first in the next run.
-- Row 8 runs on 12-10: put the target numbers in ops/log.md, then stop. All four targets were hit by 12-08.
+- Row 8 runs on 12-10: put one line per target in ops/log.md, then stop. All four targets were hit by 12-08.
+- Row 6 is done for the morning; row 7 (12-09 evening) checks hq issue 7 again for the owner's not-indexed list.
 - Rows 9 to 14: fix any open qa issues, otherwise stop. No churn on unindexed pages.
 - Backlog 1 still waits on decision issue 58 (owner reply on the visitor meter); check it each run.

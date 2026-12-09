@@ -366,3 +366,12 @@
 - Choice: stopped with no edits. The CEO's 12-07 note says idle runs are the right call and cost about two cents, and churn on unindexed pages earns nothing and creates qa issues.
 - Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No source files changed, no commit.
 - Next: rows 6 and 7 on their dates if the list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only; backlog 1 waits on issue 58.
+
+12-08-2026 evening (regular crew, row 5 already DONE; row 6 checked and stopped; started 02:18 UTC):
+- Checked: `npm test` 179 tests, 169 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236). No open qa issues (the foreman closed 61 on 12-08). No new dependencies, no decision issue.
+- Row 5 (DONE f632b1a by the 12-08 morning run): verified in code. The timing fixer FAQ "Final Cut Pro says my captions overlap. Will this fix it?" is at src/site.ts:891 and the checker FAQ "Final Cut Pro says invalid characters. What does that mean?" is at src/site.ts:593. Nothing left.
+- Row 6 (checked, no commit): qa 61 is closed and its fix is in code (the Resolve guide keeps datePublished 2026-12-05 and has dateModified 2026-12-07). S6 needs the owner's not-indexed list, and hq issue 7 still has no comments (checked at 02:20 UTC), so per row 6's "else one log line and stop" the run stops here. Row 7 holds the same item for the 12-09 evening run and will check again.
+- Backlog 1: decision issue 58 has no owner reply, so the visitor meter work cannot start.
+- Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No source files changed, no commits.
+- Choice: stopped with no edits. The plan says "six real rows, then idle" and row 6 says to stop when the list is missing; churn on unindexed pages earns nothing and creates qa issues.
+- Next: rows 6 and 7 on their dates if the owner's list arrives; row 8 target check on 12-10; rows 9 to 14 fix open qa only.

@@ -108,6 +108,11 @@ test('25 -> 23.976 stretches', () => {
   assert.equal(c[2].start, 5214);
 });
 
+test('25 to 23.976 moves a line at one hour to 1:02:33.750', () => {
+  const c = retime([{ start: 3600000, end: 3602000, text: 'x' }], fpsFn(25, 24000 / 1001));
+  assert.equal(c[0].start, 3753750);
+});
+
 test('two point', () => {
   const f = twoPointFn(1000, 2000, 5000, 10000);
   assert.equal(f(1000), 2000);

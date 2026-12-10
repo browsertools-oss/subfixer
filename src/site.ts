@@ -156,6 +156,10 @@ export const PAGES: ToolPage[] = [
         q: 'What if the file is in VTT or ASS?',
         a: 'It works the same way. VTT, ASS and SSA files shift the same way, and ASS files keep their styling.',
       },
+      {
+        q: 'Which time formats can I type as the offset?',
+        a: 'Plain seconds like 2.5 or 750 work, and so does a value in milliseconds like 1500ms. You can also type minutes and seconds as 02:03.5, or hours as 1:02:03,500, and a comma works as the decimal mark. The minus sign is ignored, so set the direction with the Too late or Too early button.',
+      },
       PRIVACY_FAQ,
     ],
     guide: 'plex-subtitles-out-of-sync',
@@ -196,6 +200,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'What exactly does the conversion do?',
         a: 'It multiplies every time by 25 ÷ 23.976 (≈1.0427). A line at 40:00 moves to about 41:42.',
+      },
+      {
+        q: 'How far off are 25 fps subtitles on a 23.976 fps video?',
+        a: 'The gap grows by about 4.3 percent of the running time, close to 2.6 seconds every minute. A line timed at 1:00:00 in the 25 fps file belongs at 1:02:33.750 on the 23.976 video, about two and a half minutes later. Because the gap keeps growing, a fixed shift cannot close it.',
       },
       PRIVACY_FAQ,
     ],
@@ -240,6 +248,10 @@ export const PAGES: ToolPage[] = [
         q: 'My subtitles drift in Premiere or DaVinci Resolve. Is it the frame rate?',
         a: 'If the gap grows as the film plays, it is a frame rate mismatch: the subtitles were timed for one rate and the video runs at another. If every line is off by the same amount from start to finish, it is a shift, and the shift tool is the one to use. Pick the rate the subtitles were made for and the rate of your video here, then compare the first and last minutes after you import the copy.',
       },
+      {
+        q: 'Which frame rates can I choose?',
+        a: 'You can choose 23.976, 24, 25 (PAL), 29.97 or 30 frames a second for both the rate the subtitles were made for and the rate of your video. The five rates are picked from a list, so you cannot type another number. 23.976 and 29.97 are stored as the exact fractions 24000/1001 and 30000/1001, which keeps long films from picking up a rounding error.',
+      },
       PRIVACY_FAQ,
     ],
     guide: '23976-vs-25-fps-subtitles',
@@ -279,6 +291,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'How do I find the time a line is spoken?',
         a: 'Play the video in any player and pause the moment the first word is spoken. The player shows the time, and that is the number to type into the tool.',
+      },
+      {
+        q: 'Will picking two lines fix a frame rate drift too?',
+        a: 'Yes. A wrong frame rate stretches every time by the same factor, and two lines set both that stretch and any fixed delay in one straight-line fit. Pick a line near the start and one near the end, and the whole file lines up. If you know both frame rates, the frame rate page does the same without picking lines.',
       },
       PRIVACY_FAQ,
     ],
@@ -523,6 +539,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'It goes wrong at two different points.',
         a: 'Fix the first point and download. Then load the fixed file, pick the second point and shift again.',
+      },
+      {
+        q: 'Will an ASS file keep its styles?',
+        a: 'Yes. ASS and SSA files are retimed in place, so the styles, fonts and override tags stay exactly as they were. Lines before the one you pick keep their times too, and only the picked line and the ones after it move.',
       },
       PRIVACY_FAQ,
     ],

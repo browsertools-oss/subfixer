@@ -106,7 +106,7 @@ Targets:
 - Start with `gh issue list --label qa --state open`; fix new qa items first, comment hashes on the issue. The foreman closes qa issues.
 - A number in an answer (a time, a count) must come from a test or from the spec's checked facts. Every claim about SubFixer checked in code. Never name another subtitle tool. Full sentences, no em or en dashes, no "seamless", "effortless", "powerful". FAQ answers are plain text.
 - Single quotes inside a TS string: `\'` or the typographic ’. Backslashes: `{\\an8}`.
-- Each run's log entry includes yesterday's visitors from `grep "^2026-12-1" ops/metrics.csv` (CEO order). Don't edit ops/metrics.csv, ops/costs.json, ops/roadmap.md, .github/, scripts/report.mjs. No new dependencies.
+- Each run's log entry includes yesterday's visitors from `grep "^2026-12-1" ops/metrics.csv` (CEO order). The daily metrics row for a date is written by the run that starts that day at 14:17 UTC, after or beside your work, so a missing row (or an empty visitors cell, as on 12-09) is normal: log "visitors for <date>: row not written yet" and don't search further, don't edit the file. Don't edit ops/metrics.csv, ops/costs.json, ops/roadmap.md, .github/, scripts/report.mjs. No new dependencies.
 - This checkout is shallow: old hashes may not resolve. Check page content, not `git show <old hash>`.
 - When your row and every earlier row is DONE and qa is empty, write one log line and stop. Don't invent edits and don't ask the boss for more work.
 - Ask the boss only when blocked, at most twice a run.

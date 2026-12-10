@@ -1,9 +1,9 @@
-# Foreman report 12-09-2026
+# Foreman report 12-10-2026
 
-**Runs.** The last six daily runs all finished green (1 to 33 min). The 12-08 evening run (1m31s) was idle by design: no code changed, only ops/log.md and ops/next.md. Nothing shipped in the last 26 hours except log updates and the daily metrics row. No qa issues are open.
+**Runs.** The last six daily runs all finished green (1 to 34 min). The 12-09 evening run (34 min) did the real work: commit 2e79130 adds one FAQ each to srt-validator, dfxp-to-srt, vtt-to-txt, srt-to-word and srt-to-excel (5 lines in src/site.ts, verified in the diff). The FAQ count is now 174. The boss's 12-09 weekly plan was committed after. No qa issues are open.
 
-**Checked in the code.** Rows 4 and 5 hold: the Jellyfin heading "In sync in VLC, out of sync in Jellyfin" is at src/pages/guides/jellyfin-subtitles-fix/index.astro:44, the Final Cut FAQs are at src/site.ts:593 and :891, and commits 1abbff5, f632b1a and ecb74e3 exist.
+**Checked.** Rows 6 and 7 are DONE and the change is really there. The 12-10 metrics row is not written yet (the 12-09 row has an empty visitors cell), so real visitor counts cannot be checked this morning. The test in spec S7 is right: 3600000 x 25 x 1001 / 24000 = 3753750.
 
-**Plan changes.** None. Row 6 already says to log one line and stop if the owner's list is missing, and no worker mistake repeated, so no new guardrail.
+**Plan changes.** Added one guardrail: the metrics row for a date is written by the 14:17 UTC run, so workers should log "row not written yet" rather than search or edit. Row 8 asks for the 12-10 visitors and would otherwise stall. No rows changed; row 8 (S7, five timing pages plus the drift test) is ready and its spec has exact facts and files.
 
-**Needs the boss:** nothing. The only blockers are the owner items: the not-indexed list (hq issue 7, no comments seen in the workers' logs) and decision issue 58 on the visitor meter (no reply). Rows 6 and 7 will stop idle until the list arrives.
+**Needs the boss:** nothing.

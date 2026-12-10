@@ -383,3 +383,17 @@
 - Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. No source files changed, no commits.
 - Choice: stopped with no edits. The plan says "six real rows, then idle", row 6 says to stop when the list is missing, and churn on unindexed pages earns nothing and creates qa issues.
 - Next: row 8 target check on 12-10 (all four targets hit by 12-08); rows 7 and 9 to 14 fix open qa only; backlog 1 waits on issue 58.
+
+12-09-2026 evening (regular crew, row 7; row 6's S6 taken too; started 02:18 UTC):
+- Checked: `npm test` 179 pass, 0 fail, 0 skipped; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236) at start. No open qa issues. hq issue 7 now has the owner's list (comment 12-09 21:00 UTC): 29 "Crawled - currently not indexed" URLs, 46 "Discovered", 17 indexed of 76 total. Decision issue 58 is answered and closed: the owner turned on Cloudflare Web Analytics for both Pages projects and the beacon is live, so the visitors column should be real from the 12-10 daily row.
+- S6 (2e79130), five listed tool pages, one real answer each, all above the 250-word thin line and each answering a distinct search (no near duplicate to merge):
+  - /srt-validator/: which checks run on VTT and ASS and which on SRT only. Backed by `subsrt.detect` on content (subs.ts:175), `validate` on parsed cues (subs.ts:448), and the raw check guarded by `d.format === 'srt' && !f.edited` (Tool.astro:1365).
+  - /dfxp-to-srt/: italics survive as tags, bold and underline are not written, styling and layout are dropped. Backed by the page's own about text and parseTtml.
+  - /vtt-to-txt/: line breaks inside a caption are joined with a space, one line per caption. Backed by the about text and toTxt.
+  - /srt-to-word/: the four table columns, monospace times, repeating header row. Backed by the about text and toDocx.
+  - /srt-to-excel/: five columns, bold frozen header, numeric Duration in seconds. Backed by the about text and toXlsx.
+  Each FAQ appears twice in the built page (visible answer plus JSON-LD). Tests 179 pass, build 92 pages, links ok, thin still 2 of 91.
+- Choice: no 301 merges among the 29. Each listed page answers its own format or tool query; the closest pair (convert 25 to 23.976 vs change frame rate) is deliberately split, with the generic page linking the one-pair page and both carrying different examples and FAQs. Merging would drop an exact-match page for a real query, so the run added answers instead, at the spec's cap of five.
+- Backlog 1: the owner's answer is in, but the 12-09 metrics row still reads 0 (it was written before the beacon went live). The first row that can show real visits is the 12-10 daily run; no workflow or secret changed, and ops/metrics.csv was not edited.
+- Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. Rows 6 and 7 marked DONE 2e79130. No new dependencies, no decision issue, no banned words or dashes in the changed copy.
+- Next: row 8 target check on 12-10 (the four week targets were already hit by 12-08); rows 9 to 14 fix open qa only; backlog 1 check that the 12-10 visitors row is above 0.

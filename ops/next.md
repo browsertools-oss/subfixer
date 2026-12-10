@@ -1,4 +1,4 @@
-- Row 8 runs on 12-10: put one line per target in ops/log.md, then stop. All four targets were hit by 12-08.
-- Row 6 is done for the morning; row 7 (12-09 evening) checks hq issue 7 again for the owner's not-indexed list.
+- Row 8 on 12-10: write one line per week target in ops/log.md, then stop. All four were hit by 12-08.
+- S6 is done for this week: five pages from the owner's not-indexed list got one answer each (41745db). The other listed pages wait for the boss's next plan.
 - Rows 9 to 14: fix any open qa issues, otherwise stop. No churn on unindexed pages.
-- Backlog 1 still waits on decision issue 58 (owner reply on the visitor meter); check it each run.
+- Backlog 1: the owner turned on Cloudflare Web Analytics, so check that the 12-10 visitors row is above 0 and log it.

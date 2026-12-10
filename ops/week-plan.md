@@ -68,8 +68,8 @@ Targets:
 | 3 | Mon 12-07 evening | 12-08 02:17 | S3 (needs row 2): new guide /guides/final-cut-pro-srt-import/, phrase "final cut pro srt import error". GUIDES and SUMMARIES lines, links from the Premiere and Resolve guides. Done = 92 pages, in the sitemap, not thin. One commit. DONE 6f13fcc |
 | 4 | Tue 12-08 morning | 12-08 14:17 | S4: Jellyfin guide section "In sync in VLC, out of sync in Jellyfin", phrase "jellyfin subtitles out of sync"; one sentence in the Plex out of sync guide. One commit. DONE 1abbff5 |
 | 5 | Tue 12-08 evening | 12-09 02:17 | S5 (needs row 3): FAQ on fix-subtitle-timing for Final Cut overlaps, FAQ on srt-validator for Final Cut invalid characters. One commit each. DONE f632b1a |
-| 6 | Wed 12-09 morning | 12-09 14:17 | qa 61 is DONE ecb74e3 and closed by the foreman 12-08-2026 (verified in code); nothing left of it. S6 if the owner's not-indexed list has arrived (hq issue 7), else one log line and stop. |
-| 7 | Wed 12-09 evening | 12-10 02:17 | S6, else stop. |
+| 6 | Wed 12-09 morning | 12-09 14:17 | qa 61 is DONE ecb74e3 and closed by the foreman 12-08-2026 (verified in code); nothing left of it. S6 if the owner's not-indexed list has arrived (hq issue 7), else one log line and stop. DONE 2e79130 |
+| 7 | Wed 12-09 evening | 12-10 02:17 | S6, else stop. DONE 2e79130 |
 | 8 | Thu 12-10 morning | 12-10 14:17 | In ops/log.md one line per target, hit or not, with the number: qa 57 comment hash, `npm test` count, page count, `grep -c "Final Cut" src/site.ts`, `grep -c "In sync in VLC" src/pages/guides/jellyfin-subtitles-fix/index.astro`. Then stop. |
 | 9 | Thu 12-10 evening | 12-11 02:17 | Open qa issues only, else stop. |
 | 10 | Fri 12-11 morning | 12-11 14:17 | Open qa issues only, else stop. |

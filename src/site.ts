@@ -591,6 +591,7 @@ export const PAGES: ToolPage[] = [
       { q: 'Does it check the problems the YouTube upload guide lists?', a: 'It flags numbers out of sequence and timestamps that use dots. The YouTube upload guide covers those checks in more detail.' },
       { q: 'Does the tool change my file on its own?', a: 'Nothing changes until you edit a line or press "Clean up", and the file you download is the one you fixed.' },
       { q: 'Final Cut Pro says invalid characters. What does that mean?', a: 'Final Cut Pro rejects an SRT with two line breaks in a row inside a caption. The checker names that line as a blank line inside a subtitle. A copy you download from the SRT editor joins the words back into one subtitle.' },
+      { q: 'Does it check VTT and ASS files, or only SRT?', a: 'It reads the file by its content, not its name, so SRT, VTT and ASS files all load. The checks on each line, such as empty text, overlaps, short lines and lines out of order, run on all three. The checks that name a bad timestamp or line number by its file line run on SRT only, because those faults are in the SRT text form.' },
       PRIVACY_FAQ,
     ],
   },
@@ -765,6 +766,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'Are voice and class tags removed?', a: 'Yes. Tags like <v Speaker> and <c.yellow> are removed, so only the words are left.' },
+      { q: 'Do line breaks inside a caption stay?', a: 'No. The lines inside one caption are joined with a space, so each caption becomes a single line of text. The words and their order stay the same.' },
       PRIVACY_FAQ,
     ],
   },
@@ -787,6 +789,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'Will it open in Google Docs or Pages?', a: 'Yes. The file is a standard .docx, which Word, Google Docs, Pages and LibreOffice all open.' },
+      { q: 'What does the table version contain?', a: 'The table has four columns: the line number, the start time, the end time and the text. The times sit in a monospace font so the digits line up, and the header row repeats when the table runs onto another page.' },
       PRIVACY_FAQ,
     ],
   },
@@ -809,6 +812,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'Can I turn the spreadsheet back into subtitles?', a: 'Not yet. For now, edit text and times in the line editor here and save as SRT.' },
+      { q: 'Which columns does the spreadsheet have?', a: 'The sheet has five columns: Number, Start, End, Duration (s) and Text. The header row is bold and frozen, so it stays in view as you scroll, and Duration is a real number in seconds that comes from the end time minus the start time.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1327,6 +1331,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'Is DFXP the same as TTML?', a: 'Nearly. DFXP is the draft version of TTML and uses a slightly different XML namespace. This tool reads both and can write either one.' },
+      { q: 'Do bold and italics survive the conversion?', a: 'Italics do. An italic span or an italic style becomes an italic tag in the SRT. Bold and underline are not written. Styling and layout are dropped.' },
       PRIVACY_FAQ,
     ],
   },

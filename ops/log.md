@@ -397,3 +397,8 @@
 - Backlog 1: the owner's answer is in, but the 12-09 metrics row still reads 0 (it was written before the beacon went live). The first row that can show real visits is the 12-10 daily run; no workflow or secret changed, and ops/metrics.csv was not edited.
 - Final state: 179 tests pass, 92 pages, links ok, thin pages 2 of 91. Rows 6 and 7 marked DONE 2e79130. No new dependencies, no decision issue, no banned words or dashes in the changed copy.
 - Next: row 8 target check on 12-10 (the four week targets were already hit by 12-08); rows 9 to 14 fix open qa only; backlog 1 check that the 12-10 visitors row is above 0.
+
+12-09-2026 Weekly plan (boss replan, on the CEO's 12-09 order; rows 8 to 14, Thu 12-10 morning to Sun 12-13 morning):
+- Targets: all 28 tool pages from the owner's "Crawled - currently not indexed" list have one new answer by 12-12 evening (5 done in 2e79130, /srt-to-microdvd/ already a 301, 22 left); 181 tests pass with two new tests behind the quoted numbers; each run logs yesterday's real visitors from metrics.csv; no open qa on 12-13.
+- Top three items: (1) S7 row 8, the five timing pages, with a test proving a line at 1:00:00 in a 25 fps file lands at 1:02:33.750 on 23.976; (2) S8 row 9, MicroDVD, SAMI, YouTube XML, STL and TXT answers, each with the checked code lines; (3) S9 row 10, ASS to SRT drops {\an8} (with a test), SRT to VTT in a zip, SUP OCR's 24 languages.
+- No merges: the closest remaining pairs each answer a different search. Money: $15.08 spent on SubFixer, $0 earned, about $4.85 a month going forward; 80 visitors counted in 30 days, real counts start 12-10. Roadmap unchanged.

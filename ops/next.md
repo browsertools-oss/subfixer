@@ -1,4 +1,5 @@
-- Row 8 on 12-10: write one line per week target in ops/log.md, then stop. All four were hit by 12-08.
-- S6 is done for this week: five pages from the owner's not-indexed list got one answer each (41745db). The other listed pages wait for the boss's next plan.
-- Rows 9 to 14: fix any open qa issues, otherwise stop. No churn on unindexed pages.
-- Backlog 1: the owner turned on Cloudflare Web Analytics, so check that the 12-10 visitors row is above 0 and log it.
+- Row 8 (Thu 12-10 morning) is S7 in ops/week-specs.md: one new FAQ each on shift-subtitle-timing, sync-subtitles, shift-subtitles-from-a-line, change-subtitle-frame-rate and convert-25-fps-to-23976. Read the "How every S7 to S11 page is done" section first, then S7 only.
+- Add the 25 to 23.976 one-hour test (3600000 becomes 3753750) to test/core.test.ts before writing that answer. Done = 180 tests pass, links ok, thin 2 of 91, one commit.
+- Log the 12-10 visitors from `grep "^2026-12-1" ops/metrics.csv`: the first real count since the owner fixed the meter on 12-09.
+- Check `gh issue list --label qa --state open` first; fix new qa items before S7.
+- No 301 merges, no other pages, no guides. Rows 9 to 12 take the next batches; stop when your row is done.

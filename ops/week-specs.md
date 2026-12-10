@@ -1,111 +1,65 @@
-# Week specs: 12-06-2026 to 12-13-2026
+# Week specs: 12-09-2026 replan (rows 8 to 14)
 
-Written by the boss (Opus) on 12-06-2026. Rows in ops/week-plan.md name these specs. Read only your section: `grep -n "^## S" ops/week-specs.md`, then Read from that line, at most 90 lines. Every fact below was checked by the boss on 12-06-2026, either by running the code or on the web; you can't search the web, so use these facts as written and don't add new claims about other apps.
+Written by the boss (Opus) on 12-09-2026. S1 to S6 are DONE (rows 1 to 7); their text is in git history. Read only your own section: `grep -n "^## S" ops/week-specs.md`, then Read that section.
 
-## S1 qa 57: five fixes from the quality review (row 1)
+## How every S7 to S11 page is done (read this once)
 
-All five are small. One commit for all of them, then comment the hash on qa 57 (`gh issue comment 57 --body "..."`). The foreman closes it.
-1. src/pages/guides/davinci-resolve-srt-import/index.astro line 4: `datePublished: '2026-12-07'` becomes `datePublished: '2026-12-05'` (the day it went live).
-2. Same file, section "The subtitles are an hour off" (grep -n "Forum users report subtitles landing"): replace the sentence "Forum users report subtitles landing an hour away from the picture for this reason." with: `This is the most common report in the <a href="https://forum.blackmagicdesign.com/viewtopic.php?p=736627">Blackmagic forum</a>: the subtitles land an hour away from the picture.` Then in the paragraph that tells the reader to set the timeline's start to 00:00:00:00, name the menu path, as two sentences: `For a timeline you already have, right-click it in the Media Pool, choose Timelines, then Starting Timecode, and enter 00:00:00:00. For new timelines, set Start Timecode to 00:00:00:00 in Preferences, on the User tab under Editing.` Hedge only with "In recent versions of Resolve" in front of the first of these two sentences.
-3. Same file: in the codes section, replace "Forum users report this when a file came from a player or a converter that stores styling inside the text." with "This happens when a file came from a player or a converter that stores styling inside the text." In the lede, replace "Each section below names the cause and the fix you can do in the browser." with "Each section below gives the cause and a fix you can do in the browser." In the first section, replace "The short version: run the checker" with "In short, run the checker". Nothing else in this file.
-4. src/site.ts line about 339 (`grep -n "What happens to positions and colour tags" src/site.ts`): delete the repeated sentence "Italic, bold and underline tags are kept." from that answer. Keep the rest exactly.
-5. src/pages/guides/premiere-pro-srt-import-error/index.astro:
-   - In cause 1 of the five causes (the one about a blank line or text before the first "1"), add this sentence at the end of the item: `When the message says header error, this is the usual cause: Premiere expects the file to open with the number 1 and, on the next line, a time.`
-   - In "What is not the file" (grep -n "25.6 beta"), replace the sentence that starts "If the same file imported in an older Premiere" up to "failed in the beta." with: `If the same file imported in an older version of Premiere and fails only in a newer one, it may be a bug in that version.` Keep the sentence after it ("Try the file in another version...").
-   - In "What the generic error means" (grep -n "One beta build did show more detail"), delete the sentence "One beta build did show more detail, a line like ... on line 2", which points at one bad time." It has no source we can link.
-Done = `npm run build` (91 pages, links ok, thin pages 2 of 90) and `npm test` (176 pass). `grep -c "header error" src/pages/guides/premiere-pro-srt-import-error/index.astro` is at least 2. `grep -c "Forum users report" src/pages/guides/davinci-resolve-srt-import/index.astro` prints 0.
+The owner's Search Console list (hq issue 7, 12-09-2026) names 29 pages Google crawled and chose not to index. Rows 6 and 7 did five. These specs cover the other 22 (plus /srt-to-microdvd/, which already 301s to /microdvd-sub-to-srt/ in public/_redirects:31, so it needs nothing; /about/ is skipped by CEO order).
 
-## S2 Blank line inside a subtitle: keep the words, report the line (row 2)
+For each page in your section:
+1. `grep -n "slug: '<slug>'" src/site.ts`, then Read at most 90 lines from there. Find its `faq: [` list.
+2. Check the fact in the code at the place the spec names (grep -n, Read at most 90 lines). The boss checked most of them on 12-09; the spec says which ones you must still confirm.
+3. Add one FAQ line just above `PRIVACY_FAQ,` in that page's list: `{ q: '...', a: '...' },`. Use the question given. Write the answer in two or three full sentences from the facts given. If the code says something different, write what the code does. If the code does not back it at all, use the fallback question in the spec.
+4. Check the page does not already answer the same question (read its other FAQ lines and its about text). If it does, use the fallback.
+5. Escape a single quote inside a string as `\'`, or use the typographic ’. A `{\an8}` inside a TS string is written `{\\an8}`.
 
-The bug (the boss ran it on 12-06): in an SRT like the one below, the reader ends subtitle 1 at the blank line and silently drops "there". The SRT checker reports nothing. Final Cut Pro rejects the same file as "invalid characters" (Apple: SRT captions can't have multiple adjacent line breaks), so the Final Cut guide in row 3 needs this fixed first.
-```
-1
-00:00:01,000 --> 00:00:02,000
-Hello
+Per section: `npm test` passes, `npm run build` says links ok and `Thin pages: 2 of 91` (or fewer). One commit for the whole section, explicit path (`git add src/site.ts` plus the test file if you changed it). Message: "Not-indexed list: one answer each on <slugs>". Log one line per page: slug, the question, and the file:line that backs it. Do no 301 merges: the boss checked the remaining pairs (shift vs resync, frame rate vs 25 to 23.976, srt-to-txt vs vtt-to-txt, ass-to-srt vs ass-to-vtt) and each answers a different search.
 
-there
+Rules for the copy: plain words, no em or en dashes, never name another subtitle tool, no "seamless", "effortless", "powerful". Answers are plain text, no links, no HTML.
 
-2
-00:00:03,000 --> 00:00:04,000
-World
-```
-1. src/lib/subs.ts, function tidySrt (grep -n "function tidySrt"). Change its last line `return i > 0 ? s.slice(i) : s;` to `return joinStrayText(i > 0 ? s.slice(i) : s);` and add right after the closing `}` of tidySrt:
-```ts
-const CUE_START = (lines: string[], i: number) => /^\d+$/.test(lines[i].trim()) && /^\s*\d{1,2}:\d{1,2}:\d{1,2}/.test(lines[i + 1] ?? '');
-const TIME_LINE = /\d+:\d+:\d+[,.:]\d+\s*-+>\s*\d+:\d+:\d+[,.:]\d+/;
+## S7 Timing pages (row 8)
 
-/** A blank line inside a subtitle ends it early, and the words after it are lost. Join them back to the subtitle above. */
-function joinStrayText(t: string): string {
-  const lines = t.split(/\r?\n/);
-  const out: string[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    if (l.trim() && i > 0 && !lines[i - 1].trim() && !CUE_START(lines, i) && !TIME_LINE.test(l)) {
-      while (out.length && !out[out.length - 1].trim()) out.pop();
-    }
-    out.push(l);
-  }
-  return out.join('\n');
-}
-```
-2. Same file, function checkSrtRaw (grep -n "Line number missing before this timestamp"). After the `else if (loose.test(l)) { ... expect++; }` block, add:
-```ts
-    } else {
-      out.push({ line: i, text: 'Blank line inside a subtitle' });
-```
-so the chain ends `} else if (loose.test(l)) { ...; expect++; } else { out.push(...); }`. `line: i` (not i + 1) is on purpose: it points at the blank line above the stray text.
-3. test/core.test.ts, append three tests at the end (same style as the tests at lines 820 to 832):
-   - `srt: a blank line inside a subtitle keeps the words after it`: parse the file above; expect 2 captions, texts `Hello\nthere` and `World`.
-   - `srt: extra blank lines between subtitles become one`: parse `1\n00:00:01,000 --> 00:00:02,000\nHello\n\n\n\n2\n00:00:03,000 --> 00:00:04,000\nWorld\n`, then build it as 'srt'; expect the output not to contain `\r\n\r\n\r\n` and to contain exactly two `-->`.
-   - `checkSrtRaw: a blank line inside a subtitle is reported`: checkSrtRaw on the file above returns `[{ line: 4, text: 'Blank line inside a subtitle' }]`.
-4. The boss ran this exact patch against the current suite on a copy: all 137 non-browser tests pass, and the three cases give exactly the results above. If your results differ, `git checkout -- src/lib/subs.ts test/core.test.ts`, write what you saw in the log and ask the boss once.
-5. In src/site.ts, the srt-validator entry (grep -n "slug: 'srt-validator'"): where its about text lists what it reports (the list that now includes "text before the first subtitle"), add "a blank line inside a subtitle" to that list. One clause, nothing else.
-Done = `npm test` 179 pass (176 + 3), build 91 pages, links ok. One commit: `SRT reader: keep words after a blank line inside a subtitle`.
+1. **shift-subtitle-timing.** Q: "Which time formats can I type as the offset?" Facts (checked, src/lib/subs.ts:648-660 parseTime): seconds like 2.5 or -2.5, milliseconds like 1500ms, minutes and seconds like 02:03.5, and hours like 1:02:03,500; a comma works as the decimal mark. A minus sign moves the lines earlier. A line that would land before 0:00 stays at 0:00 (subs.ts:300-306, retime clamps at 0). Check the page's existing FAQ "I typed -2.5 and the lines did not move backward." does not already say all this; if it does, fallback Q: "Can a line move to before the start of the video?" with the 0:00 fact.
+2. **sync-subtitles.** Q: "Will picking two lines fix a frame rate drift too?" Facts (checked): a wrong frame rate stretches every time by the same factor (subs.ts:289 fpsFn multiplies every time by one number), and two lines set both the stretch and the delay (subs.ts:292-297 twoPointFn is a straight line through the two points you give). So a drift that grows steadily is fixed in one pass, along with any fixed delay. If you know both frame rates, the frame rate page does the same without picking lines. Do not name a page link; plain text.
+3. **shift-subtitles-from-a-line.** Q: "Will an ASS file keep its styles?" Facts: ASS and SSA files are retimed in place, so styles, fonts and override tags stay as they were, and lines before the one you pick are not touched (subs.ts:309-333 retimeAssRaw with fromMs). Confirm in src/components/Tool.astro that retimeAssRaw is used when the file is ASS (`grep -n retimeAssRaw src/components/Tool.astro`). Fallback Q if not used for this mode: "Do the lines before the one I pick change?" Facts: no, any line that starts before the chosen time is returned unchanged (subs.ts:302).
+4. **change-subtitle-frame-rate.** Q: "Which frame rates can I choose?" Facts (checked, src/components/Tool.astro:51-57 and subs.ts:663-669): 23.976, 24, 25 (PAL), 29.97 and 30, for both the rate the subtitles were made for and the rate of your video. 23.976 and 29.97 are stored as the exact values 24000/1001 and 30000/1001, so long films do not pick up a rounding error. Confirm there is no free number field (`grep -n "fpsFrom\|fpsTo\|type=\"number\"" src/components/Tool.astro`); if there is one, say you can also type another rate.
+5. **convert-25-fps-to-23976.** Q: "How far off are 25 fps subtitles on a 23.976 fps video?" Facts (computed by the boss): the gap grows by about 4.3 percent of the running time, about 2.6 seconds every minute. A line timed at 1:00:00 in the 25 fps file belongs at 1:02:33.750 on the 23.976 video, about two and a half minutes later. Before writing the answer, add this test to test/core.test.ts next to the existing fps test (test/core.test.ts:107):
+   ```ts
+   test('25 to 23.976 moves a line at one hour to 1:02:33.750', () => {
+     const c = retime([{ start: 3600000, end: 3602000, text: 'x' }], fpsFn(25, 24000 / 1001));
+     assert.equal(c[0].start, 3753750);
+   });
+   ```
+   Check how the other tests in that file assert (`grep -n "assert\.\|expect(" test/core.test.ts | head -5`) and use the same style. Test count goes up by one (180). If it fails, don't write the numbers; use the 4.3 percent sentence only.
 
-## S3 New guide: Final Cut Pro SRT import (row 3, needs row 2 DONE)
+Also in row 8: one log line with the 12-10 visitors from ops/metrics.csv (`grep "^2026-12-1" ops/metrics.csv`), the first day the meter counts real visits.
 
-Target searches: "final cut pro srt import error", "final cut pro captions invalid characters", "final cut pro srt only part imports". Page one (checked 12-06) is only Apple Community threads plus Apple's short caption validation note. No SubFixer page covers Final Cut, so this is the week's one new page.
+## S8 Odd input formats (row 9)
 
-Facts you may use (checked 12-06):
-- Final Cut Pro imports an SRT with File > Import > Captions. Apple's user guide says the file must be a valid CEA-608, iTT or SRT caption file.
-- Apple's note "About Final Cut Pro caption validation" (https://support.apple.com/en-us/101629, published 03-03-2025): SRT captions have two validation warnings, overlap errors and invalid characters errors. "Captions can't overlap in time." Fix: change the caption's position or duration, or choose Edit > Captions > Resolve Overlaps. Invalid characters: "SRT captions can't have multiple adjacent line breaks." Fix: remove the extra line breaks. Invalid captions turn red in the caption lane, and the Captions inspector shows a Validation section.
-- Apple Community threads report files where only the first part imports (one says only the first two minutes, another about 2.5 hours of a 4 hour file), and one user traced a partial import to a caption shorter than 2 milliseconds. Hedge these as "users report".
-- SubFixer facts (code, after row 2): the SRT checker names the file line of a blank line inside a subtitle, text before the first subtitle, a missing number and an unreadable timestamp, and counts overlaps, zero length lines and lines under half a second (subs.ts validate and checkSrtRaw). A SubFixer copy writes one blank line between subtitles and joins words after a stray blank line back to their subtitle (row 2 tests). The timing fixer /fix-subtitle-timing/ has "Fix lines that overlap" ticked by default and a "Shortest time on screen" setting (Tool.astro:297 and 302). The cleaner /subtitle-cleaner/ has "Fix overlapping lines" (Tool.astro:290), which ends a line 1 ms before the next one starts (subs.ts fixCommon).
-1. New file src/pages/guides/final-cut-pro-srt-import/index.astro. Copy the frame (imports, `title`, `jsonld`, `<Base ...>`, `<article class="guide">`) from the DaVinci Resolve guide. Title: `Final Cut Pro SRT import errors and how to fix them` (51 characters). Description (151 characters): `Final Cut Pro flags invalid characters or overlaps in your SRT, or imports only part of it? Find the cause in the file and fix it free in your browser.` datePublished 2026-12-07 (or the date you ship it).
-2. GUIDES in src/site.ts, right after the davinci-resolve-srt-import line: `{ slug: 'final-cut-pro-srt-import', topic: 'editing', title: 'Final Cut Pro SRT import errors and how to fix them' },`. SUMMARIES in src/pages/guides/index.astro, next to the Resolve one: `'final-cut-pro-srt-import': 'Final Cut Pro shows invalid characters or overlap errors, or imports only part of an SRT: what each warning means and how to fix the file.',`
-3. Sections, each 2 to 4 short paragraphs of full sentences, at least 800 words in all:
-   - Lede: Final Cut Pro checks every caption in an SRT as it imports it. When a caption fails, it turns red, and the message says little. Almost every failure is in the file.
-   - "How Final Cut Pro checks an SRT": the import path, the two warnings, red captions and the Validation section, with a link to Apple's note.
-   - "Invalid characters: an extra blank line": a blank line inside a subtitle, or two blank lines between subtitles. Why it happens (a line break typed twice in a text editor, a transcript pasted in). Fix: open the file in the <a href="/srt-validator/">SRT checker</a>, which names the line; then download a copy from the <a href="/srt-editor/">SRT editor</a>, which joins the words back and writes one blank line between subtitles.
-   - "Overlap errors": two captions on screen at once. In Final Cut, Resolve Overlaps works for a few. For a whole file, the <a href="/fix-subtitle-timing/">timing fixer</a> ends each line before the next starts, with a small gap. Say "Fix lines that overlap" is ticked by default.
-   - "Only part of the file imports": users report imports that stop partway. Check the line where it stops in the SRT checker: a missing number, an unreadable time, a blank line inside a subtitle, or a caption with almost no length. The timing fixer's "Shortest time on screen" lengthens very short lines.
-   - "Accents show as strange letters": re-save as UTF-8 with <a href="/fix-subtitle-encoding/">the encoding fixer</a>, link /guides/subtitles-weird-characters/.
-   - "The captions are early or late": a fixed gap, use <a href="/shift-subtitle-timing/">the shift tool</a>; a gap that grows, <a href="/change-subtitle-frame-rate/">change the frame rate</a>.
-   - "A quick check after import": no red captions in the caption lane, then play the first and the last minute.
-   - See also: the Premiere and Resolve guides.
-4. Write `<` as `&lt;` and `{` as `&#123;` in .astro text. Never name another subtitle tool. No dashes. Claim nothing about Final Cut menus beyond the facts above.
-5. Links to it: in the Premiere guide's "See also" paragraph and the Resolve guide's last paragraph, one sentence each: `The <a href="/guides/final-cut-pro-srt-import/">Final Cut Pro SRT import guide</a> covers the invalid characters and overlap warnings.`
-Done = build 92 pages, links ok, the URL is in dist/sitemap-0.xml, not on the thin list, tests pass. One commit: `New guide: Final Cut Pro SRT import errors`.
+1. **microdvd-sub-to-srt.** Q: "How does it know the frame rate of my .sub file?" Facts (checked): if the first line is a header like {1}{1}23.976, that rate is used (src/lib/formats.ts:37-42). If not, the rate comes from the frame rate list at the top of the tool, which starts at 23.976 (subs.ts:159 default, subs.ts:15-16 frames 'guess'). Confirm what the tool tells the user when it guesses: `grep -n "'guess'\|frames ===" src/components/Tool.astro`, and say it in one sentence if there is a message.
+2. **smi-to-srt.** Q: "My SAMI file has two languages. Which one do I get?" Facts (checked): SAMI files can hold several languages (subs.ts:18-19). When a file holds more than one, the tool says "This file holds N languages. Pick the one you want." and shows a list to pick from (Tool.astro:803-825). The SRT you download has the language you picked. To get both, convert each one and put them together with the merge tool. Confirm by reading Tool.astro:800-830.
+3. **xml-to-srt.** Q: "Which XML files does it read?" Facts (checked, formats.ts:208-226): YouTube caption and transcript XML, in both the older form with text start and dur values in seconds and the newer form with t and d values in milliseconds. A line with no length is given three seconds. Then say one sentence on TTML or DFXP XML: check `grep -n "isTtml\|parseTtml" src/lib/subs.ts` and, if parse() reads TTML by content, say an XML file in TTML or DFXP form is read too.
+4. **stl-to-srt.** Q: "EBU STL or Spruce STL: does it matter which I have?" Facts (checked): the tool tells them apart by what is inside, not the name. EBU STL is a binary broadcast file that names its own frame rate (formats.ts:233-300, parseEbuStl returns fps). Spruce STL is a text file with lines like 00:00:01:00 , 00:00:03:00 , text, whose times count frames, so the frame rate list at the top sets how they are read (formats.ts:305-309, subs.ts:174 frames 'guess').
+5. **txt-to-srt.** Read parseTxt and TxtOptions in src/lib/formats.ts (`grep -n "parseTxt\|TxtOptions" src/lib/formats.ts`) and the existing two FAQs. Q: "What happens to blank lines and long paragraphs?" Answer only what parseTxt does with blank lines and long lines. If the existing FAQ "How is a line timed without timestamps?" already says it, fallback Q: "Can I change the reading speed?" only if TxtOptions has a speed option shown in Tool.astro; otherwise skip this page and log why.
 
-## S4 Jellyfin: subtitles out of sync in Jellyfin but fine in VLC (row 4)
+## S9 ASS, VTT and picture subtitles (row 10)
 
-Target searches: "jellyfin subtitles out of sync", "jellyfin srt out of sync". Page one (checked 12-06) is entirely Jellyfin forum threads plus one Jellyfin Android TV GitHub issue, many without a solution. Our guide /guides/jellyfin-subtitles-fix/ already has "Out of sync: the player offset is not a fix" (line 39). It misses the case the threads are about: the same file plays in sync in VLC or Plex and drifts only in Jellyfin.
+1. **ass-to-srt.** Q: "Will lines placed at the top of the screen stay at the top?" Facts (checked, subs.ts:90-106 assToHtml): no. Only italic, bold and underline become SRT tags; position tags such as {\an8} are dropped, so every line shows where the player puts it, usually at the bottom. If positions matter, keep the ASS file. Before writing, add a test in test/core.test.ts: parse a two-line ASS with `{\\an8}Top line` and build SRT; assert the output has "Top line" and no "an8". Copy the ASS sample style from the existing ASS test (test/core.test.ts:147). Test count +1.
+2. **ass-to-vtt.** Q: "Are italics and line breaks kept?" Facts (checked): yes. \N in the ASS file becomes a real line break (subs.ts:105), italic, bold and underline become VTT tags, and other tags are removed (subs.ts:209). The existing FAQ already covers fonts, colors and positions, so don't repeat that.
+3. **srt-to-vtt.** Q: "Can I convert a whole folder of SRT files to VTT at once?" Facts (checked): yes. Choose or drop many files together; each is converted and the download is one zip named subtitles-fixed.zip (Tool.astro:103 `multiple`, Tool.astro:1201 and 1262-1276). Confirm each file keeps its own name with the new ending: read outName in Tool.astro (`grep -n "outName" src/components/Tool.astro`).
+4. **srt-to-txt.** Read toTxt (`grep -rn "toTxt" src/lib`). Q: "Are tags like <i> and {\an8} removed?" Answer only what toTxt does. In the TS string write `{\\an8}`; in the q text `<i>` is fine in site.ts (it is not .astro). If toTxt keeps tags, say so and point to the clean-up option only if Tool.astro offers it on this page.
+5. **sup-to-srt.** Q: "Which languages can it read?" Facts (checked, src/lib/ocr.ts:5-11): 24 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Hungarian, Romanian, Turkish, Greek, Russian, Ukrainian, Hebrew, Arabic, Chinese (simplified), Japanese and Korean. You pick the language before it reads, and picking the right one gives fewer wrong letters. Confirm the picker exists: `grep -n "OCR_LANGS" src/components/Tool.astro`.
 
-Facts (from the threads, hedge each as "users report" or "in the forum"):
-- A thread titled "subtitles out of sync, srt file ok on Plex, VLC" (https://forum.jellyfin.org/t-solved-subtitles-out-of-sync-srt-file-ok-on-plex-vlc): the same SRT is fine elsewhere and drifts in Jellyfin.
-- One user found the drift only while the server transcoded (a DTS audio track), never in Direct Play, and turning on the server option "Always burn in subtitle when transcoding" stopped it. Others report the subtitles go off only after seeking or after resuming playback.
-- A forum reply notes SRT is more widely supported by clients than ASS, so ASS can force the server to transcode.
-1. src/pages/guides/jellyfin-subtitles-fix/index.astro: add a new section right after the "Out of sync: the player offset is not a fix" section: `<h2>In sync in VLC, out of sync in Jellyfin</h2>`, 150 to 220 words: first test the same file in VLC. If it is in sync there, the file is fine and shifting it will not help. Users report the drift when the server transcodes; check the playback info for Direct Play vs transcoding, try a client that plays the video directly, or the burn-in option above (link the thread once). If it happens only after seeking or resuming, restart playback from the start. If the subtitle is ASS, an SRT copy from <a href="/ass-to-srt/">ASS to SRT</a> is read by more clients. If it is off in VLC too, the file is the problem: a fixed gap goes to the shift tool, a gap that grows to <a href="/change-subtitle-frame-rate/">the frame rate tool</a>.
-2. Add `dateModified: '2026-12-08'` to the jsonld (or the date you ship). Don't change the title or the URL.
-3. src/pages/guides/plex-subtitles-out-of-sync/index.astro, in "First, work out which kind of out of sync you have": add one sentence: `If the same file plays in sync in VLC, the file is fine and the problem is in playback; the <a href="/guides/jellyfin-subtitles-fix/">Jellyfin guide</a> covers the same case on a media server.`
-Done = build 92 pages, links ok, tests pass. One commit: `Jellyfin guide: in sync in VLC, out of sync in Jellyfin`.
+## S10 Clean and edit pages (row 11)
 
-## S5 Two Final Cut answers on the tool pages (row 5, needs row 3 DONE)
+1. **subtitle-cleaner.** Q: "Which song lines does it remove?" Facts (checked, subs.ts:374): a line that starts with ♪, ♫ or # or ends with ♪ or ♫ is removed. A line with a note only in the middle stays, so normal dialogue is not lost. Confirm the checkbox label for music in Tool.astro (`grep -n "removeMusic\|music" src/components/Tool.astro`) and name it in quotes.
+2. **srt-editor.** Q: "Can I edit an ASS file without losing its styles?" Facts: read subs.ts:221-260 rebuildAss (its comment says it keeps the source's script info) and confirm Tool.astro calls it when an edited ASS file is saved as ASS (`grep -n rebuildAss src/components/Tool.astro`). Write only what those lines show. Fallback Q if not wired: "Can I open a VTT or ASS file in the editor?" with what parse() accepts.
+3. **remove-duplicate-subtitles.** Q: "When two copies are joined, which times are kept?" Facts (checked, subs.ts:384-398): one copy stays, with the start time of the first and the later of the two end times, so the line stays on screen as long as either copy did. That covers both copies back to back within half a second and a doubled copy up to eight lines back that is still on screen.
+4. **renumber-srt.** Q: "What if two lines start at the same time?" Facts: lines are put in order by start time (subs.ts:364); lines with the same start keep the order they had in the file, because the sort is stable. Confirm that the renumber preset runs fixCommon or another sort: `grep -n "renumber" src/components/Tool.astro`. If it sorts some other way, write that.
+5. **fix-subtitle-encoding.** Q: "Does it fix VTT, ASS and SAMI files too?" Facts to confirm: in Tool.astro find where encodingCandidates runs (`grep -n encodingCandidates src/components/Tool.astro`) and whether it runs before the format is known (on the raw bytes). If yes: every text subtitle format the site reads gets the same readings, and the file is saved in the format you pick. If it is limited to some formats, name those.
 
-1. src/site.ts fix-subtitle-timing entry (grep -n "slug: 'fix-subtitle-timing'"), new FAQ: q `Final Cut Pro says my captions overlap. Will this fix it?` a: `Yes. With Fix lines that overlap ticked, which is the default, each line ends before the next one starts, with a small gap. Download the copy and import it again; the overlap warnings should be gone.` Plain text.
-2. src/site.ts srt-validator entry, new FAQ: q `Final Cut Pro says invalid characters. What does that mean?` a: `Final Cut Pro rejects an SRT with two line breaks in a row inside a caption. The checker names that line as a blank line inside a subtitle. A copy you download from the SRT editor joins the words back into one subtitle.` Plain text.
-One commit each. Done = build, links ok, tests pass, `grep -c "Final Cut" src/site.ts` at least 2.
+## S11 Last two pages and the count (row 12)
 
-## S6 Owner's not-indexed list (rows 6 and 7, only if it arrives)
-
-Check `gh issue list --repo browsertools-oss/hq --state all --search "indexed" --limit 5` and the top of ops/ceo-notes.md for the URL list. If it is there: for each listed URL that is a guide or tool page, check its word count in the build output and whether another page answers the same search. Merge a near duplicate with a 301 in `public/_redirects` (one merge per commit, links ok), or give it one real answer. At most five pages per run. Log each URL and what you did. If the list isn't there, write one log line and stop.
+1. **merge-subtitles.** Q: "Can the two files be in different formats?" Confirm in Tool.astro how the second merge file is read (`grep -n "merge" src/components/Tool.astro | head -30`; look for parse()). If both files go through parse(), say yes: each file is read by its content, so an SRT and a VTT or ASS can be merged, and you pick the output in the Format list. Facts already checked: the top language uses {\an8} (formats.ts:423-425).
+2. **batch-convert-subtitles.** Q: "How do I get the files back?" Facts (checked): with more than one file the button reads "Download N files as a zip" and saves subtitles-fixed.zip (Tool.astro:1201, 1275-1276). Each file keeps its own name with the ending of the format you chose (confirm outName). With a single-byte encoding picked, the tool says how many characters could not be stored (Tool.astro:1277).
+3. The count: `grep -c "q: '" src/site.ts` before and after, and a log line that lists all 28 tool pages from the list as done, with the hash of each batch (2e79130 for the first five, then rows 8 to 12), and /srt-to-microdvd/ as "already a 301".

@@ -894,6 +894,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Is there a limit?', a: 'Up to 100 files at a time. The browser reads the files into memory, so a season of normal subtitle files, usually under 1 MB each, is fine. Very large files or a very large batch can run slowly.' },
       { q: 'Each file needs a different offset.', a: 'Then fix them one at a time. A batch applies the same settings to every file.' },
+      { q: 'How do I get the files back?', a: 'Choose or drop more than one file and the button reads "Download N files as a zip". The download is one zip named subtitles-fixed.zip, and inside it each file keeps its own name with the ending of the format you picked; a file already in that format gets .fixed before the extension. If you chose a single-byte encoding, the page also says how many characters could not be stored.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1725,6 +1726,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Can the second language go at the top of the screen?', a: 'Yes. Tick "Put the second language at the top". That adds the ASS tag {\\an8}. Players with ASS rendering, like VLC and mpv, put the second language on top; other players ignore it or show both at the bottom. VTT output drops the tag.' },
       { q: 'Where does part 2 start?', a: 'If part 2 restarts at zero, it is placed one second after the last line of part 1. Change the start time to match where CD2 begins in your joined video.' },
+      { q: 'Can the two files be in different formats?', a: 'Yes. Each file is read by its content, not its name, so an SRT file and a VTT or ASS file can be merged in one pass. The Format list sets the format of the merged download.' },
       PRIVACY_FAQ,
     ],
     guide: 'dual-language-subtitles',

@@ -415,3 +415,16 @@
 - Choice: worded the offset answer as the code behaves (sign ignored, toggle sets direction) instead of the spec's unchecked minus-sign line, so the page never promises something the tool does not do.
 - Final state: 180 tests pass, 92 pages, links ok, thin pages 2 of 91. Row 8 marked DONE 1b398d2. No banned words or dashes in the changed copy.
 - Next: row 9 (S8, odd input formats) on the 12-10 evening run; rows 10 to 12 take the remaining batches; qa list checked first every run.
+
+12-10-2026 evening (regular crew, row 9; started 02:18 UTC):
+- Checked: `npm test` 180 tests, 170 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236) at start. No open qa issues. No new dependencies, no decision issue.
+- Visitors for 12-10: the row is written (`2026-12-10,0.0553,0,`) but the visitors cell is empty. Logged as is; no further search and ops/metrics.csv was not edited.
+- Row 9 S8 (bbdef98), five odd-format pages, one real answer each, all facts checked in code:
+  - /microdvd-sub-to-srt/: "How does it know the frame rate of my .sub file?" Backed by the first-line header rule (formats.ts:37-42), the 23.976 default (subs.ts:159), and the tool's guess message (Tool.astro:818-822).
+  - /smi-to-srt/: "My SAMI file has two languages. Which one do I get?" Backed by the track picker and "This file holds N languages. Pick the one you want." (Tool.astro:800-826) and parseSami (subs.ts:166-170).
+  - /xml-to-srt/: "Which XML files does it read?" Backed by parseYouTubeXml (formats.ts:208-231): text start/dur in seconds, p t/d in milliseconds, three seconds when the length is missing; TTML is read by content (subs.ts:172).
+  - /stl-to-srt/: "EBU STL or Spruce STL: does it matter which I have?" Backed by the binary signature and header rate (formats.ts:235-297) and the Spruce text reader that uses the picked rate (formats.ts:307-327, subs.ts:174).
+  - /txt-to-srt/: "What happens to blank lines and long paragraphs?" Backed by parseTxt (formats.ts:357-401): blank lines split paragraphs, sentences split cues, 42-character wrap into at most two rows, 100 ms between cues, reading speed sets each duration.
+- Choice: kept the primary txt-to-srt question. The existing FAQ covers reading speed and 42-character wrap but not how blank lines and long paragraphs become cues, so the new answer adds that without repeating the old one.
+- Final state: 180 tests pass, 92 pages, links ok, thin pages 2 of 91. Row 9 marked DONE bbdef98. No banned words or dashes in the changed copy.
+- Next: row 10 (S9, ASS, VTT and picture subtitles) on the 12-11 morning run; rows 11 and 12 take the last batches; qa list checked first every run.

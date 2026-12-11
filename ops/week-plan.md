@@ -73,7 +73,7 @@ Targets:
 | 6 | Wed 12-09 morning | 12-09 14:17 | S6: not-indexed list, five pages. DONE 2e79130 |
 | 7 | Wed 12-09 evening | 12-10 02:17 | S6. DONE 2e79130 |
 | 8 | Thu 12-10 morning | 12-10 14:17 | S7: one answer each on shift-subtitle-timing, sync-subtitles, shift-subtitles-from-a-line, change-subtitle-frame-rate, convert-25-fps-to-23976, plus the one-hour drift test in test/core.test.ts. Done = 180 pass, links ok, thin 2 of 91, one commit, log line with the 12-10 visitors from metrics.csv. DONE 1b398d2 |
-| 9 | Thu 12-10 evening | 12-11 02:17 | S8: microdvd-sub-to-srt, smi-to-srt, xml-to-srt, stl-to-srt, txt-to-srt. Done = 180 pass, links ok, one commit, log line with yesterday's visitors. |
+| 9 | Thu 12-10 evening | 12-11 02:17 | S8: microdvd-sub-to-srt, smi-to-srt, xml-to-srt, stl-to-srt, txt-to-srt. Done = 180 pass, links ok, one commit, log line with yesterday's visitors. DONE bbdef98 |
 | 10 | Fri 12-11 morning | 12-11 14:17 | S9: ass-to-srt (with the {\an8} test), ass-to-vtt, srt-to-vtt, srt-to-txt, sup-to-srt. Done = 181 pass, links ok, one commit, visitors in the log. |
 | 11 | Fri 12-11 evening | 12-12 02:17 | S10: subtitle-cleaner, srt-editor, remove-duplicate-subtitles, renumber-srt, fix-subtitle-encoding. Done = 181 pass, links ok, one commit, visitors in the log. |
 | 12 | Sat 12-12 morning | 12-12 14:17 | S11: merge-subtitles, batch-convert-subtitles, then the count: a log line listing all 28 pages with their batch hash. Done = 181 pass, links ok, `grep -c "q: '" src/site.ts` 22 higher than before row 8 (write both numbers). |

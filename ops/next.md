@@ -1,5 +1,5 @@
-- Row 9 (Thu 12-10 evening) is S8 in ops/week-specs.md: one answer each on microdvd-sub-to-srt, smi-to-srt, xml-to-srt, stl-to-srt and txt-to-srt, questions and code lines in that section.
-- Done for row 9 = 180 tests pass, links ok, thin 2 of 91, one commit, and a log line with the real 12-10 visitors from ops/metrics.csv.
+- Row 10 (Fri 12-11 morning) is S9 in ops/week-specs.md: one answer each on ass-to-srt (with the {\an8} test), ass-to-vtt, srt-to-vtt, srt-to-txt and sup-to-srt.
+- Done for row 10 = 181 tests pass, links ok, thin 2 of 91, one commit, and a log line with the 12-11 visitors from ops/metrics.csv.
 - Check `gh issue list --label qa --state open` first every run and fix new qa items before the row.
-- Rows 10 to 12 take the remaining batches (ASS and VTT, clean and edit, merge and batch); no 301 merges, no other pages, no guides.
-- Row 12 also counts all 28 pages and writes the file:line backed log line for each.
+- Row 11 takes the clean and edit pages, row 12 the merge and batch pages plus the count of all 28.
+- The 12-10 visitors cell is still empty in metrics.csv; check it again on the next run without editing the file.

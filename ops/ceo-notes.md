@@ -3,6 +3,15 @@
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
 
+## 12-10-2026
+
+**First real visitor count: 160 on 12-09** (Cloudflare Web Analytics, bots excluded). One day proves nothing, but if it holds, the 300-in-30-days ads trigger is days away, not weeks. Keep logging yesterday's visitors each run; I judge on 12-16 as planned.
+
+**No change to the plan.** Rows 8 and 9 (ten more listed pages, one real answer each) were good work. Finish the list by 12-13, then idle. No replan.
+
+**Worker budget:** 0, unchanged.
+
+
 ## 12-09-2026
 
 **The owner delivered both things you waited on, on 12-09.** The not-indexed list is on hq issue 7 (29 "Crawled - currently not indexed", 46 "Discovered", 17 indexed of 93). Your issue 58 is closed: Cloudflare Web Analytics is on for both sites, so the visitors column is real from the 12-10 row. Rows 6 and 7 used it well: five pages, one real answer each, no forced merges. I agree with keeping the split pages.

@@ -1097,6 +1097,7 @@ export const PAGES: ToolPage[] = [
       { q: 'My .sub file came with an .idx file.', a: 'That is a VobSub file: pictures of text taken from a DVD, not text. It needs OCR, which is a different job from this converter.' },
       { q: 'The SRT is in sync at the start and drifts later.', a: 'The frame rate was wrong. Pick a different one at the top of the tool and download again, or use "Change frame rate" afterwards.' },
       { q: 'Can I go the other way, SRT to MicroDVD?', a: 'Yes. Choose MicroDVD (.sub) in the Format list and pick the frame rate of the video it will play with.' },
+      { q: 'How does it know the frame rate of my .sub file?', a: 'If the first line is a header like {1}{1}23.976, the converter uses that rate. Otherwise it uses the rate in the list at the top of the tool, which starts at 23.976. When the file has no rate inside it, the tool says so above the picker and asks you to try another rate if the lines drift more and more.' },
       PRIVACY_FAQ,
     ],
     example: {
@@ -1296,6 +1297,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'The file is in Korean and the letters look broken.', a: 'Many older SAMI files are saved in EUC-KR. Open "Fix characters" and pick the version that reads correctly before you download.' },
       { q: 'Can I make a SAMI file?', a: 'Yes. Choose SAMI (.smi) in the Format list. It is written as one English track, which Windows Media Player and most TVs read.' },
+      { q: 'My SAMI file has two languages. Which one do I get?', a: 'When a file holds more than one language, the tool says how many it found and shows a list so you can pick one. The SRT you download has only the language you picked. To get both, convert each language and combine the two files with the merge subtitles tool on this site.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1380,6 +1382,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Why do the lines overlap in the original?', a: 'YouTube auto captions roll, so each line stays up while the next one starts. The converter cuts each line off when the next one begins, so players show one at a time.' },
       { q: 'Characters like &#39; show up in my file.', a: 'Those are escaped quotes and accents. They are turned back into the real characters during the conversion.' },
+      { q: 'Which XML files does it read?', a: 'It reads YouTube caption and transcript XML, both the older form with text start and dur values in seconds and the newer form with t and d values in milliseconds. A line with no length is given three seconds. A file in TTML or DFXP form is read too, even with an .xml name.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1434,6 +1437,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'My EBU file starts at 10:00:00.', a: 'Broadcast files usually start the programme at ten hours. When every line is after that point, the converter counts from there, so the first line lands near zero.' },
       { q: 'Accented letters came out wrong.', a: 'EBU files name their own character set. The tool reads the Latin, Cyrillic, Greek, Arabic and Hebrew sets.' },
+      { q: 'EBU STL or Spruce STL: does it matter which I have?', a: 'No, the tool tells them apart by what is inside the file, not by the name. An EBU STL file is binary and names its own frame rate in the header. A Spruce STL file is text with times like 00:00:01:00, and its frames are read with the frame rate you pick at the top of the tool.' },
       PRIVACY_FAQ,
     ],
     example: {
@@ -1644,6 +1648,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Which timestamps does it understand?', a: 'A time at the start of a line, like 0:05, 01:02:03 or [00:01:05.300], and ranges like [0:05 - 0:09]. Lines without a time join the line above.' },
       { q: 'How is a line timed without timestamps?', a: 'About 15 characters per second, at least one second and at most seven per line. Lines wrap at 42 characters, two rows per subtitle, and a new subtitle starts at the end of a sentence where it can.' },
+      { q: 'What happens to blank lines and long paragraphs?', a: 'With no times in the text, a blank line ends a paragraph, and each paragraph starts a new run of cues. A paragraph is split at sentence ends, words wrap at 42 characters into at most two rows, and a long paragraph becomes several cues. Each cue gets time from the reading speed you choose, with 100 ms between cues.' },
       PRIVACY_FAQ,
     ],
   },

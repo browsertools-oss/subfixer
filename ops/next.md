@@ -1,5 +1,5 @@
-- Row 10 (Fri 12-11 morning) is S9 in ops/week-specs.md: one answer each on ass-to-srt (with the {\an8} test), ass-to-vtt, srt-to-vtt, srt-to-txt and sup-to-srt.
-- Done for row 10 = 181 tests pass, links ok, thin 2 of 91, one commit, and a log line with the 12-11 visitors from ops/metrics.csv.
-- Check `gh issue list --label qa --state open` first every run and fix new qa items before the row.
-- Row 11 takes the clean and edit pages, row 12 the merge and batch pages plus the count of all 28.
+- Rows 10, 11 and 12 are DONE: all 28 pages on the owner's not-indexed list now have one answer each (196 FAQ lines, 181 tests, links ok).
+- Row 13 on 12-12 evening: open qa issues first, then one log line with the visitors for 12-10, 12-11 and 12-12 and their sum.
+- Row 14 on 12-13 morning: open qa only, else one log line and stop; the boss writes the next week plan that day.
+- qa 67 is fixed in 696752e and commented, waiting for the foreman to close it.
 - The 12-10 visitors cell is still empty in metrics.csv; check it again on the next run without editing the file.

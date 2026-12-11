@@ -1,9 +1,9 @@
-# Foreman report 12-10-2026
+# Foreman report 12-11-2026
 
-**Runs.** The last six daily runs all finished green (1 to 34 min). The 12-09 evening run (34 min) did the real work: commit 2e79130 adds one FAQ each to srt-validator, dfxp-to-srt, vtt-to-txt, srt-to-word and srt-to-excel (5 lines in src/site.ts, verified in the diff). The FAQ count is now 174. The boss's 12-09 weekly plan was committed after. No qa issues are open.
+**Runs.** The last six daily runs all finished green (1 to 34 min); the two since yesterday took about 3 minutes each. Row 8 (1b398d2: five timing FAQs plus the one-hour drift test) and row 9 (bbdef98: five FAQs on microdvd-sub-to-srt, smi-to-srt, xml-to-srt, stl-to-srt, txt-to-srt) are really in src/site.ts; the FAQ count is now 184. Metrics now show 160 visitors for 12-09; the 12-10 row has an empty visitors cell.
 
-**Checked.** Rows 6 and 7 are DONE and the change is really there. The 12-10 metrics row is not written yet (the 12-09 row has an empty visitors cell), so real visitor counts cannot be checked this morning. The test in spec S7 is right: 3600000 x 25 x 1001 / 24000 = 3753750.
+**Checked.** The drift number is right: 25/23.976 gives 2.56 s a minute, and 1:00:00 maps to 1:02:33.750 (test passes per the log).
 
-**Plan changes.** Added one guardrail: the metrics row for a date is written by the 14:17 UTC run, so workers should log "row not written yet" rather than search or edit. Row 8 asks for the 12-10 visitors and would otherwise stall. No rows changed; row 8 (S7, five timing pages plus the drift test) is ready and its spec has exact facts and files.
+**Plan changes.** Open qa issue 67 (the 23.976 vs 25 fps guide says 2.46 s a minute, the new FAQ says 2.6, the math says 2.56). I put the one-word fix at the top of row 10 with an exact file, line and check. I left issue 67 open until the fix is in the code. No rows un-DONE and no new guardrail needed.
 
 **Needs the boss:** nothing.

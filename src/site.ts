@@ -410,6 +410,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Is the fixed file always UTF-8?', a: 'No. The download is UTF-8 by default, which current players expect. If an older device needs ANSI, pick it in the Save as list under Fix characters.' },
       { q: 'What if none of the readings looks right?', a: 'Try the language choice first, since it narrows the readings. If none of them reads correctly, the weird characters guide explains what to check next.' },
+      { q: 'Does it fix VTT, ASS and SAMI files too?', a: 'Yes. The readings are made from the raw bytes before the tool knows the format, so VTT, ASS, SSA and SAMI files get the same list of readings as SRT. Pick the one that reads correctly, and the file is saved in the format you pick, UTF-8 by default.' },
       { q: 'My TV only shows subtitles saved as ANSI. Can I do that here?', a: 'Yes. In the encoding panel, open the Save as list and pick the ANSI encoding your TV needs. ANSI means the old code page for your language; Windows-1252 is the one for Western Europe.' },
       { q: 'What happens to letters ANSI can not store?', a: 'They become ? in the saved file, and the tool tells you how many were lost. The preview shows the result before you download.' },
       { q: 'Plex shows the subtitles right in the browser but wrong on Android. Why?', a: 'Some player apps read an old code page file as UTF-8, and others guess the encoding. A UTF-8 copy reads the same in every app, so save one with this tool and put that file next to the video.' },
@@ -583,6 +584,10 @@ export const PAGES: ToolPage[] = [
         q: 'Premiere Pro or DaVinci Resolve rejected my SRT. Will a copy from here import?',
         a: 'Often, yes. The copy you download starts with line 1, writes every time in the standard 00:00:01,500 form with a comma, and numbers the lines in order. A line whose time can not be read at all is left out, so run the file through the SRT checker first and fix the lines it names.',
       },
+      {
+        q: 'Can I edit an ASS file without losing its styles?',
+        a: 'Yes. When an ASS or SSA file is saved as ASS, the editor rebuilds the file from your source copy, so the script info, named styles, layers and position tags stay. A line you changed keeps its original position block, and a new line uses the first style.',
+      },
       PRIVACY_FAQ,
     ],
   },
@@ -654,6 +659,7 @@ export const PAGES: ToolPage[] = [
         q: 'What does "repeated lines" do?',
         a: 'Some files show the same line twice in a row, split into two cues. Back-to-back copies are merged into one line that runs for the time of both. A repeat that shows up again while the first is still on screen is folded into it too, as long as it is within eight lines of it.',
       },
+      { q: 'Which song lines does it remove?', a: 'It removes a line that starts with ♪, ♫ or #, and a line that ends with ♪ or ♫. A line with a music note only in the middle stays, so normal dialogue is not lost. The option is called "Music and song lines: ♪ la la ♪" and it starts ticked.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1005,6 +1011,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Which lines count as duplicates?', a: 'Lines with the same words, ignoring formatting, that follow each other within half a second, or that are both on screen at the same time and no more than eight lines apart.' },
       { q: 'Is the file renumbered?', a: 'Yes. Lines are put in time order and numbered again from 1. For SRT output, the Number from box lets you start at another number.' },
+      { q: 'When two copies are joined, which times are kept?', a: 'The first copy stays, with its own start time and the later of the two end times, so the line stays on screen as long as either copy did. The later copy is removed. This holds for a copy that follows within half a second and for a repeat up to eight lines back that is still on screen.' },
       PRIVACY_FAQ,
     ],
     example: {
@@ -1039,6 +1046,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Why would I start from another number?', a: 'When a file is the second part of a longer one, you can carry the numbering on from where the first part ended.' },
       { q: 'Does it change the text?', a: 'No. Nothing else changes unless you tick one of the clean-up options. Lines with no text at all are dropped.' },
+      { q: 'What if two lines start at the same time?', a: 'The lines are sorted by start time, and two with the same start keep the order they had in the file, because the sort is stable. Each line then gets the next number in that order.' },
       PRIVACY_FAQ,
     ],
     example: {

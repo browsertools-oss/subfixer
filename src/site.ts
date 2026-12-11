@@ -323,6 +323,7 @@ export const PAGES: ToolPage[] = [
       { q: 'Can I use the VTT file in VLC?', a: 'Yes, VLC plays .vtt files. The file is saved as UTF-8, which VLC reads.' },
       { q: 'Does VTT keep the italics from my SRT file?', a: 'Yes. Italic, bold and underline tags are kept. Other tags, and ASS override tags like {\\i1}, are dropped because VTT does not use them.' },
       { q: 'Does the tool add cue position settings?', a: 'No. The file gets plain cues, so the player decides where lines sit. Most players show them at the bottom of the video.' },
+      { q: 'Can I convert a whole folder of SRT files to VTT at once?', a: 'Yes. Choose or drop as many files as you like, and each one is converted to VTT. They come back in one zip named subtitles-fixed.zip, and each file keeps its own name with the .vtt ending.' },
       PRIVACY_FAQ,
     ],
   },
@@ -382,6 +383,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'Why are signs and karaoke lines doubled or out of place?', a: 'ASS files often stack the same line on several layers for signs and effects. Copies with the same time and text are merged into one, but signs still show at the bottom because SRT cannot position text. Remove any you do not want in "Check and edit".' },
+      { q: 'Will lines placed at the top of the screen stay at the top?', a: 'No. Only italic, bold and underline become SRT tags. Position tags such as {\\an8} are dropped, so the player decides where each line sits, and most players show it at the bottom. If the position matters, keep the ASS file.' },
       PRIVACY_FAQ,
     ],
   },
@@ -679,6 +681,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'What about fonts, colors and positions?', a: 'VTT has no place for most ASS styling, so fonts, colors, positions and effects are dropped. If you need those, keep the ASS file and use a player that supports it, like VLC or mpv.' },
+      { q: 'Are italics and line breaks kept?', a: 'Yes. Italic, bold and underline become VTT tags, and a \\N in the ASS file becomes a real line break. Other override tags are removed, so the words stay and the styling does not.' },
       PRIVACY_FAQ,
     ],
   },
@@ -759,6 +762,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'What does the text look like?', a: 'Each subtitle becomes one line, with its own line breaks joined by a space. With times, each line starts with [00:01:02,500 - 00:01:04,000].' },
+      { q: 'Are tags like <i> and {\\an8} removed?', a: 'Yes. The transcript keeps the words and drops angle bracket tags such as <i> and ASS override blocks such as {\\an8}. If a cue had more than one line of text, the lines are joined with a space, so each subtitle becomes one line.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1615,6 +1619,7 @@ export const PAGES: ToolPage[] = [
       { q: 'How long does the OCR take?', a: 'It processes one picture per line. A feature-length film with hundreds of lines can take a minute or more on a slower device. The first run also downloads the text reader and language data, which is the few MB you see when you start.' },
       { q: 'Can I use the .sup file directly in VLC?', a: 'VLC can play .sup files embedded in the video or as a sidecar, but you cannot edit them. This tool converts them to SRT so you can fix the text.' },
       { q: 'Can I save it as VTT or ASS instead?', a: 'Yes. After the text is read, pick WebVTT or ASS in the Format list above the Download button.' },
+      { q: 'Which languages can it read?', a: 'It reads 24 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Hungarian, Romanian, Turkish, Greek, Russian, Ukrainian, Hebrew, Arabic, Chinese (simplified), Japanese and Korean. Pick its language in the list on the page before you start, and if the words look wrong, pick another language and it reads the file again.' },
     ],
     guide: 'sup-to-srt-guide',
   },

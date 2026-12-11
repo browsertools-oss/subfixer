@@ -159,6 +159,14 @@ test('ass parse strips tags, raw retime keeps them', () => {
   assert.match(srt, /<i>Hi<\/i>\r\nthere/);
 });
 
+test('ass to srt drops position tags but keeps the words', () => {
+  const ev = 'Dialogue: 0,0:00:05.00,0:00:06.00,Default,,0,0,0,,{\\an8}Top line\nDialogue: 0,0:00:07.00,0:00:08.00,Default,,0,0,0,,{\\an8}Bottom\\Nline\n';
+  const d = parse(ASS + ev);
+  const srt = build(d.captions, 'srt');
+  assert.match(srt, /Top line/);
+  assert.doesNotMatch(srt, /an8/);
+});
+
 test('parseTime', () => {
   assert.equal(parseTime('1:02:03,500'), 3723500);
   assert.equal(parseTime('-2.5'), -2500);

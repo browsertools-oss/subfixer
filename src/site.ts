@@ -410,7 +410,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Is the fixed file always UTF-8?', a: 'No. The download is UTF-8 by default, which current players expect. If an older device needs ANSI, pick it in the Save as list under Fix characters.' },
       { q: 'What if none of the readings looks right?', a: 'Try the language choice first, since it narrows the readings. If none of them reads correctly, the weird characters guide explains what to check next.' },
-      { q: 'Does it fix VTT, ASS and SAMI files too?', a: 'Yes. The readings are made from the raw bytes before the tool knows the format, so VTT, ASS, SSA and SAMI files get the same list of readings as SRT. Pick the one that reads correctly, and the file is saved in the format you pick, UTF-8 by default.' },
+      { q: 'Does it fix VTT, ASS and SAMI files too?', a: 'Yes. The readings come from the raw bytes before the tool knows the format. So VTT, ASS, SSA and SAMI files get the same list as SRT. Pick the one that reads correctly, and the file is saved in the format you pick, UTF-8 by default.' },
       { q: 'My TV only shows subtitles saved as ANSI. Can I do that here?', a: 'Yes. In the encoding panel, open the Save as list and pick the ANSI encoding your TV needs. ANSI means the old code page for your language; Windows-1252 is the one for Western Europe.' },
       { q: 'What happens to letters ANSI can not store?', a: 'They become ? in the saved file, and the tool tells you how many were lost. The preview shows the result before you download.' },
       { q: 'Plex shows the subtitles right in the browser but wrong on Android. Why?', a: 'Some player apps read an old code page file as UTF-8, and others guess the encoding. A UTF-8 copy reads the same in every app, so save one with this tool and put that file next to the video.' },
@@ -586,7 +586,7 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: 'Can I edit an ASS file without losing its styles?',
-        a: 'Yes. When an ASS or SSA file is saved as ASS, the editor rebuilds the file from your source copy, so the script info, named styles, layers and position tags stay. A line you changed keeps its original position block, and a new line uses the first style.',
+        a: 'Yes. When an ASS or SSA file is saved in its own format, the editor rebuilds it from your source copy. The script info, named styles, layers and position tags stay. A line you changed keeps its original position block, and a new line uses the first style.',
       },
       PRIVACY_FAQ,
     ],
@@ -659,7 +659,7 @@ export const PAGES: ToolPage[] = [
         q: 'What does "repeated lines" do?',
         a: 'Some files show the same line twice in a row, split into two cues. Back-to-back copies are merged into one line that runs for the time of both. A repeat that shows up again while the first is still on screen is folded into it too, as long as it is within eight lines of it.',
       },
-      { q: 'Which song lines does it remove?', a: 'It removes a line that starts with ♪, ♫ or #, and a line that ends with ♪ or ♫. A line with a music note only in the middle stays, so normal dialogue is not lost. The option is called "Music and song lines: ♪ la la ♪" and it starts ticked.' },
+      { q: 'Which song lines does it remove?', a: 'It removes a line that starts with ♪, ♫ or #, and a line that ends with ♪ or ♫. A line with a music note only in the middle stays. That way normal dialogue is not lost. The option is called "Music and song lines: ♪ la la ♪" and it starts ticked.' },
       PRIVACY_FAQ,
     ],
   },
@@ -768,7 +768,7 @@ export const PAGES: ToolPage[] = [
     },
     faq: [
       { q: 'What does the text look like?', a: 'Each subtitle becomes one line, with its own line breaks joined by a space. With times, each line starts with [00:01:02,500 - 00:01:04,000].' },
-      { q: 'Are tags like <i> and {\\an8} removed?', a: 'Yes. The transcript keeps the words and drops angle bracket tags such as <i> and ASS override blocks such as {\\an8}. If a cue had more than one line of text, the lines are joined with a space, so each subtitle becomes one line.' },
+      { q: 'Are tags like <i> and {\\an8} removed?', a: 'Yes. The transcript keeps the words and drops angle bracket tags such as <i> and ASS override blocks such as {\\an8}. If a cue had more than one line of text, the lines are joined with a space. Each subtitle becomes one line.' },
       PRIVACY_FAQ,
     ],
   },
@@ -894,7 +894,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Is there a limit?', a: 'Up to 100 files at a time. The browser reads the files into memory, so a season of normal subtitle files, usually under 1 MB each, is fine. Very large files or a very large batch can run slowly.' },
       { q: 'Each file needs a different offset.', a: 'Then fix them one at a time. A batch applies the same settings to every file.' },
-      { q: 'How do I get the files back?', a: 'Choose or drop more than one file and the button reads "Download N files as a zip". The download is one zip named subtitles-fixed.zip, and inside it each file keeps its own name with the ending of the format you picked; a file already in that format gets .fixed before the extension. If you chose a single-byte encoding, the page also says how many characters could not be stored.' },
+      { q: 'How do I get the files back?', a: 'Choose or drop more than one file and the button reads "Download N files as a zip". The download is one zip named subtitles-fixed.zip. Inside it, each file keeps its own name with the ending of the format you picked. A file already in that format gets .fixed before the extension. If you chose a single-byte encoding, the page also says how many characters could not be stored.' },
       PRIVACY_FAQ,
     ],
   },
@@ -1012,7 +1012,7 @@ export const PAGES: ToolPage[] = [
     faq: [
       { q: 'Which lines count as duplicates?', a: 'Lines with the same words, ignoring formatting, that follow each other within half a second, or that are both on screen at the same time and no more than eight lines apart.' },
       { q: 'Is the file renumbered?', a: 'Yes. Lines are put in time order and numbered again from 1. For SRT output, the Number from box lets you start at another number.' },
-      { q: 'When two copies are joined, which times are kept?', a: 'The first copy stays, with its own start time and the later of the two end times, so the line stays on screen as long as either copy did. The later copy is removed. This holds for a copy that follows within half a second and for a repeat up to eight lines back that is still on screen.' },
+      { q: 'When two copies are joined, which times are kept?', a: 'The first copy stays, with its own start time and the later of the two end times. So the line stays on screen as long as either copy did. The later copy is removed. This holds for a copy that follows within half a second. It also holds for a repeat up to eight lines back that is still on screen.' },
       PRIVACY_FAQ,
     ],
     example: {
@@ -1628,7 +1628,7 @@ export const PAGES: ToolPage[] = [
       { q: 'How long does the OCR take?', a: 'It processes one picture per line. A feature-length film with hundreds of lines can take a minute or more on a slower device. The first run also downloads the text reader and language data, which is the few MB you see when you start.' },
       { q: 'Can I use the .sup file directly in VLC?', a: 'VLC can play .sup files embedded in the video or as a sidecar, but you cannot edit them. This tool converts them to SRT so you can fix the text.' },
       { q: 'Can I save it as VTT or ASS instead?', a: 'Yes. After the text is read, pick WebVTT or ASS in the Format list above the Download button.' },
-      { q: 'Which languages can it read?', a: 'It reads 24 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Hungarian, Romanian, Turkish, Greek, Russian, Ukrainian, Hebrew, Arabic, Chinese (simplified), Japanese and Korean. Pick its language in the list on the page before you start, and if the words look wrong, pick another language and it reads the file again.' },
+      { q: 'Which languages can it read?', a: 'It reads 24 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Hungarian, Romanian, Turkish, Greek, Russian, Ukrainian, Hebrew, Arabic, Chinese (simplified), Japanese and Korean. Pick its language in the list on the page before you start. If the words look wrong, pick another language and it reads the file again.' },
     ],
     guide: 'sup-to-srt-guide',
   },

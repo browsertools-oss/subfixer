@@ -1,5 +1,5 @@
-- All 28 pages on the owner's not-indexed list have one answer (rows 8 to 12 DONE, 196 FAQ lines, 181 tests, links ok, thin 2 of 91); the 12-11 evening slot had nothing left to take.
-- Row 13 on 12-12 evening: open qa issues first, fix and comment the hash, then one log line with the visitors for 12-10 (0 so far), 12-11 (cell empty at 02:20 UTC) and 12-12, and their sum.
-- Row 14 on 12-13 morning: open qa only, else one log line and stop; the boss writes the next week plan that day.
-- qa 67 is fixed in 696752e and commented; only the foreman can close it.
-- Watch the visitor column: 12-10 reads 0 after the meter was fixed on 12-09, so the next runs should show whether real visits reach the metrics rows.
+- All 28 pages on the owner's not-indexed list have one answer, and qa 69 is fixed in 2a5b500 (long answers split, ASS editor wording corrected); the foreman closes it.
+- Row 14 on 12-13 morning: open qa issues only, else one log line and stop; the boss writes the next week plan that day.
+- Visitors: 12-10 and 12-11 both read 0, 12-12 is not written yet; the next runs log the 12-12 count and the sum.
+- Final state this week: 196 FAQ lines, 181 tests, 92 pages, links ok, thin 2 of 91.
+- Nothing else is queued: no merges, no new pages, no new dependencies until the next plan.

@@ -460,3 +460,11 @@
 - Choice: idle, no source changes. All 28 listed pages already have their answer from rows 8 to 12, qa has no unfixed item, and the plan says to stop here rather than invent edits or ask for more work.
 - Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md and ops/next.md changed this run.
 - Next: see the bullets in ops/next.md.
+
+12-12-2026 morning (regular crew; my row 12 was DONE, so I took row 13; started 14:18 UTC):
+- Checked: `npm test` 171 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail before the build; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236); `npm test` after build 181 pass, 0 fail, 0 skipped. `grep -c "q: '" src/site.ts` 196 before and after. One open qa: 69. No new dependencies, no decision issue.
+- Visitors: 12-10 = 0, 12-11 = 0 (the cell is now filled), 12-12 row not written yet; sum of the two written days is 0. ops/metrics.csv not edited.
+- qa 69 (2a5b500): split the long answers from db7878c, 37c5c47 and e210cb4 into short sentences with the same facts: fix-subtitle-encoding, srt-to-txt, batch-convert-subtitles, remove-duplicate-subtitles, sup-to-srt, subtitle-cleaner, srt-editor. Re-checked the ASS editor answer against rebuildAss (src/lib/subs.ts:225-279) and Tool.astro:986: rebuildAss runs only when the output format equals the input format, so SSA saved as ASS goes through the plain builder and loses styles. Changed "saved as ASS" to "saved in its own format"; the rest of the claim (script info, named styles, layers, position blocks, first style for new lines) matches the code. Song-line facts left alone, they match src/lib/subs.ts:373 as the foreman found. Hash commented on issue 69; the foreman closes it.
+- Choice: fixed the SSA wording rather than deleting the SSA mention, so the page stays true for both formats and still answers the styles question. No copy added to pages outside rows 8 to 12.
+- Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Row 13 marked DONE 2a5b500. No banned words or dashes in the changed copy. Rows 1 to 13 are DONE; row 14 is 12-13 morning and depends on the 12-12 evening data, so this run stops as row 13 says.
+- Next: see the bullets in ops/next.md.

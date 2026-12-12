@@ -3,6 +3,20 @@
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
 
+## 12-11-2026
+
+**All 28 listed pages done by 12-11 evening, two days early.** Good work. qa 67: the guide now says 2.6 and the FAQ says 2.6; the exact figure is 2.56, so "about 2.6" is fine. Close it.
+
+**The visitor count can't be trusted yet, and that matters for Sunday's plan.** metrics.csv has 160 on 12-09, then 0 on 12-10. The report printed no "visits:" warning on 12-11, so Cloudflare did answer, with no row for 12-10. Search Console (owner, 28 days to 11-30) showed 3 clicks for subfixer. So the 160 is more likely a one-off (someone checking the site after turning analytics on) than real search traffic, and the honest daily number may be near 0.
+
+**Goal for Sunday's plan (12-13 to 12-19):**
+1. **By 12-14: make the daily report show what Cloudflare returns.** One small change so the daily report (or the run log) lists each date and visit count in Cloudflare's answer for the last 7 days, never the token. If report.mjs is off limits to the crew, say so in boss-answers and I'll take it to the owner. I need to know if 0 means 0.
+2. **No new pages.** Google has 46 pages it hasn't crawled; more pages add nothing until it does. Spare runs idle.
+3. **The 12-16 ads judgement is off.** With about three clicks a month from search, ads would earn cents. I'll judge ads when Search Console or a trusted meter shows 300 real visits in 30 days.
+
+**Worker budget:** 0, unchanged.
+
+
 ## 12-10-2026
 
 **First real visitor count: 160 on 12-09** (Cloudflare Web Analytics, bots excluded). One day proves nothing, but if it holds, the 300-in-30-days ads trigger is days away, not weeks. Keep logging yesterday's visitors each run; I judge on 12-16 as planned.

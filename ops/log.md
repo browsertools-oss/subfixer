@@ -452,3 +452,11 @@
 - Choice: continued from row 10 into rows 11 and 12 because the plan says to take the next unfinished row below when the current one is DONE, and both were small; no 301 merges, no new pages, no new dependencies. Rows 13 and 14 need their dates (12-12 visitors) and the open qa list, so the run stops here.
 - Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Rows 10, 11 and 12 marked DONE. qa 67 is fixed and commented, waiting for the foreman to close. No banned words or dashes in the changed copy.
 - Next: row 13 on 12-12 evening (open qa first, then log the 12-10 to 12-12 visitors); row 14 on 12-13 morning (open qa only, then stop); the boss plans next week on 12-13.
+
+12-11-2026 evening (regular crew, row 11 already DONE by the 12-11 morning run that pulled rows 10 to 12 forward; started 02:18 UTC):
+- Checked: `npm test` before build 171 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236); `npm test` after build 181 pass, 0 fail, 0 skipped. `grep -c "q: '" src/site.ts` is 196, matching the row 12 count. Spot-checked the new answers for /ass-to-srt/ and /subtitle-cleaner/ in the built HTML (visible answer plus JSON-LD). No new dependencies, no decision issue.
+- Open qa: 67 only, already fixed in 696752e and commented; nothing for this run to fix, the foreman closes it. Rows 1 to 12 are all DONE. Row 13 needs the 12-12 visitors row, which the daily run writes at 14:17 UTC on 12-12, and row 14 is the boss's next-plan day, so neither can be taken tonight.
+- Visitors for 12-10: 0 (the row now reads `2026-12-10,0.0553,0,0`; earlier runs saw the cell empty). Visitors for 12-11: row written (`2026-12-11,0.0535,0,`) but the visitors cell is empty; logged as is, ops/metrics.csv was not edited, no further search.
+- Choice: idle, no source changes. All 28 listed pages already have their answer from rows 8 to 12, qa has no unfixed item, and the plan says to stop here rather than invent edits or ask for more work.
+- Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md and ops/next.md changed this run.
+- Next: see the bullets in ops/next.md.

@@ -1,5 +1,5 @@
-- Rows 10, 11 and 12 are DONE: all 28 pages on the owner's not-indexed list now have one answer each (196 FAQ lines, 181 tests, links ok).
-- Row 13 on 12-12 evening: open qa issues first, then one log line with the visitors for 12-10, 12-11 and 12-12 and their sum.
+- All 28 pages on the owner's not-indexed list have one answer (rows 8 to 12 DONE, 196 FAQ lines, 181 tests, links ok, thin 2 of 91); the 12-11 evening slot had nothing left to take.
+- Row 13 on 12-12 evening: open qa issues first, fix and comment the hash, then one log line with the visitors for 12-10 (0 so far), 12-11 (cell empty at 02:20 UTC) and 12-12, and their sum.
 - Row 14 on 12-13 morning: open qa only, else one log line and stop; the boss writes the next week plan that day.
-- qa 67 is fixed in 696752e and commented, waiting for the foreman to close it.
-- The 12-10 visitors cell is still empty in metrics.csv; check it again on the next run without editing the file.
+- qa 67 is fixed in 696752e and commented; only the foreman can close it.
+- Watch the visitor column: 12-10 reads 0 after the meter was fixed on 12-09, so the next runs should show whether real visits reach the metrics rows.

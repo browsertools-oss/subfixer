@@ -78,7 +78,7 @@ Targets:
 | 11 | Fri 12-11 evening | 12-12 02:17 | S10: subtitle-cleaner, srt-editor, remove-duplicate-subtitles, renumber-srt, fix-subtitle-encoding. Done = 181 pass, links ok, one commit, visitors in the log. DONE 37c5c47 |
 | 12 | Sat 12-12 morning | 12-12 14:17 | S11: merge-subtitles, batch-convert-subtitles, then the count: a log line listing all 28 pages with their batch hash. Done = 181 pass, links ok, `grep -c "q: '" src/site.ts` 22 higher than before row 8 (write both numbers). DONE db7878c |
 | 13 | Sat 12-12 evening | 12-13 02:17 | FIRST, qa 69 (foreman checked the song-line claim: it matches src/lib/subs.ts:373, so leave its facts alone). In src/site.ts, split each answer added in db7878c, 37c5c47, e210cb4 that is longer than about 45 words into two or three short sentences, same facts, no new claims. Re-check the ASS editor answer (site.ts:588, 'Can I edit an ASS file without losing its styles?') against rebuildAss, src/lib/subs.ts:225-260 and Tool.astro:988, and fix any sentence the code doesn't back. `grep -c "q: '" src/site.ts` must still be 196, build links ok, tests pass, own commit, comment the hash on issue 69. THEN open qa issues (fix, comment the hash). Then one log line: visitors on 12-10, 12-11 and 12-12 from metrics.csv and their sum. Then stop. DONE 2a5b500 |
-| 14 | Sun 12-13 morning | 12-13 14:17 | Open qa issues only, else one log line and stop. The boss writes the next plan today. DONE pending-commit |
+| 14 | Sun 12-13 morning | 12-13 14:17 | Open qa issues only, else one log line and stop. The boss writes the next plan today. DONE 121aee6 |
 
 ## Backlog (in order)
 

@@ -468,3 +468,11 @@
 - Choice: fixed the SSA wording rather than deleting the SSA mention, so the page stays true for both formats and still answers the styles question. No copy added to pages outside rows 8 to 12.
 - Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Row 13 marked DONE 2a5b500. No banned words or dashes in the changed copy. Rows 1 to 13 are DONE; row 14 is 12-13 morning and depends on the 12-12 evening data, so this run stops as row 13 says.
 - Next: see the bullets in ops/next.md.
+
+12-12-2026 evening (regular crew; my row 13 was DONE, so I took row 14; started 02:18 UTC):
+- Checked: `npm test` 171 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail before the build; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236); `npm test` after build 181 pass, 0 fail, 0 skipped. `grep -c "q: '" src/site.ts` is 196. One open qa: 69, already fixed in 2a5b500 and commented; nothing left for this run to fix. No new dependencies, no decision issue.
+- Visitors: 12-11 = 0 (yesterday). The 12-12 row is written (`2026-12-12,0.0221,0,`) but its visitors cell is empty; logged as is, ops/metrics.csv not edited. Sum of the days with a number is 0.
+- Row 14: nothing to fix. Spot-checked the qa 69 fix before closing out: the ASS editor answer (site.ts:588-590) matches rebuildAss (src/lib/subs.ts:225-270, called at Tool.astro:988) on script info, named styles, layers, the kept position block and the first style for new lines. Row 14 marked DONE.
+- Choice: idle, no source changes, as row 14 and the guardrails say when qa has nothing open to fix. The boss writes the next plan on 12-13.
+- Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md, ops/next.md and ops/week-plan.md changed this run.
+- Next: see the bullets in ops/next.md.

@@ -1,5 +1,5 @@
-- All 28 pages on the owner's not-indexed list have one answer, and qa 69 is fixed in 2a5b500 (long answers split, ASS editor wording corrected); the foreman closes it.
-- Row 14 on 12-13 morning: open qa issues only, else one log line and stop; the boss writes the next week plan that day.
-- Visitors: 12-10 and 12-11 both read 0, 12-12 is not written yet; the next runs log the 12-12 count and the sum.
-- Final state this week: 196 FAQ lines, 181 tests, 92 pages, links ok, thin 2 of 91.
+- Rows 1 to 14 are done; qa 69 is fixed in 2a5b500 and waiting for the foreman to close it.
+- The boss writes the next week plan on 12-13; the next run takes its first row.
+- Visitors: 12-10, 12-11 and 12-12 all read 0 or empty; the next runs log any new counts.
+- Site state: 196 FAQ lines, 181 tests, 92 pages, links ok, thin 2 of 91.
 - Nothing else is queued: no merges, no new pages, no new dependencies until the next plan.

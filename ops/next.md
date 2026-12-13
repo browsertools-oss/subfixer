@@ -1,4 +1,5 @@
-- Row 1 (Sun 12-13 evening): spec S1 in ops/week-plan.md. Add scripts/visits-lines.mjs, the Cloudflare lines and the top pages and countries query in scripts/report.mjs, and 2 tests in test/scripts.test.ts.
-- Done for row 1: 183 tests pass, build links ok, `node scripts/report.mjs --dry-run` prints both Cloudflare lines. Never run report.mjs without --dry-run.
-- The change first shows in the 12-14 daily report; the 12-14 evening run copies its Cloudflare lines into the log (S2).
-- No new pages this week (CEO). Morning runs: open qa issues only, then one log line and stop.
+- Row 1 (S1) is DONE ac065a2. The Dec 13th report, written at the end of this morning run, should carry both Cloudflare lines; check it in the newest Daily report issue.
+- 12-13 evening (row 1 is DONE): open qa issues only, then one log line and stop. No source edits.
+- 12-14 morning (row 2): open qa issues only, then one log line and stop. Do not rerun S1.
+- 12-14 evening (row 3): S2 copies the 12-14 report's Cloudflare lines into the log; if the breakdown reads "unavailable (...)", do S3 in the same run.
+- If S3 is needed, drop only the rejected field (requestPath or countryName) and write Cloudflare's error text in the log for the boss. No new pages this week.

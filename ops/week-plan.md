@@ -68,7 +68,7 @@ Morning runs start 14:17 UTC on the same date; evening runs start 02:17 UTC the 
 
 | Row | Run (Pacific) | Starts (UTC) | Items |
 |---|---|---|---|
-| 1 | Sun 12-13 evening | 12-14 02:17 | S1: the Cloudflare lines in the daily report, with 2 new tests. Done = 183 tests pass, build links ok, `node scripts/report.mjs --dry-run` prints a line starting "Cloudflare answer, last 7 days:", one commit, log line. |
+| 1 | Sun 12-13 evening | 12-14 02:17 | S1: the Cloudflare lines in the daily report, with 2 new tests. Done = 183 tests pass, build links ok, `node scripts/report.mjs --dry-run` prints a line starting "Cloudflare answer, last 7 days:", one commit, log line. DONE ac065a2 |
 | 2 | Mon 12-14 morning | 12-14 14:17 | If row 1 is not DONE, do S1 first. Else open qa issues only. Else one log line and stop. |
 | 3 | Mon 12-14 evening | 12-15 02:17 | S2 for the 12-14 report. If its breakdown line says "unavailable", do S3 in this run too. |
 | 4 | Tue 12-15 morning | 12-15 14:17 | S3 only if row 3 logged "breakdown unavailable" and didn't fix it. Else open qa issues only, else one log line and stop. |

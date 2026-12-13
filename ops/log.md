@@ -476,3 +476,9 @@
 - Choice: idle, no source changes, as row 14 and the guardrails say when qa has nothing open to fix. The boss writes the next plan on 12-13.
 - Final state: 181 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md, ops/next.md and ops/week-plan.md changed this run.
 - Next: see the bullets in ops/next.md.
+
+12-13-2026 Weekly plan (boss, Opus):
+- Targets: from the 12-14 report on, each of the last 7 days shows Cloudflare's own count ("no row" told apart from 0); by 12-15 the report lists top pages and countries; every evening run logs Cloudflare's answer and row 14 sums the week on 12-20; no open qa and no new pages by 12-19.
+- Top items: (1) row 1, S1: the daily report prints Cloudflare's per-day answer and a separate top pages and countries query, with 2 tests (CEO item 1, due 12-14); (2) evening rows, S2: copy the Cloudflare lines from each morning's report into this log; (3) row 4, S3 only if Cloudflare rejects the breakdown fields.
+- Facts checked today: the live site serves the Cloudflare beacon and Umami; ads.txt and the AdSense tag are live; Cloudflare answered on 12-11 and 12-12 (no "visits:" warning in the report step) but had no row for 12-10 or 12-11; Stayfile shows 0 on 12-09 when SubFixer shows 160; `site:subfixer.app` returns no subfixer.app pages. 30-day visitor sum 200, of which 160 is 12-09.
+- scripts/report.mjs is not off limits to the crew (CEO asked). Roadmap unchanged; no hires; no decision issue.

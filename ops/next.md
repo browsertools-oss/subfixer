@@ -1,5 +1,4 @@
-- Rows 1 to 14 are done; qa 69 is fixed in 2a5b500 and waiting for the foreman to close it.
-- The boss writes the next week plan on 12-13; the next run takes its first row.
-- Visitors: 12-10, 12-11 and 12-12 all read 0 or empty; the next runs log any new counts.
-- Site state: 196 FAQ lines, 181 tests, 92 pages, links ok, thin 2 of 91.
-- Nothing else is queued: no merges, no new pages, no new dependencies until the next plan.
+- Row 1 (Sun 12-13 evening): spec S1 in ops/week-plan.md. Add scripts/visits-lines.mjs, the Cloudflare lines and the top pages and countries query in scripts/report.mjs, and 2 tests in test/scripts.test.ts.
+- Done for row 1: 183 tests pass, build links ok, `node scripts/report.mjs --dry-run` prints both Cloudflare lines. Never run report.mjs without --dry-run.
+- The change first shows in the 12-14 daily report; the 12-14 evening run copies its Cloudflare lines into the log (S2).
+- No new pages this week (CEO). Morning runs: open qa issues only, then one log line and stop.

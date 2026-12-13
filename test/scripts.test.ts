@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { visitLines, topList } from '../scripts/visits-lines.mjs';
 
 // Each component's <script> body is type-checked as its own file. A name the script
 // uses but never declares (qa 36: LANGS in MkvToMp4.astro) fails here, instead of when
@@ -79,3 +80,23 @@ for (const c of COMPONENTS) {
     assert.deepEqual(found().get(c), []);
   });
 }
+
+test('visitLines tells a missing Cloudflare row from a real 0', () => {
+  const lines = visitLines({ '2026-12-09': 160, '2026-12-12': 0 }, '2026-12-13', 7);
+  assert.equal(lines.length, 7);
+  assert.equal(lines[0], '2026-12-06: no row');
+  assert.equal(lines[3], '2026-12-09: 160');
+  assert.equal(lines[4], '2026-12-10: no row');
+  assert.equal(lines[6], '2026-12-12: 0');
+  assert.deepEqual(visitLines(null, '2026-12-13', 7, 'token not set'), ['no answer (token not set)']);
+});
+
+test('topList sums visits per key and sorts them', () => {
+  const g = [
+    { sum: { visits: 2 }, dimensions: { requestPath: '/a/' } },
+    { sum: { visits: 5 }, dimensions: { requestPath: '/b/' } },
+    { sum: { visits: 1 }, dimensions: { requestPath: '/a/' } },
+  ];
+  assert.equal(topList(g, 'requestPath', 10), '/b/ 5, /a/ 3');
+  assert.equal(topList([], 'requestPath'), 'none');
+});

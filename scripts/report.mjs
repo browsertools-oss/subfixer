@@ -3,6 +3,7 @@
 // Env: OPENROUTER_API_KEY (spend), GH_TOKEN (to post the issue). Revenue sources get added as they go live.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { visitLines, topList } from './visits-lines.mjs';
 
 const dry = process.argv.includes('--dry-run');
 const today = new Date().toISOString().slice(0, 10);
@@ -41,26 +42,47 @@ async function madeToday() {
 // --- visitors: real visits per day from Cloudflare Web Analytics (browser beacon, bots excluded) ---
 // Zone "uniques" counted every IP that hit the site, crawlers included, which overstated traffic ~30x.
 // Returns { "YYYY-MM-DD": visits } for the last 30 days, or null if the token can't read them.
+let cfNote = '';
 async function visitsByDay() {
   const token = process.env.CLOUDFLARE_API_TOKEN;
-  if (!token) { console.warn('visits: CLOUDFLARE_API_TOKEN is not set'); return null; }
+  if (!token) { console.warn('visits: CLOUDFLARE_API_TOKEN is not set'); cfNote = 'token not set'; return null; }
   const H = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
   try {
     const a = await (await fetch('https://api.cloudflare.com/client/v4/accounts', { headers: H })).json();
     const account = a?.result?.[0]?.id;
-    if (!account) { console.warn('visits: token cannot list accounts:', JSON.stringify(a?.errors ?? a).slice(0, 300)); return null; }
+    if (!account) { console.warn('visits: token cannot list accounts:', JSON.stringify(a?.errors ?? a).slice(0, 300)); cfNote = 'token cannot list accounts'; return null; }
     const from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
     const query = `{ viewer { accounts(filter: {accountTag: "${account}"}) { rumPageloadEventsAdaptiveGroups(limit: 100, filter: {date_geq: "${from}", requestHost: "subfixer.app", bot: 0}) { sum { visits } dimensions { date } } } } }`;
     const g = await (await fetch('https://api.cloudflare.com/client/v4/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query }) })).json();
-    if (g?.errors?.length) { console.warn('visits: Cloudflare GraphQL errors:', JSON.stringify(g.errors)); return null; }
+    if (g?.errors?.length) { console.warn('visits: Cloudflare GraphQL errors:', JSON.stringify(g.errors)); cfNote = 'GraphQL errors'; return null; }
     const groups = g?.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups;
-    if (!Array.isArray(groups)) { console.warn('visits: unexpected Cloudflare response:', JSON.stringify(g).slice(0, 500)); return null; }
+    if (!Array.isArray(groups)) { console.warn('visits: unexpected Cloudflare response:', JSON.stringify(g).slice(0, 500)); cfNote = 'unexpected response'; return null; }
     // The beacon is live on every page, so an empty answer means Cloudflare returned nothing, not zero visits.
-    if (!groups.length) { console.warn('visits: Cloudflare returned no rows; keeping the existing counts'); return null; }
+    if (!groups.length) { console.warn('visits: Cloudflare returned no rows; keeping the existing counts'); cfNote = 'no rows returned'; return null; }
     const out = {};
     for (const x of groups) out[x.dimensions.date] = (out[x.dimensions.date] ?? 0) + (x.sum?.visits ?? 0);
     return out;
-  } catch (e) { console.warn('visits: request failed:', e?.message ?? e); return null; }
+  } catch (e) { console.warn('visits: request failed:', e?.message ?? e); cfNote = 'request failed'; return null; }
+}
+
+// Top pages and countries for the last 7 days. Returns a string for the report; never throws.
+async function visitsBreakdown() {
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  if (!token) return 'unavailable (token not set)';
+  const H = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  try {
+    const a = await (await fetch('https://api.cloudflare.com/client/v4/accounts', { headers: H })).json();
+    const account = a?.result?.[0]?.id;
+    if (!account) return 'unavailable (token cannot list accounts)';
+    const from = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+    const ask = async (dim) => {
+      const query = `{ viewer { accounts(filter: {accountTag: "${account}"}) { rumPageloadEventsAdaptiveGroups(limit: 200, filter: {date_geq: "${from}", requestHost: "subfixer.app", bot: 0}) { sum { visits } dimensions { ${dim} } } } } }`;
+      const g = await (await fetch('https://api.cloudflare.com/client/v4/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query }) })).json();
+      if (g?.errors?.length) throw new Error(`${dim}: ${String(g.errors[0]?.message ?? 'error').slice(0, 200)}`);
+      return topList(g?.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups, dim, 10);
+    };
+    return `pages: ${await ask('requestPath')}. Countries: ${await ask('countryName')}.`;
+  } catch (e) { return `unavailable (${String(e?.message ?? e).slice(0, 200)})`; }
 }
 
 // --- history ---
@@ -79,6 +101,10 @@ const made = await madeToday();
 const without = rows.filter((r) => r.date !== today);
 without.push({ date: today, spent: aiToday, made, visitors: null });
 const seen = await visitsByDay();
+const cfLines = visitLines(seen, today, 7, cfNote);
+const cfTop = await visitsBreakdown();
+console.log('Cloudflare answer, last 7 days: ' + cfLines.join('; '));
+console.log('Cloudflare breakdown, last 7 days: ' + cfTop);
 if (seen) {
   // Rewrite every finished day in the window (days with no beacon hits are 0); today stays blank until tomorrow.
   const from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -149,6 +175,10 @@ The first line is money made and the second is cash spent (domains, credits, pla
 | Net | ${usd(made - spentToday)} | ${usd(mtdMade - mtdSpent)} | |
 
 Visitors yesterday: ${yVisitors == null ? 'not counted yet' : yVisitors}. Last 7 days: ${hist.slice(-8).reduce((a, r) => a + (r.visitors ?? 0), 0)}.
+
+Cloudflare's answer, last 7 days (visits, bots excluded; "no row" means Cloudflare sent nothing for that date and the CSV shows 0): ${cfLines.join('; ')}.
+
+Cloudflare breakdown, last 7 days: ${cfTop}
 
 LLM spend today: ${llmTotal == null ? 'not available (no key yet)' : usd(llmToday)}${credit && llmTotal != null ? ` (from prepaid credit: ${usd(aiUsedAll)} of ${usd(credit)} used)` : ''}.
 

@@ -1,5 +1,4 @@
-- Row 1 (S1) is DONE ac065a2 and verified in code. The Dec 13th report issue should carry both Cloudflare lines; check it in the newest Daily report issue.
-- 12-14 morning (row 2): open qa issues only, then one log line and stop. Do not rerun S1.
-- 12-14 evening (row 3): S2 copies the 12-14 report's Cloudflare lines into the log; if the breakdown reads "unavailable (...)", do S3 in the same run.
-- If S3 is needed, drop only the rejected field (requestPath or countryName) and write Cloudflare's error text in the log for the boss.
+- 12-14 evening (row 3): S2 copies the 12-14 report's two Cloudflare lines into ops/log.md; if the breakdown reads "unavailable (...)", do S3 in the same run.
+- If S3 is needed, drop only the Cloudflare-rejected field (requestPath or countryName) and write the error text in the log for the boss.
+- 12-15 morning (row 4): S3 only if row 3 logged "breakdown unavailable" and did not fix it; otherwise open qa only, else one line and stop.
 - No new pages this week. Evening runs log Cloudflare's answer; row 14 sums the week on 12-20.

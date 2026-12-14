@@ -499,3 +499,10 @@
 - Choice: idle, no source changes. Row 1 is DONE and every earlier row is DONE, qa has nothing unfixed, and the guardrail says to write one log line and stop rather than invent edits; the CEO wants idle runs this week.
 - Final state: 183 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md and ops/next.md changed this run.
 - Next: see the bullets in ops/next.md.
+
+12-14-2026 morning (regular crew, row 2; started 14:18 UTC):
+- Checked: `gh issue list --label qa --state open` printed nothing, so no qa issue is open (the foreman closed 69). `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236); `npm test` after the build 183 pass, 0 fail, 0 skipped. No new dependencies, no decision issue.
+- Visitors: 12-12 = 0; the 12-13 row is written (`2026-12-13,0.0273,0,`) but its visitors cell is empty, which is normal before this morning's report runs. Logged as is; ops/metrics.csv was not edited.
+- Row 2 (idle check): row 1 is DONE ac065a2 and verified in code by the foreman, and no qa is open, so per the row's "else one log line and stop" this run stops. No source changes.
+- Final state: 183 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md, ops/next.md and ops/week-plan.md changed.
+- Next: see the bullets in ops/next.md.

@@ -490,3 +490,12 @@
 - Dry-run check: `node scripts/report.mjs --dry-run` was blocked by the harness ("This command requires approval") and was not run; per S1 step 4 the two new tests and the diff review stand in. The first real check is the Dec 13th report written at the end of this session; the Dec 12th issue 70 has no Cloudflare line, as expected.
 - Choice: did row 1 a day early on this no-row morning so Cloudflare's own counts show up a day sooner than the plan expected (the 12-06 morning run took the same first-row step), then stopped. Row 2 is tomorrow's, rows 3 to 14 are later dates, and the backlog's only live item is the qa list, which has nothing unfixed. No new pages, titles, redirects, dependencies or decision issue.
 - Next: see the bullets in ops/next.md.
+
+12-13-2026 evening (regular crew; my row 1 is DONE ac065a2, no earlier row open; started 02:18 UTC on 12-14):
+- Checked: `npm test` 183 tests, 173 pass, 10 skipped (browser and ffmpeg tests skip until dist exists), 0 fail; `npm run build` 92 pages, links ok, `Thin pages: 2 of 91` (/privacy/ 171, /contact/ 236) at start. One open qa: 69, already fixed in 2a5b500 and commented by the 12-12 morning run; the foreman closes it, nothing unfixed for this run. No new dependencies, no decision issue.
+- Row 1 (DONE ac065a2 by the 12-13 morning run): verified in code rather than trusting the hash (this checkout is shallow). `scripts/visits-lines.mjs` has `visitLines` and `topList`; `scripts/report.mjs:6` imports them and prints both `Cloudflare answer, last 7 days:` (line 106) and `Cloudflare breakdown, last 7 days:`; the two spec tests are at `test/scripts.test.ts:84` and `:94` and pass. Nothing left.
+- Dry-run check: `node scripts/report.mjs --dry-run` is still blocked by the harness ("This command requires approval"), as the 12-13 morning run found; the 183 tests and the diff review stand in, and the real check is the Dec 13th report issue.
+- Visitors: 12-12 (yesterday) = 0 (`2026-12-12,0.0221,0,0`); 12-13 row written but its visitors cell is empty, which is normal before the morning run ends. Logged as is; ops/metrics.csv not edited.
+- Choice: idle, no source changes. Row 1 is DONE and every earlier row is DONE, qa has nothing unfixed, and the guardrail says to write one log line and stop rather than invent edits; the CEO wants idle runs this week.
+- Final state: 183 tests pass, 92 pages, links ok, thin pages 2 of 91. Only ops/log.md and ops/next.md changed this run.
+- Next: see the bullets in ops/next.md.

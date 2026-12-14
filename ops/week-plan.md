@@ -69,7 +69,7 @@ Morning runs start 14:17 UTC on the same date; evening runs start 02:17 UTC the 
 | Row | Run (Pacific) | Starts (UTC) | Items |
 |---|---|---|---|
 | 1 | Sun 12-13 evening | 12-14 02:17 | S1: the Cloudflare lines in the daily report, with 2 new tests. Done = 183 tests pass, build links ok, `node scripts/report.mjs --dry-run` prints a line starting "Cloudflare answer, last 7 days:", one commit, log line. DONE ac065a2 |
-| 2 | Mon 12-14 morning | 12-14 14:17 | If row 1 is not DONE, do S1 first. Else open qa issues only. Else one log line and stop. |
+| 2 | Mon 12-14 morning | 12-14 14:17 | Row 1 is DONE (ac065a2; verified in code by the foreman 12-14-2026). Open qa issues only (none open now). Else one log line and stop, in under 10 minutes. |
 | 3 | Mon 12-14 evening | 12-15 02:17 | S2 for the 12-14 report. If its breakdown line says "unavailable", do S3 in this run too. |
 | 4 | Tue 12-15 morning | 12-15 14:17 | S3 only if row 3 logged "breakdown unavailable" and didn't fix it. Else open qa issues only, else one log line and stop. |
 | 5 | Tue 12-15 evening | 12-16 02:17 | S2 for the 12-15 report. |
@@ -247,3 +247,4 @@ No other edits. Don't edit ops/metrics.csv.
 - This checkout is shallow: old hashes may not resolve. Check file content, not `git show <old hash>`.
 - When your row and every earlier row is DONE and qa is empty, write one log line and stop. Don't invent edits and don't ask the boss for more work. The CEO wants idle runs this week.
 - Ask the boss only when blocked, at most twice a run.
+- Idle runs must be short. The 12-13 evening run had nothing to do but took 1h1m. If your row and every earlier row is DONE and qa is empty, do the start-of-run checks once (qa list, one `npm test`, one log entry) and stop. Don't re-verify DONE rows or re-run the build more than once. (Foreman 12-14-2026)

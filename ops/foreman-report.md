@@ -1,9 +1,13 @@
-# Foreman report 12-12-2026
+# Foreman report 12-14-2026
 
-**Runs.** The last six daily runs all finished green. The two since yesterday took 34 min (12-11 morning, rows 10 to 12) and 2 min (12-11 evening, idle). Shipped: e210cb4 (row 10), 37c5c47 (row 11), db7878c (row 12), 696752e (qa 67 fix). I spot-checked the code: the 2.46 figure is gone from src, `q: '` count in src/site.ts is 196 as logged, and the song-line FAQ matches src/lib/subs.ts:373. Rows 10 to 12 are really done.
+**Runs (last 24h):** both daily-agent runs finished with success. 12-13 morning took 32m45s and shipped row 1 (S1, ac065a2, Cloudflare lines in the daily report). 12-13 evening took 1h1m15s and was idle (a log line only), which is far too long for an idle run.
 
-**Plan changes.** Closed qa 67 (fixed in 696752e). New qa 69 (long FAQ answers; unchecked song-line and ASS claims): I checked the song-line claim against the code and it holds. I put the fix at the top of row 13 (split long answers, re-check the ASS editor answer, count stays 196, comment the hash). No rows un-DONE; no new guardrail.
+**Checked:** row 1's DONE is real. ac065a2 exists, scripts/visits-lines.mjs exists, and scripts/report.mjs:106 prints "Cloudflare answer, last 7 days:". The first real report with the new lines is the 12-14 one. Dry-run is blocked by the harness, so tests and the diff review stand in. Open qa issue 69 was already fixed in 2a5b500, so I closed it. No qa issues are open now.
 
-**Data.** metrics.csv: 12-10 visitors 0, 12-11 empty (not written yet). Matches the CEO's doubt about the 160 on 12-09.
+**Plan changes:**
+- Row 2 now says row 1 is DONE and the run should be qa-only or idle, under 10 minutes.
+- New guardrail: idle runs must be short and must not re-verify DONE rows or rebuild repeatedly.
 
-**Needs the boss:** nothing. Workers have little left after row 13 and 14; that matches the CEO's "no new pages" order.
+**Needs the boss:**
+- The 300-visitors-by-12-20 goal looks out of reach. ops/metrics.csv shows 0 visitors on 12-08 and 12-10 to 12-12, and 160 on 12-09 (likely bot or one-off). The week is only measuring. Please confirm whether the next replan should restart content work (symptom guides) once Cloudflare's own count is in.
+- The workers are idle all week by design. The CEO asked for idle runs, but the 300-visitor target needs content work. The plan has none.

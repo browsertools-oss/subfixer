@@ -5,7 +5,6 @@
     "18": "evening"
   },
   "repos": {
-    "browsertools-oss/subfixer": 17,
     "browsertools-oss/stayfile": 47
   },
   "weekly": {
@@ -14,7 +13,9 @@
     "workflow": "weekly-plan.yml"
   },
   "roles": {},
-  "paused": {},
+  "paused": {
+    "browsertools-oss/subfixer": 17
+  },
   "jobs": [
     {
       "name": "ceo",

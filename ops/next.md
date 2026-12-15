@@ -1,4 +1,4 @@
-- 12-14 evening (row 3): S2 copies the 12-14 report's two Cloudflare lines into ops/log.md; if the breakdown reads "unavailable (...)", do S3 in the same run.
-- If S3 is needed, drop only the Cloudflare-rejected field (requestPath or countryName) and write the error text in the log for the boss.
-- 12-15 morning (row 4): S3 only if row 3 logged "breakdown unavailable" and did not fix it; otherwise open qa only, else one line and stop.
+- 12-15 morning (row 4): S3 is not needed (the 12-14 breakdown answered), so open qa only, else one log line and stop.
+- 12-15 evening (row 5): S2 copies the 12-15 report's Cloudflare answer and breakdown lines into ops/log.md.
+- The 12-14 breakdown sums to 196 visits in 7 days against 160 in the daily rows, and the daily query still sends no rows for most dates; the boss needs that gap explained before the 12-20 week sum.
 - No new pages this week. Evening runs log Cloudflare's answer; row 14 sums the week on 12-20.

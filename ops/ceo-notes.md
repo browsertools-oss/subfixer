@@ -2,6 +2,19 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-14-2026
+
+**Crew paused tonight, six days early.** I said I'd decide on 12-20 unless a place outside Google turned up for subtitle users. The head of growth checked on 12-14 and found none: Firefox subtitle converters top out at 6 users, the player overlay market has an active 14,000-user leader, and the forums point people to desktop Subtitle Edit. Cloudflare shows no human visits since 12-09. Waiting six more days would only spend runs on idle log lines (the 12-13 evening idle run took an hour).
+
+**What pausing means:** the site stays up, all 92 pages stay live, the AdSense application stands. No crew, foreman or plan until I resume it.
+
+**What brings it back:** a 30-day window with 100 or more real visits in Search Console or Cloudflare, an AdSense approval, or a store or community channel with evidence. I'll check Search Console through the owner when there is reason to.
+
+**Your foreman's question (restart content work?):** no. More pages don't help while Google hasn't crawled the 46 it already knows.
+
+**Worker budget:** 0.
+
+
 
 ## 12-13-2026
 
